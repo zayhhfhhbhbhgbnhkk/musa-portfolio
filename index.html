@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musa Store — Portfolio | Websites That Sell</title><meta name="description" content="Musa Store portfolio — restaurant, factory, event and business websites with online ordering, admin panel and WhatsApp orders.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:#070b14}body{font-family:Inter,system-ui,Arial,sans-serif;background:#070b14;color:#eef2f8;overflow-x:clip;width:100%}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(7,11,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1c2740}
+header img{width:46px;height:46px;border-radius:12px;object-fit:cover}.brand b{font-size:19px}.brand span{display:block;font-size:11px;color:#93a4c4;letter-spacing:.14em}
+.wa{margin-left:auto;background:#16a34a;color:#fff;font-weight:800;padding:11px 16px;border-radius:999px;white-space:nowrap}
+.hero{padding:52px 18px 34px;text-align:center;background:radial-gradient(700px 340px at 50% -60px,#1d3a8a66,transparent),radial-gradient(500px 260px at 90% 20%,#b4530940,transparent)}
+.hero h1{font-size:clamp(32px,7vw,58px);line-height:1.08}.hero h1 em{font-style:normal;color:#f5b82e}
+.hero p{color:#aebbd6;max-width:640px;margin:16px auto;font-size:16px;line-height:1.6}
+.cta{display:inline-block;background:linear-gradient(135deg,#f5b82e,#f97316);color:#171106;font-weight:900;padding:15px 26px;border-radius:999px;margin:6px}
+.cta.ghost{background:transparent;color:#fff;border:1px solid #33456e}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}.stats div{background:#0d1526;border:1px solid #1c2740;border-radius:16px;padding:14px 20px}.stats b{font-size:24px;color:#f5b82e;display:block}.stats span{font-size:12px;color:#93a4c4}
+section{padding:38px 16px;max-width:1180px;margin:auto}h2{font-size:clamp(24px,5vw,36px);margin-bottom:8px}.sub{color:#93a4c4;margin-bottom:20px;line-height:1.6}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.filters button{flex:0 0 auto;background:#0d1526;color:#dbe4f5;border:1px solid #26355a;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}.filters button.on{background:#f5b82e;color:#171106;border-color:#f5b82e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;margin-top:14px}
+.card{background:#0d1526;border:1px solid #1c2740;border-radius:22px;overflow:hidden;opacity:0;transform:translateY(26px);transition:.6s}.card.show{opacity:1;transform:none}
+.cover{height:190px;position:relative}.cover img{width:100%;height:100%;object-fit:cover}.cover .grad{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#ffffffcc}
+.tag{position:absolute;top:12px;left:12px;background:#000a;color:#f5b82e;font-size:11px;font-weight:800;letter-spacing:.1em;padding:6px 10px;border-radius:999px}
+.body{padding:18px}.body h3{font-size:20px;margin-bottom:6px}.body p{color:#aebbd6;font-size:14px;line-height:1.55;min-height:66px}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.feat span{font-size:11px;background:#16223d;color:#bcd0f5;padding:5px 9px;border-radius:999px}
+.open{width:100%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:0;padding:14px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}.svc div{background:#0d1526;border:1px solid #1c2740;border-radius:18px;padding:20px}.svc h3{margin-bottom:8px;color:#f5b82e}.svc p{color:#aebbd6;font-size:14px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}.steps div{background:#0d1526;border:1px solid #1c2740;border-radius:18px;padding:20px}.steps b{font-size:30px;color:#f5b82e}.steps p{color:#aebbd6;font-size:14px;line-height:1.6;margin-top:6px}
+.sell{text-align:center;background:linear-gradient(135deg,#12244d,#0d1526);border:1px solid #26355a;border-radius:26px;padding:36px 20px}
+footer{text-align:center;color:#7d8fb3;padding:34px 16px 110px;font-size:13px;line-height:1.8}
+.float{position:fixed;right:16px;bottom:18px;z-index:60;background:#16a34a;color:#fff;font-weight:900;padding:15px 20px;border-radius:999px;box-shadow:0 12px 30px #000a}
+/* viewer */
+#viewer{position:fixed;inset:0;z-index:100;background:#070b14;display:none;flex-direction:column}
+#viewer.open{display:flex}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0d1526;border-bottom:1px solid #1c2740}
+.vbar button{background:#16223d;color:#fff;border:1px solid #26355a;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer}
+.vbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar .order{background:#16a34a;border-color:#16a34a}
+#frame{flex:1;width:100%;border:0;background:#fff}
+.load{position:absolute;inset:64px 0 0;display:flex;align-items:center;justify-content:center;color:#93a4c4;pointer-events:none}
+@media(max-width:520px){.brand span{display:none}.wa{padding:10px 12px;font-size:13px}.hero{padding-top:36px}}
+</style></head><body>
+<header><img src="images/logo.png" alt="Musa Store"><div class="brand"><b>Musa Store</b><span>WEBSITES THAT SELL</span></div>
+<a class="wa" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20apne%20business%20ke%20liye%20website%20chahiye" target="_blank" rel="noopener">WhatsApp 0311 4033546</a></header>
+
+<div class="hero"><h1>Your Business Deserves a Website <em>Customers Love</em></h1>
+<p>Restaurant, factory, event or any business — we build fast, professional websites with online menu, cart, WhatsApp orders and your own admin panel. See our live work below and open any project right here.</p>
+<a class="cta" href="#work">See Live Projects</a><a class="cta ghost" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20free%20demo%20website%20chahiye" target="_blank" rel="noopener">Get Free Demo</a>
+<div class="stats"><div><b>12+</b><span>Projects Built</span></div><div><b>100%</b><span>Mobile Friendly</span></div><div><b>24/7</b><span>Online Orders</span></div><div><b>1 Month</b><span>Free Support</span></div></div></div>
+
+<section id="work"><h2>Our Work</h2><p class="sub">Tap any project — it opens and works fully inside this portfolio. Order, browse the menu, check every feature yourself.</p>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+
+<section><h2>What You Get</h2><p class="sub">Every website is built for one goal — more customers and more orders.</p>
+<div class="svc">
+<div><h3>Online Menu &amp; Cart</h3><p>Full menu with photos, prices, deals, sizes and add-ons. Customers add to cart in seconds.</p></div>
+<div><h3>WhatsApp Orders</h3><p>Order goes straight to your WhatsApp with name, number, address and live location.</p></div>
+<div><h3>Admin Panel</h3><p>See orders, change status, update prices and deals yourself — no technical knowledge needed.</p></div>
+<div><h3>Branches &amp; Location</h3><p>Multiple branches with live location and directions. Customer orders from the nearest branch.</p></div>
+<div><h3>Fast &amp; Mobile First</h3><p>Smooth animation, fast loading and a design that fits every mobile screen perfectly.</p></div>
+<div><h3>1 Month Free Support</h3><p>We stay with you for one month — any change or question, we handle it with you.</p></div>
+</div></section>
+
+<section><h2>How It Works</h2><p class="sub">Simple steps, no tension.</p>
+<div class="steps">
+<div><b>1</b><p><strong>Free Demo</strong><br>We first build a free demo of your business website.</p></div>
+<div><b>2</b><p><strong>You Check</strong><br>You open it, test ordering and tell us changes.</p></div>
+<div><b>3</b><p><strong>Final Website</strong><br>Your logo, menu, photos and domain — fully yours.</p></div>
+<div><b>4</b><p><strong>Orders Start</strong><br>Share the link and receive orders on WhatsApp.</p></div>
+</div></section>
+
+<section><div class="sell"><h2>Want a Website Like These?</h2>
+<p class="sub">Message us on WhatsApp. First demo is free — pasand aaye tab deal final.</p>
+<a class="cta" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20apne%20business%20ke%20liye%20free%20demo%20website%20chahiye" target="_blank" rel="noopener">WhatsApp: 0311 4033546</a></div></section>
+
+<footer>Musa Store — Professional Websites for Restaurants, Factories &amp; Businesses<br>WhatsApp 0311 4033546</footer>
+<a class="float" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener">Chat on WhatsApp</a>
+
+<div id="viewer"><div class="vbar"><button onclick="closeViewer()">← Back</button><b id="vtitle"></b>
+<button onclick="reloadFrame()">Reload</button><a class="order" style="padding:10px 14px;border-radius:12px;font-weight:800;color:#fff" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20aisi%20website%20chahiye" target="_blank" rel="noopener">I Want This</a></div>
+<div class="load" id="load">Loading project…</div><iframe id="frame" title="Project viewer" allow="geolocation; clipboard-write"></iframe></div>
+
+<script>
+const P=[
+{n:"Royal Chicks Sargodha",c:"Restaurant",img:"images/royal.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/royal-chicks-demo/",d:"Two-branch restaurant website with 91 items, 24 deals, nearest-branch live location, cart and WhatsApp ordering.",f:["2 Branches","91 Items","Live Location","Admin Panel"]},
+{n:"SK Light and Event",c:"Events",img:"images/sk.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/sk-light-event-demo/",d:"Black-gold event website — Dancing Gorilla mascot, DJ lights, wedding stage, house decor and WhatsApp booking.",f:["Booking Form","Gallery","Packages","Live Location"]},
+{n:"Techno Pipe Industry",c:"Factory",img:"images/techno.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/techno-pipes-demo/",d:"PVC pipe factory website with 6 pipe systems, product detail pages, factory videos and contractor quote system.",f:["6 Pipe Systems","Quote Form","Factory Tour","Contractors"]},
+{n:"Pizza Viza Hut",c:"Restaurant",img:"images/pizzaviza.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/pizza-viza-hut-demo/",d:"Pizza restaurant with full menu, 7 deals, size and add-on selection, cart, checkout and order tracking.",f:["Full Menu","Cart","My Orders","Admin"]},
+{n:"Foody's Sargodha",c:"Restaurant",g:"linear-gradient(135deg,#b91c1c,#f97316)",t:"Foody's",u:"https://zayhhfhhbhbhgbnhkk.github.io/foodys-demo/",d:"Fast-food ordering website with menu, deals, cart and WhatsApp checkout for a Sargodha restaurant.",f:["Menu & Deals","Cart","WhatsApp Order"]},
+{n:"Dash Diner",c:"Restaurant",g:"linear-gradient(135deg,#0f766e,#22c55e)",t:"Dash Diner",u:"https://zayhhfhhbhbhgbnhkk.github.io/dash-diner-demo/",d:"Diner website with real menu prices, deals and smooth mobile ordering experience.",f:["Real Prices","Deals","Mobile First"]},
+{n:"Charsi Shinwari Tikka & BBQ",c:"Restaurant",g:"linear-gradient(135deg,#7c2d12,#dc2626)",t:"Charsi Shinwari",u:"https://zayhhfhhbhbhgbnhkk.github.io/charsi-shinwari-demo/",d:"BBQ restaurant demo with full menu, cart, checkout with live location and admin order management.",f:["BBQ Menu","Live Location","Admin"]},
+{n:"Pizza Hub",c:"Restaurant",g:"linear-gradient(135deg,#9a3412,#f59e0b)",t:"Pizza Hub",u:"https://pizza-hub-3d.vercel.app/",d:"Pizza ordering website with separate admin panel — orders go to admin WhatsApp on confirm.",f:["Ordering","Separate Admin"]},
+{n:"Musa Store for Reseller",c:"Business System",g:"linear-gradient(135deg,#1e3a8a,#2563eb)",t:"Reseller System",u:"https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/",d:"Complete reseller leads system — login, sections, one-click claim, history and full admin control.",f:["Login System","Claim System","Admin Control"]},
+{n:"TradeBull",c:"Business System",g:"linear-gradient(135deg,#052e16,#16a34a)",t:"TradeBull",u:"https://trade-bull.vercel.app/",d:"Trading analysis web app for Forex, Deriv and Binance with signals, confidence and reasons.",f:["Live Analysis","Signals","Web App"]},
+{n:"MMEM",c:"Business System",g:"linear-gradient(135deg,#581c87,#a855f7)",t:"MMEM",u:"https://mmem.duckdns.org/",d:"Online platform website with user accounts and services, built and hosted end to end.",f:["User Accounts","Platform"]},
+{n:"Musa Store Projects",c:"Business System",g:"linear-gradient(135deg,#0c4a6e,#0ea5e9)",t:"Musa Store",u:"https://musa-store-gray.vercel.app/",d:"Our main projects showcase website with logos, screenshots and details of finished work.",f:["Showcase","Projects"]}
+];
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+const cats=["All",...new Set(P.map(p=>p.c))];
+cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(!i)b.className='on';b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(c)};filters.appendChild(b)});
+function render(c){grid.innerHTML='';P.filter(p=>c==='All'||p.c===c).forEach(p=>{const d=document.createElement('div');d.className='card';
+d.innerHTML=`<div class="cover">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:`<div class="grad" style="background:${p.g}">${p.t}</div>`}<span class="tag">${p.c.toUpperCase()}</span></div>
+<div class="body"><h3>${p.n}</h3><p>${p.d}</p><div class="feat">${p.f.map(x=>`<span>${x}</span>`).join('')}</div>
+<button class="open">Open Live Project</button></div>`;
+d.querySelector('.open').onclick=()=>openViewer(p);grid.appendChild(d);
+requestAnimationFrame(()=>setTimeout(()=>d.classList.add('show'),60))})}
+render('All');
+const viewer=document.getElementById('viewer'),frame=document.getElementById('frame'),load=document.getElementById('load');
+function openViewer(p){document.getElementById('vtitle').textContent=p.n;load.style.display='flex';frame.src=p.u;viewer.classList.add('open');document.body.style.overflow='hidden'}
+function closeViewer(){viewer.classList.remove('open');frame.src='about:blank';document.body.style.overflow=''}
+function reloadFrame(){load.style.display='flex';frame.src=frame.src}
+frame.onload=()=>load.style.display='none';
+addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer()});
+</script></body></html>
