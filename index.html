@@ -1,51 +1,74 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Musa Store — Portfolio | Websites That Sell</title><meta name="description" content="Musa Store portfolio — restaurant, factory, event and business websites with online ordering, admin panel and WhatsApp orders.">
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:#070b14}body{font-family:Inter,system-ui,Arial,sans-serif;background:#070b14;color:#eef2f8;overflow-x:clip;width:100%}
-a{color:inherit;text-decoration:none}img{max-width:100%}
-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(7,11,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1c2740}
-header img{width:46px;height:46px;border-radius:12px;object-fit:cover}.brand b{font-size:19px}.brand span{display:block;font-size:11px;color:#93a4c4;letter-spacing:.14em}
-.wa{margin-left:auto;background:#16a34a;color:#fff;font-weight:800;padding:11px 16px;border-radius:999px;white-space:nowrap}
-.hero{padding:52px 18px 34px;text-align:center;background:radial-gradient(700px 340px at 50% -60px,#1d3a8a66,transparent),radial-gradient(500px 260px at 90% 20%,#b4530940,transparent)}
-.hero h1{font-size:clamp(32px,7vw,58px);line-height:1.08}.hero h1 em{font-style:normal;color:#f5b82e}
-.hero p{color:#aebbd6;max-width:640px;margin:16px auto;font-size:16px;line-height:1.6}
-.cta{display:inline-block;background:linear-gradient(135deg,#f5b82e,#f97316);color:#171106;font-weight:900;padding:15px 26px;border-radius:999px;margin:6px}
-.cta.ghost{background:transparent;color:#fff;border:1px solid #33456e}
-.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}.stats div{background:#0d1526;border:1px solid #1c2740;border-radius:16px;padding:14px 20px}.stats b{font-size:24px;color:#f5b82e;display:block}.stats span{font-size:12px;color:#93a4c4}
-section{padding:38px 16px;max-width:1180px;margin:auto}h2{font-size:clamp(24px,5vw,36px);margin-bottom:8px}.sub{color:#93a4c4;margin-bottom:20px;line-height:1.6}
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.filters button{flex:0 0 auto;background:#0d1526;color:#dbe4f5;border:1px solid #26355a;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}.filters button.on{background:#f5b82e;color:#171106;border-color:#f5b82e}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;margin-top:14px}
-.card{background:#0d1526;border:1px solid #1c2740;border-radius:22px;overflow:hidden;opacity:0;transform:translateY(26px);transition:.6s}.card.show{opacity:1;transform:none}
-.cover{height:190px;position:relative}.cover img{width:100%;height:100%;object-fit:cover}.cover .grad{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#ffffffcc}
-.tag{position:absolute;top:12px;left:12px;background:#000a;color:#f5b82e;font-size:11px;font-weight:800;letter-spacing:.1em;padding:6px 10px;border-radius:999px}
-.body{padding:18px}.body h3{font-size:20px;margin-bottom:6px}.body p{color:#aebbd6;font-size:14px;line-height:1.55;min-height:66px}
-.feat{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.feat span{font-size:11px;background:#16223d;color:#bcd0f5;padding:5px 9px;border-radius:999px}
-.open{width:100%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:0;padding:14px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}.svc div{background:#0d1526;border:1px solid #1c2740;border-radius:18px;padding:20px}.svc h3{margin-bottom:8px;color:#f5b82e}.svc p{color:#aebbd6;font-size:14px;line-height:1.6}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}.steps div{background:#0d1526;border:1px solid #1c2740;border-radius:18px;padding:20px}.steps b{font-size:30px;color:#f5b82e}.steps p{color:#aebbd6;font-size:14px;line-height:1.6;margin-top:6px}
-.sell{text-align:center;background:linear-gradient(135deg,#12244d,#0d1526);border:1px solid #26355a;border-radius:26px;padding:36px 20px}
-footer{text-align:center;color:#7d8fb3;padding:34px 16px 110px;font-size:13px;line-height:1.8}
-.float{position:fixed;right:16px;bottom:18px;z-index:60;background:#16a34a;color:#fff;font-weight:900;padding:15px 20px;border-radius:999px;box-shadow:0 12px 30px #000a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:#fff}body{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:#fff;color:#0f1c3f;overflow-x:clip;width:100%}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font-family:inherit}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e6ebf7;box-shadow:0 4px 24px rgba(15,40,110,.06)}
+header .lg{width:52px;height:52px;border-radius:14px;object-fit:contain;background:#fff;border:1px solid #e6ebf7;padding:4px;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.brand b{font-size:20px;letter-spacing:-.02em}.brand span{display:block;font-size:10px;color:#64748f;letter-spacing:.22em;font-weight:700}
+.wa{margin-left:auto;background:#16a34a;color:#fff;font-weight:800;padding:11px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(22,163,74,.3)}
+.hero{padding:44px 18px 30px;text-align:center;background:radial-gradient(720px 360px at 50% -80px,#dbeafe,transparent),radial-gradient(520px 280px at 92% 10%,#fef3c7,transparent),#fff}
+.hero .biglogo{width:150px;height:150px;object-fit:contain;margin:0 auto 10px;animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,60,200,.22))}
+.hero h1{font-size:clamp(32px,7vw,58px);line-height:1.07;letter-spacing:-.03em}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#0033cc,#0090ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#52627f;max-width:650px;margin:16px auto;font-size:16px;line-height:1.65}
+.cta{display:inline-block;background:linear-gradient(135deg,#0033cc,#0090ff);color:#fff;font-weight:900;padding:15px 26px;border-radius:999px;margin:6px;box-shadow:0 12px 26px rgba(0,70,220,.28)}
+.cta.ghost{background:#fff;color:#0f1c3f;border:1.5px solid #d7e0f2;box-shadow:none}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}.stats div{background:#fff;border:1px solid #e6ebf7;border-radius:16px;padding:14px 20px;box-shadow:0 8px 22px rgba(15,40,110,.06)}.stats b{font-size:24px;color:#0033cc;display:block}.stats span{font-size:12px;color:#64748f;font-weight:600}
+section{padding:38px 16px;max-width:1180px;margin:auto}h2{font-size:clamp(25px,5vw,37px);letter-spacing:-.02em;margin-bottom:8px}.sub{color:#64748f;margin-bottom:20px;line-height:1.6}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;background:#fff;color:#33456e;border:1.5px solid #d7e0f2;padding:10px 17px;border-radius:999px;font-weight:800;cursor:pointer;transition:.25s}.filters button.on{background:#0033cc;color:#fff;border-color:#0033cc;box-shadow:0 8px 18px rgba(0,60,200,.28)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:20px;margin-top:12px}
+.card{background:#fff;border:1px solid #e6ebf7;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(15,40,110,.07);opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s,box-shadow .3s;cursor:pointer}
+.card.show{opacity:1;transform:none}.card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(15,40,110,.14)}
+.cover{height:200px;position:relative;overflow:hidden}.cover>img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover .cover>img{transform:scale(1.06)}
+.tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:#0033cc;font-size:11px;font-weight:900;letter-spacing:.1em;padding:6px 11px;border-radius:999px}
+.plogo{position:absolute;left:16px;bottom:-26px;width:64px;height:64px;border-radius:16px;object-fit:contain;background:#fff;border:1px solid #e6ebf7;padding:5px;box-shadow:0 10px 24px rgba(15,40,110,.18)}
+.body{padding:38px 18px 18px}.body h3{font-size:20px;margin-bottom:6px;letter-spacing:-.01em}.body p{color:#52627f;font-size:14px;line-height:1.55;min-height:66px}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.feat span{font-size:11px;font-weight:700;background:#eef4ff;color:#2450b8;padding:5px 10px;border-radius:999px}
+.row{display:flex;gap:8px}.open{flex:1;background:linear-gradient(135deg,#0033cc,#0090ff);color:#fff;border:0;padding:14px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+.detailbtn{flex:0 0 auto;background:#fff;color:#0033cc;border:1.5px solid #c9d8f8;padding:14px 16px;border-radius:14px;font-weight:900;cursor:pointer}
+.svc,.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.svc div,.steps div{background:#fff;border:1px solid #e6ebf7;border-radius:20px;padding:22px;box-shadow:0 8px 22px rgba(15,40,110,.05)}
+.svc h3{margin-bottom:8px;color:#0033cc}.svc p,.steps p{color:#52627f;font-size:14px;line-height:1.65}.steps b{font-size:32px;color:#0090ff}
+.sell{text-align:center;background:linear-gradient(135deg,#eef4ff,#fff7e6);border:1px solid #d7e0f2;border-radius:28px;padding:38px 20px}
+.sell img{width:96px;height:96px;object-fit:contain;margin:0 auto 8px;animation:float 4s ease-in-out infinite}
+footer{text-align:center;color:#7d8fb3;padding:34px 16px 116px;font-size:13px;line-height:1.8;border-top:1px solid #eef2fa}
+.float{position:fixed;right:16px;bottom:18px;z-index:60;background:#16a34a;color:#fff;font-weight:900;padding:15px 20px;border-radius:999px;box-shadow:0 14px 32px rgba(22,163,74,.4)}
+/* detail */
+#detail{position:fixed;inset:0;z-index:90;background:#fff;display:none;overflow-y:auto}
+#detail.open{display:block;animation:up .35s ease}@keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+.dbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e6ebf7}
+.dbar button{background:#eef4ff;color:#0f1c3f;border:1px solid #d7e0f2;padding:10px 15px;border-radius:12px;font-weight:900;cursor:pointer}
+.dbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.dbar .order{background:#16a34a;border-color:#16a34a;color:#fff;padding:10px 15px;border-radius:12px;font-weight:900}
+.dwrap{max-width:980px;margin:auto;padding:18px 16px 60px}
+.dhead{display:flex;gap:16px;align-items:center;margin-bottom:16px}.dhead img{width:88px;height:88px;border-radius:20px;object-fit:contain;background:#fff;border:1px solid #e6ebf7;padding:7px;box-shadow:0 12px 28px rgba(15,40,110,.12)}
+.dhead h2{margin:0}.dhead span{color:#64748f;font-weight:700;font-size:13px;letter-spacing:.08em}
+.mainshot{width:100%;height:min(56vw,460px);object-fit:cover;border-radius:22px;border:1px solid #e6ebf7;box-shadow:0 16px 40px rgba(15,40,110,.12)}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}
+.thumbs img{flex:0 0 auto;width:128px;height:88px;object-fit:cover;border-radius:14px;border:2.5px solid transparent;cursor:pointer;opacity:.75;transition:.25s}
+.thumbs img.on{border-color:#0033cc;opacity:1;transform:translateY(-3px)}
+.dwrap>p{color:#3d4d6e;line-height:1.75;font-size:16px;margin:8px 0 14px}
+.dactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.dactions .open{flex:1;min-width:210px;padding:16px}
+.dactions a{flex:1;min-width:210px;text-align:center;background:#16a34a;color:#fff;padding:16px;border-radius:14px;font-weight:900}
 /* viewer */
-#viewer{position:fixed;inset:0;z-index:100;background:#070b14;display:none;flex-direction:column}
+#viewer{position:fixed;inset:0;z-index:100;background:#fff;display:none;flex-direction:column}
 #viewer.open{display:flex}
-.vbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0d1526;border-bottom:1px solid #1c2740}
-.vbar button{background:#16223d;color:#fff;border:1px solid #26355a;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer}
-.vbar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vbar .order{background:#16a34a;border-color:#16a34a}
 #frame{flex:1;width:100%;border:0;background:#fff}
-.load{position:absolute;inset:64px 0 0;display:flex;align-items:center;justify-content:center;color:#93a4c4;pointer-events:none}
-@media(max-width:520px){.brand span{display:none}.wa{padding:10px 12px;font-size:13px}.hero{padding-top:36px}}
+.load{position:absolute;inset:64px 0 0;display:flex;align-items:center;justify-content:center;color:#64748f;pointer-events:none;font-weight:700}
+@media(max-width:520px){.brand span{display:none}.wa{padding:10px 12px;font-size:13px}.hero{padding-top:30px}.hero .biglogo{width:118px;height:118px}.dhead img{width:70px;height:70px}}
 </style></head><body>
-<header><img src="images/logo.png" alt="Musa Store"><div class="brand"><b>Musa Store</b><span>WEBSITES THAT SELL</span></div>
+<header><img class="lg" src="images/musa-logo.jpg" alt="Musa Store"><div class="brand"><b>Musa Store</b><span>WEBSITES THAT SELL</span></div>
 <a class="wa" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20apne%20business%20ke%20liye%20website%20chahiye" target="_blank" rel="noopener">WhatsApp 0311 4033546</a></header>
 
-<div class="hero"><h1>Your Business Deserves a Website <em>Customers Love</em></h1>
-<p>Restaurant, factory, event or any business — we build fast, professional websites with online menu, cart, WhatsApp orders and your own admin panel. See our live work below and open any project right here.</p>
+<div class="hero"><img class="biglogo" src="images/musa-logo.jpg" alt="Musa Store logo">
+<h1>Your Business Deserves a Website <em>Customers Love</em></h1>
+<p>Restaurant, factory, event or any business — we build fast, professional websites with online menu, cart, WhatsApp orders and your own admin panel. Open any project below, see its screenshots, and try the live website right here.</p>
 <a class="cta" href="#work">See Live Projects</a><a class="cta ghost" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20free%20demo%20website%20chahiye" target="_blank" rel="noopener">Get Free Demo</a>
 <div class="stats"><div><b>12+</b><span>Projects Built</span></div><div><b>100%</b><span>Mobile Friendly</span></div><div><b>24/7</b><span>Online Orders</span></div><div><b>1 Month</b><span>Free Support</span></div></div></div>
 
-<section id="work"><h2>Our Work</h2><p class="sub">Tap any project — it opens and works fully inside this portfolio. Order, browse the menu, check every feature yourself.</p>
+<section id="work"><h2>Our Work</h2><p class="sub">Tap a project to see its logo, screenshots and full details — then open the live website inside this portfolio and test ordering yourself.</p>
 <div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
 
 <section><h2>What You Get</h2><p class="sub">Every website is built for one goal — more customers and more orders.</p>
@@ -66,46 +89,63 @@ footer{text-align:center;color:#7d8fb3;padding:34px 16px 110px;font-size:13px;li
 <div><b>4</b><p><strong>Orders Start</strong><br>Share the link and receive orders on WhatsApp.</p></div>
 </div></section>
 
-<section><div class="sell"><h2>Want a Website Like These?</h2>
+<section><div class="sell"><img src="images/musa-logo.jpg" alt="Musa Store"><h2>Want a Website Like These?</h2>
 <p class="sub">Message us on WhatsApp. First demo is free — pasand aaye tab deal final.</p>
 <a class="cta" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20apne%20business%20ke%20liye%20free%20demo%20website%20chahiye" target="_blank" rel="noopener">WhatsApp: 0311 4033546</a></div></section>
 
 <footer>Musa Store — Professional Websites for Restaurants, Factories &amp; Businesses<br>WhatsApp 0311 4033546</footer>
 <a class="float" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener">Chat on WhatsApp</a>
 
-<div id="viewer"><div class="vbar"><button onclick="closeViewer()">← Back</button><b id="vtitle"></b>
-<button onclick="reloadFrame()">Reload</button><a class="order" style="padding:10px 14px;border-radius:12px;font-weight:800;color:#fff" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20aisi%20website%20chahiye" target="_blank" rel="noopener">I Want This</a></div>
+<div id="detail"></div>
+<div id="viewer"><div class="dbar"><button onclick="closeViewer()">← Back</button><b id="vtitle"></b>
+<button onclick="reloadFrame()">Reload</button><a class="order" href="https://wa.me/923114033546?text=Assalam%20o%20Alaikum%2C%20mujhe%20aisi%20website%20chahiye" target="_blank" rel="noopener">I Want This</a></div>
 <div class="load" id="load">Loading project…</div><iframe id="frame" title="Project viewer" allow="geolocation; clipboard-write"></iframe></div>
 
 <script>
 const P=[
-{n:"Royal Chicks Sargodha",c:"Restaurant",img:"images/royal.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/royal-chicks-demo/",d:"Two-branch restaurant website with 91 items, 24 deals, nearest-branch live location, cart and WhatsApp ordering.",f:["2 Branches","91 Items","Live Location","Admin Panel"]},
-{n:"SK Light and Event",c:"Events",img:"images/sk.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/sk-light-event-demo/",d:"Black-gold event website — Dancing Gorilla mascot, DJ lights, wedding stage, house decor and WhatsApp booking.",f:["Booking Form","Gallery","Packages","Live Location"]},
-{n:"Techno Pipe Industry",c:"Factory",img:"images/techno.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/techno-pipes-demo/",d:"PVC pipe factory website with 6 pipe systems, product detail pages, factory videos and contractor quote system.",f:["6 Pipe Systems","Quote Form","Factory Tour","Contractors"]},
-{n:"Pizza Viza Hut",c:"Restaurant",img:"images/pizzaviza.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/pizza-viza-hut-demo/",d:"Pizza restaurant with full menu, 7 deals, size and add-on selection, cart, checkout and order tracking.",f:["Full Menu","Cart","My Orders","Admin"]},
-{n:"Foody's Sargodha",c:"Restaurant",g:"linear-gradient(135deg,#b91c1c,#f97316)",t:"Foody's",u:"https://zayhhfhhbhbhgbnhkk.github.io/foodys-demo/",d:"Fast-food ordering website with menu, deals, cart and WhatsApp checkout for a Sargodha restaurant.",f:["Menu & Deals","Cart","WhatsApp Order"]},
-{n:"Dash Diner",c:"Restaurant",g:"linear-gradient(135deg,#0f766e,#22c55e)",t:"Dash Diner",u:"https://zayhhfhhbhbhgbnhkk.github.io/dash-diner-demo/",d:"Diner website with real menu prices, deals and smooth mobile ordering experience.",f:["Real Prices","Deals","Mobile First"]},
-{n:"Charsi Shinwari Tikka & BBQ",c:"Restaurant",g:"linear-gradient(135deg,#7c2d12,#dc2626)",t:"Charsi Shinwari",u:"https://zayhhfhhbhbhgbnhkk.github.io/charsi-shinwari-demo/",d:"BBQ restaurant demo with full menu, cart, checkout with live location and admin order management.",f:["BBQ Menu","Live Location","Admin"]},
-{n:"Pizza Hub",c:"Restaurant",g:"linear-gradient(135deg,#9a3412,#f59e0b)",t:"Pizza Hub",u:"https://pizza-hub-3d.vercel.app/",d:"Pizza ordering website with separate admin panel — orders go to admin WhatsApp on confirm.",f:["Ordering","Separate Admin"]},
-{n:"Musa Store for Reseller",c:"Business System",g:"linear-gradient(135deg,#1e3a8a,#2563eb)",t:"Reseller System",u:"https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/",d:"Complete reseller leads system — login, sections, one-click claim, history and full admin control.",f:["Login System","Claim System","Admin Control"]},
-{n:"TradeBull",c:"Business System",g:"linear-gradient(135deg,#052e16,#16a34a)",t:"TradeBull",u:"https://trade-bull.vercel.app/",d:"Trading analysis web app for Forex, Deriv and Binance with signals, confidence and reasons.",f:["Live Analysis","Signals","Web App"]},
-{n:"MMEM",c:"Business System",g:"linear-gradient(135deg,#581c87,#a855f7)",t:"MMEM",u:"https://mmem.duckdns.org/",d:"Online platform website with user accounts and services, built and hosted end to end.",f:["User Accounts","Platform"]},
-{n:"Musa Store Projects",c:"Business System",g:"linear-gradient(135deg,#0c4a6e,#0ea5e9)",t:"Musa Store",u:"https://musa-store-gray.vercel.app/",d:"Our main projects showcase website with logos, screenshots and details of finished work.",f:["Showcase","Projects"]}
+{n:"Royal Chicks Sargodha",c:"Restaurant",logo:"images/royal-logo.jpg",shots:["images/royal-1.jpg","images/royal-2.jpg","images/royal-3.jpg","images/royal-4.jpg"],u:"https://zayhhfhhbhbhgbnhkk.github.io/royal-chicks-demo/",d:"Two-branch restaurant website with 91 items, 24 deals, nearest-branch live location, cart and WhatsApp ordering. Customer selects the nearest branch, adds items with size and add-ons, and the order reaches the restaurant on WhatsApp with name, number, address and live location. Admin panel manages orders and status.",f:["2 Branches","91 Items","24 Deals","Live Location","Cart","Admin Panel"]},
+{n:"SK Light and Event",c:"Events",logo:"images/sk-logo.jpg",shots:["images/sk-1.jpg","images/sk-2.jpg","images/sk-3.jpg","images/sk-4.jpg"],u:"https://zayhhfhhbhbhgbnhkk.github.io/sk-light-event-demo/",d:"Black-gold event website for SK Light and Event — Dancing Gorilla mascot, DJ music lights, wedding stage and entry decor, house decor and balloons, special effects, packages, gallery and WhatsApp booking with date, event type and location.",f:["Dancing Gorilla","DJ Lights","Wedding Decor","Gallery","Booking Form","Live Location"]},
+{n:"Techno Pipe Industry",c:"Factory",logo:"images/techno-logo.jpg",shots:["images/techno-1.jpg","images/techno-2.jpg","images/techno-3.jpg","images/techno-4.jpg"],u:"https://zayhhfhhbhbhgbnhkk.github.io/techno-pipes-demo/",d:"PVC pipe factory website with 6 pipe systems, full product detail pages with size and pressure tables, inside-factory tour, videos and a contractor quote system. Enquiry goes straight to the factory WhatsApp with system, size, quantity and city.",f:["6 Pipe Systems","Product Details","Factory Tour","Quote Form","Contractors"]},
+{n:"Pizza Viza Hut",c:"Restaurant",logo:"images/pizzaviza-logo.jpg",shots:["images/pizzaviza-1.jpg","images/pizzaviza-2.jpg","images/pizzaviza-3.jpg","images/pizzaviza-4.jpg"],u:"https://zayhhfhhbhbhgbnhkk.github.io/pizza-viza-hut-demo/",d:"Pizza restaurant website with full real menu and prices, 7 deals, search and categories, size and add-on selection, cart, checkout with live location, My Orders tracking and a separate admin panel.",f:["Full Menu","7 Deals","Cart","My Orders","Admin"]},
+{n:"Foody's Sargodha",c:"Restaurant",logo:"images/foodys-logo.jpg",shots:["images/foodys-1.jpg","images/foodys-2.jpg","images/foodys-3.jpg"],u:"https://zayhhfhhbhbhgbnhkk.github.io/foodys-demo/",d:"Fast-food ordering website for a Sargodha restaurant — menu, deals, cart and WhatsApp checkout in a clean mobile-first design.",f:["Menu & Deals","Cart","WhatsApp Order","Mobile First"]},
+{n:"Dash Diner",c:"Restaurant",logo:"images/dash-logo.jpg",shots:["images/dash-1.jpg","images/dash-2.jpg","images/dash-3.jpg"],u:"https://zayhhfhhbhbhgbnhkk.github.io/dash-diner-demo/",d:"Diner website with real menu prices, deals and a smooth mobile ordering experience with cart and WhatsApp order.",f:["Real Prices","Deals","Cart","Mobile First"]},
+{n:"Charsi Shinwari Tikka & BBQ",c:"Restaurant",logo:"images/charsi-logo.jpg",shots:["images/charsi-1.jpg","images/charsi-2.jpg","images/charsi-3.jpg"],u:"https://zayhhfhhbhbhgbnhkk.github.io/charsi-shinwari-demo/",d:"BBQ restaurant website with full menu, cart, checkout with live location and admin order management with Pending, Approved and Processing status.",f:["BBQ Menu","Live Location","Order Status","Admin"]},
+{n:"Pizza Hub",c:"Restaurant",logo:"images/pizzahub-logo.jpg",shots:["images/pizzahub-1.jpg","images/pizzahub-2.jpg","images/pizzahub-3.jpg"],u:"https://pizza-hub-3d.vercel.app/",d:"Pizza ordering website with a fully separate admin panel — customer orders go to the admin WhatsApp on confirm.",f:["Ordering","Separate Admin","WhatsApp Orders"]},
+{n:"Musa Store for Reseller",c:"Business System",logo:"images/reseller-logo.jpg",shots:["images/reseller-1.jpg","images/reseller-2.jpg","images/reseller-3.jpg"],u:"https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/",d:"Complete reseller leads system — secure login, category sections with thousands of business leads, one-click claim so a lead hides from everyone else, personal history, and full admin control over users and permissions.",f:["Login System","Claim System","12,000+ Leads","Admin Control"]},
+{n:"TradeBull",c:"Business System",logo:"images/tradebull-logo.jpg",shots:["images/tradebull-1.jpg","images/tradebull-2.jpg","images/tradebull-3.jpg"],u:"https://trade-bull.vercel.app/",d:"Trading analysis web app for Forex, Deriv and Binance — Get My Trade gives UP or DOWN direction with confidence percentage, timer and clear reasons.",f:["Live Analysis","Signals","Confidence %","Web App"]},
+{n:"MMEM",c:"Business System",logo:"images/mmem-logo.jpg",shots:["images/mmem-1.jpg","images/mmem-2.jpg","images/mmem-3.jpg"],u:"https://mmem.duckdns.org/",d:"Online platform website with user accounts and services, designed, built and hosted end to end.",f:["User Accounts","Platform","Services"]},
+{n:"Musa Store Projects",c:"Business System",logo:"images/musastore-logo.jpg",shots:["images/musastore-1.jpg","images/musastore-2.jpg","images/musastore-3.jpg"],u:"https://musa-store-gray.vercel.app/",d:"Our main projects showcase website with logos, screenshots, titles and descriptions of finished work.",f:["Showcase","Projects","Screenshots"]}
 ];
 const grid=document.getElementById('grid'),filters=document.getElementById('filters');
 const cats=["All",...new Set(P.map(p=>p.c))];
 cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(!i)b.className='on';b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(c)};filters.appendChild(b)});
-function render(c){grid.innerHTML='';P.filter(p=>c==='All'||p.c===c).forEach(p=>{const d=document.createElement('div');d.className='card';
-d.innerHTML=`<div class="cover">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:`<div class="grad" style="background:${p.g}">${p.t}</div>`}<span class="tag">${p.c.toUpperCase()}</span></div>
+function render(c){grid.innerHTML='';P.filter(p=>c==='All'||p.c===c).forEach((p,i)=>{const d=document.createElement('div');d.className='card';
+d.innerHTML=`<div class="cover"><img src="${p.shots[0]}" alt="${p.n}" loading="lazy"><span class="tag">${p.c.toUpperCase()}</span><img class="plogo" src="${p.logo}" alt="${p.n} logo"></div>
 <div class="body"><h3>${p.n}</h3><p>${p.d}</p><div class="feat">${p.f.map(x=>`<span>${x}</span>`).join('')}</div>
-<button class="open">Open Live Project</button></div>`;
-d.querySelector('.open').onclick=()=>openViewer(p);grid.appendChild(d);
-requestAnimationFrame(()=>setTimeout(()=>d.classList.add('show'),60))})}
+<div class="row"><button class="open">Open Live Project</button><button class="detailbtn">Screenshots</button></div></div>`;
+d.querySelector('.open').onclick=e=>{e.stopPropagation();openViewer(p)};
+d.querySelector('.detailbtn').onclick=e=>{e.stopPropagation();openDetail(p)};
+d.onclick=()=>openDetail(p);grid.appendChild(d);
+setTimeout(()=>d.classList.add('show'),60+i*70)})}
 render('All');
+const detail=document.getElementById('detail');
+function openDetail(p){
+detail.innerHTML=`<div class="dbar"><button onclick="closeDetail()">← Back</button><b>${p.n}</b>
+<a class="order" href="https://wa.me/923114033546?text=${encodeURIComponent('Assalam o Alaikum, mujhe '+p.n+' jaisi website chahiye')}" target="_blank" rel="noopener">I Want This</a></div>
+<div class="dwrap"><div class="dhead"><img src="${p.logo}" alt="${p.n} logo"><div><span>${p.c.toUpperCase()}</span><h2>${p.n}</h2></div></div>
+<img class="mainshot" id="mainshot" src="${p.shots[0]}" alt="${p.n} screenshot">
+<div class="thumbs">${p.shots.map((s,i)=>`<img src="${s}" class="${i?'':'on'}" onclick="setShot(this,'${s}')" alt="Screenshot ${i+1}">`).join('')}</div>
+<p>${p.d}</p><div class="feat">${p.f.map(x=>`<span>${x}</span>`).join('')}</div>
+<div class="dactions"><button class="open" id="livebtn">Open Live Website Here</button>
+<a href="https://wa.me/923114033546?text=${encodeURIComponent('Assalam o Alaikum, mujhe '+p.n+' jaisi website chahiye')}" target="_blank" rel="noopener">WhatsApp: 0311 4033546</a></div></div>`;
+detail.classList.add('open');detail.scrollTop=0;document.body.style.overflow='hidden';
+document.getElementById('livebtn').onclick=()=>openViewer(p)}
+function setShot(el,src){document.getElementById('mainshot').src=src;document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+function closeDetail(){detail.classList.remove('open');document.body.style.overflow=''}
 const viewer=document.getElementById('viewer'),frame=document.getElementById('frame'),load=document.getElementById('load');
 function openViewer(p){document.getElementById('vtitle').textContent=p.n;load.style.display='flex';frame.src=p.u;viewer.classList.add('open');document.body.style.overflow='hidden'}
-function closeViewer(){viewer.classList.remove('open');frame.src='about:blank';document.body.style.overflow=''}
+function closeViewer(){viewer.classList.remove('open');frame.src='about:blank';if(!detail.classList.contains('open'))document.body.style.overflow=''}
 function reloadFrame(){load.style.display='flex';frame.src=frame.src}
 frame.onload=()=>load.style.display='none';
-addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeViewer();closeDetail()}});
 </script></body></html>
