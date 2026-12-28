@@ -201,7 +201,12 @@ const ICONS={
  cosmetics:'<path d="M10 3h4v7h-4zM9 10h6v4H9zM8 14h8v7H8zM10 3c1-1 3-1 4 0"/>',
  watch:'<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 2M9.5 6 9 3h6l-.5 3M9.5 18 9 21h6l-.5-3"/>',
  printing:'<path d="M7 8V3h10v5M5 8h14a2 2 0 0 1 2 2v6h-4M3 16v-6a2 2 0 0 1 2-2M7 13h10v8H7zM17 11h.01"/>',
- courier:'<path d="M3 8l9-4 9 4v8l-9 4-9-4V8ZM3 8l9 4 9-4M12 12v8M7.5 6l9 4"/>'
+ courier:'<path d="M3 8l9-4 9 4v8l-9 4-9-4V8ZM3 8l9 4 9-4M12 12v8M7.5 6l9 4"/>',
+ hotel:'<path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M16 10h3v11M3 21h18M8.5 7h2M8.5 11h2M12 15v6M9.5 21v-3h5v3"/>',
+ driving:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10h6M14.5 10h6M12 14.5V21"/>',
+ pet:'<circle cx="7" cy="8" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="8" r="2"/><path d="M12 11c3.5 0 6 2.6 6 5.2 0 2-1.6 3.3-3.6 3.3-1 0-1.5-.4-2.4-.4s-1.4.4-2.4.4C7.6 19.5 6 18.2 6 16.2 6 13.6 8.5 11 12 11Z"/>',
+ solar:'<circle cx="17" cy="6" r="3"/><path d="M17 1v1.5M22 6h-1.5M20.5 2.5l-1 1M3 21l3-9h13l-2 9H3ZM6 12l-1 9M10.5 12L10 21M15 12l.5 9M4.5 16.5h14"/>',
+ tractor:'<path d="M4 17V8h6l2 5h4l2 4M10 8V4h5v6M4 13h8"/><circle cx="7" cy="18" r="3.2"/><circle cx="18" cy="18.5" r="2.3"/><path d="M10.2 18h5.5"/>'
 };
 const CATEGORIES=[
  {id:"restaurant",name:"Restaurant",icon:"restaurant",videos:["restaurant"],demos:["royal","pizzaviza","foodys","dash","charsi","pizzahub"]},
@@ -228,7 +233,12 @@ const CATEGORIES=[
  {id:"cosmetics",name:"Cosmetics",icon:"cosmetics",tag:"Cosmetics website — products, shades aur offers customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["cosmetics"],demos:GENERAL_DEMOS},
  {id:"watch",name:"Watch Shop",icon:"watch",tag:"Watch shop website — naye models aur collection online, bharose ke saath. Pehle animated video dekhein, phir live demos test karein.",videos:["watch"],demos:GENERAL_DEMOS},
  {id:"printing",name:"Printing Press",icon:"printing",tag:"Printing press website — services, samples aur quote ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["printing"],demos:GENERAL_DEMOS},
- {id:"courier",name:"Courier",icon:"courier",tag:"Courier website — booking, rates aur parcel tracking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["courier"],demos:GENERAL_DEMOS}
+ {id:"courier",name:"Courier",icon:"courier",tag:"Courier website — booking, rates aur parcel tracking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["courier"],demos:GENERAL_DEMOS},
+ {id:"hotel",name:"Hotel / Guest House",icon:"hotel",tag:"Hotel website — rooms, facilities aur booking guest ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["hotel"],demos:GENERAL_DEMOS},
+ {id:"driving-school",name:"Driving School",icon:"driving",tag:"Driving school website — courses, timings aur admission ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["driving-school"],demos:GENERAL_DEMOS},
+ {id:"pet-shop",name:"Pet Shop",icon:"pet",tag:"Pet shop website — pets, food aur accessories customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["pet-shop"],demos:GENERAL_DEMOS},
+ {id:"solar",name:"Solar Company",icon:"solar",tag:"Solar company website — packages, savings aur free survey ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["solar"],demos:GENERAL_DEMOS},
+ {id:"tractor",name:"Tractor / Agriculture",icon:"tractor",tag:"Tractor aur agriculture website — models, implements aur service kisan ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["tractor"],demos:GENERAL_DEMOS}
 ];
 let chosen=null;
 const catsEl=document.getElementById('cats');
