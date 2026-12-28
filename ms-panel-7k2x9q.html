@@ -120,6 +120,31 @@
   .switch input:checked + .track::after{left:25px}
   .switch b{font-size:14.5px}
   .switch small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+  /* Reseller admin (inside Reseller section) */
+  .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .subtab{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 15px;font-weight:700;font-size:14px}
+  .subtab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .subtab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .rsrsub{display:none;animation:fadein .22s ease}
+  .rsrsub.on{display:block}
+  .warnbox{margin:12px 0;border-radius:var(--r);padding:14px 16px;font-size:13.5px;line-height:1.6;border:1px solid #f3ddae;background:#fff6e5;color:#6b4500}
+  .errbox{margin:12px 0;border-radius:var(--r);padding:14px 16px;font-size:13.5px;line-height:1.6;border:1px solid #f3c2bc;background:#fdeceb;color:#7c2115}
+  .okbox{margin:12px 0;border-radius:var(--r);padding:14px 16px;font-size:13.5px;line-height:1.6;border:1px solid #bfe6cf;background:#e9f7ef;color:#0b5130}
+  .permgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px;margin:8px 0 4px}
+  .perm{margin:0;cursor:pointer}
+  .perm input{display:none}
+  .perm span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--mut);font-size:13.5px;font-weight:700;line-height:1.35;transition:background .15s,color .15s,border-color .15s}
+  .perm span small{display:block;font-weight:600;font-size:11.5px;color:inherit;opacity:.75}
+  .perm input:checked + span{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tag.off{background:#fdeceb;color:var(--bad)}
+  .tag.taken{background:#fff4d6;color:#92600a}
+  .tag.added{background:#e9f7ef;color:var(--ok)}
+  .countrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+  .countrow:last-child{border-bottom:0}
+  .countrow b{flex:1;min-width:150px}
+  .countrow .num{font-weight:800;color:var(--blue);min-width:74px;text-align:right}
+  .countrow .lbl{color:var(--mut);font-size:12px;font-weight:600}
+  .pitchbox{white-space:pre-wrap;word-break:break-word;background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;color:var(--mut);margin-top:9px}
 </style>
 </head>
 <body>
@@ -373,13 +398,133 @@
   <!-- ===== Reseller ===== -->
   <section class="tab" id="tab-reseller">
     <h2 class="sectitle">Reseller</h2>
-    <p class="secsub">The reseller banner / button on the website.</p>
-    <div class="card">
-      <label>Reseller link (URL)</label><input id="rUrl" placeholder="https://...">
-      <label>Title</label><input id="rTitle" placeholder="Example: Become a Reseller">
-      <label>Text</label><textarea id="rText" rows="3"></textarea>
-      <label>Button text</label><input id="rButton" placeholder="Example: Reseller Login">
-      <div class="actions"><button class="btn primary" onclick="saveReseller()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Reseller</button></div>
+    <p class="secsub">Full reseller control inside this panel: reseller accounts, section permissions, leads, taken-lead history, and the reseller banner on the website. Same Firebase system as the old reseller admin (msr_users, msr_claims, msr_claimed).</p>
+    <div id="rsrStatus"></div>
+    <div class="grid" id="rsrStats"></div>
+    <div class="subtabs" role="tablist" aria-label="Reseller sections">
+      <button class="subtab on" data-rsrsub="users" onclick="rsrSub('users')"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M15.5 4.1a3.5 3.5 0 0 1 0 6.8"/></svg>Resellers</button>
+      <button class="subtab" data-rsrsub="leads" onclick="rsrSub('leads')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>Leads</button>
+      <button class="subtab" data-rsrsub="claims" onclick="rsrSub('claims')"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Claims History</button>
+      <button class="subtab" data-rsrsub="banner" onclick="rsrSub('banner')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>Website Banner</button>
+    </div>
+
+    <!-- Resellers -->
+    <div class="rsrsub on" id="rsr-sub-users">
+      <div class="card">
+        <h2 id="rsrUserFormTitle">Add reseller</h2>
+        <p class="sub">The password is set when the account is created, exactly like the old reseller admin. Firebase does not allow changing another account's password from a browser panel, so an existing password cannot be reset here — if a reseller forgets it, create a new username for them.</p>
+        <input type="hidden" id="rsrEditUid">
+        <div class="row2">
+          <div><label>Username (login name)</label><input id="rsrUsername" placeholder="Example: ali123" autocomplete="off"></div>
+          <div><label>Password (only for a new reseller)</label><input id="rsrPassword" type="text" placeholder="Set a password" autocomplete="off"></div>
+          <div><label>WhatsApp number (with country code)</label><input id="rsrWhatsapp" inputmode="tel" placeholder="Example: 923001234567"></div>
+          <div><label>Address</label><input id="rsrAddress" placeholder="House / street, area, city"></div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="rsrActive" checked>
+          <span class="track"></span>
+          <span><b>Account On</b><small>When off, this reseller cannot login.</small></span>
+        </label>
+        <label>Lead sections this reseller can see (tap to turn On / Off)</label>
+        <div class="permgrid" id="rsrPerms"></div>
+        <div class="actions">
+          <button class="btn primary" id="rsrUserSaveBtn" onclick="rsrSaveUser()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Reseller</button>
+          <button class="btn" onclick="rsrClearUserForm()">Clear</button>
+          <button class="btn" onclick="rsrReload()"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5"/></svg>Refresh</button>
+        </div>
+        <p class="hint" id="rsrUserHint"></p>
+      </div>
+      <input class="search" id="rsrUserSearch" placeholder="Search resellers by username or WhatsApp..." oninput="rsrRenderUsers()">
+      <div id="rsrUserList"></div>
+    </div>
+
+    <!-- Leads -->
+    <div class="rsrsub" id="rsr-sub-leads">
+      <div class="warnbox">
+        <b>How lead add / edit / delete works — please read.</b><br>
+        Leads live in static files (data/reseller/leads-&lt;section&gt;.json). A browser cannot edit those files, so this panel never changes the file itself. Instead, every add, edit and delete is saved in Firestore as an override record in the <b>msr_lead_overrides</b> collection: a deleted lead is marked hidden, an edited lead carries its new details, and a new lead is stored there in full. The reseller frontend must read msr_lead_overrides and apply it (hide deleted, show edited / added) — until the frontend does that and the Firestore rules allow msr_lead_overrides, a change saved here will not appear or disappear on the reseller side. Taken leads are separate: they hide through msr_claimed / msr_claims, like before.
+      </div>
+      <div class="card">
+        <h2>Lead counts by section</h2>
+        <p class="sub">Total comes from data/reseller/counts.json. Taken comes live from Firestore claims. Available is an estimate: total minus taken minus hidden plus added.</p>
+        <div id="rsrCounts"></div>
+      </div>
+      <div class="card">
+        <h2 id="rsrLeadFormTitle">Add lead</h2>
+        <input type="hidden" id="rsrLeadEditId">
+        <div class="row2">
+          <div><label>Section</label><select id="rsrLeadFormSec"></select></div>
+          <div><label>Channel</label><select id="rsrLeadChannel">
+            <option value="whatsapp">WhatsApp</option><option value="email">Email</option>
+            <option value="facebook">Facebook</option><option value="instagram">Instagram</option>
+            <option value="threads">Threads</option><option value="x">X</option>
+            <option value="youtube">YouTube</option><option value="olx">OLX</option>
+            <option value="linkedin">LinkedIn</option>
+          </select></div>
+        </div>
+        <label>Business / person name</label><input id="rsrLeadName" placeholder="Example: Royal Chicks">
+        <div class="row2">
+          <div><label>Type</label><input id="rsrLeadType" placeholder="Example: Restaurant"></div>
+          <div><label>Category</label><input id="rsrLeadCat" placeholder="Example: Pizza / Food"></div>
+          <div><label>Country</label><input id="rsrLeadCountry" placeholder="Example: Pakistan"></div>
+          <div><label>City</label><input id="rsrLeadCity" placeholder="Example: Sargodha"></div>
+          <div><label>Area</label><input id="rsrLeadArea" placeholder="Example: Satellite Town"></div>
+          <div><label>Phone (WhatsApp)</label><input id="rsrLeadPhone" inputmode="tel" placeholder="Example: +923001234567"></div>
+          <div><label>Email</label><input id="rsrLeadEmail" type="email" placeholder="Example: shop@example.com"></div>
+          <div><label>Contact link</label><input id="rsrLeadLink" placeholder="https://wa.me/923001234567 or profile link"></div>
+        </div>
+        <label>Ready message (pitch)</label><textarea id="rsrLeadPitch" rows="4"></textarea>
+        <div class="row2">
+          <div><label>Source (where this lead came from)</label><input id="rsrLeadSource" placeholder="Example: Facebook post"></div>
+          <div><label>Source link</label><input id="rsrLeadSrcLink" placeholder="https://..."></div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="rsrLeadSaveBtn" onclick="rsrSaveLead()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Lead</button>
+          <button class="btn" onclick="rsrClearLeadForm()">Clear</button>
+        </div>
+        <p class="hint" id="rsrLeadHint"></p>
+      </div>
+      <div class="card">
+        <h2>Browse leads</h2>
+        <div class="row2">
+          <div><label>Section</label><select id="rsrLeadSec" onchange="rsrLeadSecChange()"></select></div>
+          <div><label>Show</label><select id="rsrLeadFilter" onchange="rsrLeadShown=30;rsrRenderLeads()">
+            <option value="all">All leads</option>
+            <option value="available">Available only</option>
+            <option value="taken">Taken only</option>
+            <option value="hidden">Hidden / deleted only</option>
+            <option value="edited">Edited only</option>
+            <option value="added">Added by admin only</option>
+          </select></div>
+        </div>
+        <input class="search" id="rsrLeadSearch" placeholder="Search by name, phone, city, category..." oninput="rsrLeadShown=30;rsrRenderLeads()">
+        <p class="hint" id="rsrLeadMeta"></p>
+      </div>
+      <div id="rsrLeadList"></div>
+    </div>
+
+    <!-- Claims -->
+    <div class="rsrsub" id="rsr-sub-claims">
+      <div class="card">
+        <h2>Taken leads — who took what, and when</h2>
+        <p class="sub">Every lead messaged by a reseller, or by you as Admin, is saved here and hidden from all resellers. Release / Delete removes the claim, and the lead becomes available to everyone again.</p>
+        <input class="search" id="rsrClaimSearch" placeholder="Search by reseller username, lead name, city, phone..." oninput="rsrClaimShown=30;rsrRenderClaims()">
+        <p class="hint" id="rsrClaimMeta"></p>
+      </div>
+      <div id="rsrClaimList"></div>
+    </div>
+
+    <!-- Website banner (existing settings) -->
+    <div class="rsrsub" id="rsr-sub-banner">
+      <div class="card">
+        <h2>Reseller banner on the website</h2>
+        <p class="sub">The reseller banner / button shown on the public website.</p>
+        <label>Reseller link (URL)</label><input id="rUrl" placeholder="https://...">
+        <label>Title</label><input id="rTitle" placeholder="Example: Become a Reseller">
+        <label>Text</label><textarea id="rText" rows="3"></textarea>
+        <label>Button text</label><input id="rButton" placeholder="Example: Reseller Login">
+        <div class="actions"><button class="btn primary" onclick="saveReseller()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Reseller</button></div>
+      </div>
     </div>
   </section>
 
@@ -604,6 +749,7 @@ function showTab(name) {
   });
   var label = SECTIONS.filter(function (s) { return s[0] === name; })[0];
   $('headTitle').textContent = label ? label[1] : 'Admin';
+  if (name === 'reseller') rsrEnsure();
   toggleDrawer(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1512,6 +1658,759 @@ function importSeed() {
     $('importHint').textContent = 'Import failed: ' + ((e && (e.code || e.message)) || e);
     toast('Import failed: ' + ((e && (e.code || e.message)) || e));
   });
+}
+
+
+/* ============================================================
+   Reseller admin — inside the Reseller section of this panel.
+   Reuses the old reseller admin Firebase system:
+     msr_users/{uid}      reseller accounts + section permissions
+     msr_claims/{leadId}  who took which lead, and when
+     msr_claimed/{leadId} hide marker read by every reseller
+   Lead add / edit / delete cannot change the static JSON files
+   from a browser, so those changes are saved as overrides in:
+     msr_lead_overrides/{leadId}
+       { leadId, section, hidden, deleted, edited, added,
+         lead: {full lead fields}, updatedAt, updatedBy }
+   The reseller frontend must read msr_lead_overrides and apply
+   it, and the Firestore rules must allow that collection.
+   Lead files: data/reseller/leads-<section>.json + counts.json
+   ============================================================ */
+var RSR_SECTIONS = [
+  ['ff', 'Factories'], ['fsd', 'Faisalabad'], ['sgr', 'Sargodha Restaurants'],
+  ['dec', 'Decoration'], ['hot', 'Hot Website Countries'], ['pks', 'Pakistan Sellers'],
+  ['eml', 'Email Leads'], ['web', 'Website Leads'], ['meta', 'Meta Ads Leads'],
+  ['tb', 'TradeBull Leads'], ['job', 'Work Wanted'], ['need', 'Website Wanted'],
+  ['smg', 'Smog Hub'],
+  ['t1', 'Target 1'], ['t2', 'Target 2'], ['t3', 'Target 3'], ['t4', 'Target 4']
+];
+var RSR_LEAD_SECTIONS = RSR_SECTIONS.slice(0, 13); /* targets reuse other sections' leads */
+function rsrSecName(k) {
+  for (var i = 0; i < RSR_SECTIONS.length; i++) if (RSR_SECTIONS[i][0] === k) return RSR_SECTIONS[i][1];
+  return k || '';
+}
+var rsrUsers = [], rsrClaims = [], rsrOverrides = {}, rsrCounts = null;
+var rsrLeadsCache = {}, rsrLeadSec = 'ff', rsrLeadShown = 30, rsrClaimShown = 30;
+var rsrStarted = false, rsrSignedIn = false, rsrCreatedPw = {};
+var rsrErr = { users: '', claims: '', overrides: '', counts: '', auth: '' };
+var rsrLoaded = { users: false, claims: false, overrides: false };
+
+function rsrDb() {
+  return (window.firebase && firebase.apps && firebase.apps.length && firebase.firestore)
+    ? firebase.firestore() : null;
+}
+function rsrErrText(e) {
+  var c = (e && e.code) || '';
+  if (c.indexOf('permission-denied') >= 0) return 'Permission denied by Firestore rules.';
+  if (c.indexOf('email-already-in-use') >= 0) return 'This username already exists. Choose another.';
+  if (c.indexOf('weak-password') >= 0) return 'Password must be at least 6 characters long.';
+  if (c.indexOf('network') >= 0) return 'Network problem. Check your connection and try again.';
+  return 'Something went wrong: ' + ((e && (e.code || e.message)) || e);
+}
+function rsrFmtDate(ts) {
+  try {
+    var d = ts && ts.toDate ? ts.toDate() : new Date(ts);
+    if (isNaN(d)) return '';
+    return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  } catch (e) { return ''; }
+}
+function rsrSub(name) {
+  document.querySelectorAll('.subtab').forEach(function (b) {
+    b.classList.toggle('on', b.getAttribute('data-rsrsub') === name);
+  });
+  ['users', 'leads', 'claims', 'banner'].forEach(function (k) {
+    $('rsr-sub-' + k).classList.toggle('on', k === name);
+  });
+  if (name === 'leads') rsrLoadLeads(rsrLeadSec);
+}
+function rsrBuildStatic() {
+  if ($('rsrPerms').innerHTML) return;
+  $('rsrPerms').innerHTML = RSR_SECTIONS.map(function (s) {
+    return '<label class="perm"><input type="checkbox" value="' + s[0] + '"><span>' +
+      esc(s[1]) + '<small data-rsrcount="' + s[0] + '"></small></span></label>';
+  }).join('');
+  var opts = RSR_LEAD_SECTIONS.map(function (s) {
+    return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>';
+  }).join('');
+  $('rsrLeadSec').innerHTML = opts;
+  $('rsrLeadFormSec').innerHTML = opts;
+  $('rsrLeadSec').value = rsrLeadSec;
+  $('rsrLeadFormSec').value = rsrLeadSec;
+}
+function rsrEnsure() {
+  rsrBuildStatic();
+  if (rsrStarted) return;
+  rsrStarted = true;
+  rsrRenderAll();
+  MusaDB.init().then(function () {
+    if (!window.firebase || !firebase.auth) throw new Error('Firebase SDK not loaded');
+    return new Promise(function (resolve) {
+      if (firebase.auth().currentUser) return resolve(firebase.auth().currentUser);
+      var done = false;
+      var un = firebase.auth().onAuthStateChanged(function (u) {
+        if (u && !done) { done = true; un(); resolve(u); }
+      });
+      setTimeout(function () {
+        if (!done) { done = true; try { un(); } catch (e) {} resolve(firebase.auth().currentUser); }
+      }, 6000);
+    });
+  }).then(function (user) {
+    if (!user) {
+      rsrErr.auth = 'Admin Firebase sign-in is not active, so reseller data cannot load. Lock the panel and unlock it again with the PIN.';
+      rsrStarted = false;
+      rsrRenderAll();
+      return;
+    }
+    rsrSignedIn = true;
+    rsrErr.auth = '';
+    var db = rsrDb();
+    db.collection('msr_users').onSnapshot(function (snap) {
+      rsrUsers = snap.docs.map(function (d) {
+        var u = d.data(); u.uid = d.id; return u;
+      }).sort(function (a, b) { return String(a.username).localeCompare(String(b.username)); });
+      rsrLoaded.users = true; rsrErr.users = '';
+      rsrRenderAll();
+    }, function (e) { rsrErr.users = rsrErrText(e); rsrRenderAll(); });
+    db.collection('msr_claims').onSnapshot(function (snap) {
+      rsrClaims = snap.docs.map(function (d) {
+        var c = d.data(); c.id = d.id; return c;
+      }).sort(function (a, b) {
+        var ta = a.claimedAt && a.claimedAt.toMillis ? a.claimedAt.toMillis() : 0;
+        var tb = b.claimedAt && b.claimedAt.toMillis ? b.claimedAt.toMillis() : 0;
+        return tb - ta;
+      });
+      rsrLoaded.claims = true; rsrErr.claims = '';
+      rsrRenderAll();
+    }, function (e) { rsrErr.claims = rsrErrText(e); rsrRenderAll(); });
+    db.collection('msr_lead_overrides').onSnapshot(function (snap) {
+      rsrOverrides = {};
+      snap.docs.forEach(function (d) { rsrOverrides[d.id] = d.data(); });
+      rsrLoaded.overrides = true; rsrErr.overrides = '';
+      rsrRenderAll();
+    }, function (e) {
+      rsrErr.overrides = rsrErrText(e) +
+        ' Lead add / edit / delete needs the msr_lead_overrides collection allowed in the Firestore rules (admin write, logged-in read).';
+      rsrRenderAll();
+    });
+    rsrLoadCounts();
+  }).catch(function (e) {
+    rsrErr.auth = rsrErrText(e);
+    rsrStarted = false;
+    rsrRenderAll();
+  });
+}
+function rsrReload() {
+  rsrLeadsCache = {};
+  rsrLoadCounts(true);
+  if (currentTab === 'reseller') rsrLoadLeads(rsrLeadSec, true);
+  toast('Refreshing reseller data...');
+}
+function rsrLoadCounts(force) {
+  if (rsrCounts && !force) { rsrRenderCounts(); return; }
+  fetch('data/reseller/counts.json').then(function (r) {
+    if (!r.ok) throw new Error('counts ' + r.status);
+    return r.json();
+  }).then(function (d) {
+    rsrCounts = d || {}; rsrErr.counts = '';
+    rsrRenderAll();
+  }).catch(function () {
+    rsrCounts = null;
+    rsrErr.counts = 'data/reseller/counts.json could not be loaded yet, so section totals may show as a dash until the lead files are in place.';
+    rsrRenderAll();
+  });
+}
+function rsrClaimOf(id) {
+  for (var i = 0; i < rsrClaims.length; i++) if (rsrClaims[i].id === id) return rsrClaims[i];
+  return null;
+}
+function rsrTakenBySec() {
+  var m = {};
+  rsrClaims.forEach(function (c) { m[c.section] = (m[c.section] || 0) + 1; });
+  return m;
+}
+function rsrOverrideStats() {
+  var hidden = {}, added = {}, edited = 0, hiddenTotal = 0, addedTotal = 0;
+  Object.keys(rsrOverrides).forEach(function (id) {
+    var o = rsrOverrides[id];
+    if (o.hidden) { hidden[o.section] = (hidden[o.section] || 0) + 1; hiddenTotal++; }
+    if (o.added && !o.hidden) { added[o.section] = (added[o.section] || 0) + 1; addedTotal++; }
+    if (o.edited) edited++;
+  });
+  return { hidden: hidden, added: added, edited: edited, hiddenTotal: hiddenTotal, addedTotal: addedTotal };
+}
+function rsrRenderAll() {
+  rsrRenderStatus(); rsrRenderStats(); rsrRenderCounts();
+  rsrRenderUsers(); rsrRenderClaims();
+  if (rsrLeadsCache[rsrLeadSec]) rsrRenderLeads();
+  var el = $('count-reseller');
+  if (el && rsrLoaded.users) { el.style.display = ''; el.textContent = rsrUsers.length; }
+}
+function rsrRenderStatus() {
+  var box = $('rsrStatus'); if (!box) return;
+  var msgs = [];
+  if (rsrErr.auth) msgs.push(['errbox', '<b>Not signed in.</b> ' + esc(rsrErr.auth)]);
+  if (rsrErr.users) msgs.push(['errbox', '<b>Resellers could not load.</b> ' + esc(rsrErr.users)]);
+  if (rsrErr.claims) msgs.push(['errbox', '<b>Claims could not load.</b> ' + esc(rsrErr.claims)]);
+  if (rsrErr.overrides) msgs.push(['warnbox', '<b>Lead overrides are blocked.</b> ' + esc(rsrErr.overrides)]);
+  if (rsrErr.counts) msgs.push(['warnbox', esc(rsrErr.counts)]);
+  if (!msgs.length && rsrSignedIn && rsrLoaded.users && rsrLoaded.claims) {
+    msgs.push(['okbox', '<b>Connected.</b> Resellers and claims are live from Firestore. Changes here apply on the reseller side right away, except lead add / edit / delete, which works through msr_lead_overrides as explained in the Leads tab.']);
+  } else if (!msgs.length) {
+    msgs.push(['warnbox', 'Loading reseller data from Firestore...']);
+  }
+  box.innerHTML = msgs.map(function (m) { return '<div class="' + m[0] + '">' + m[1] + '</div>'; }).join('');
+}
+function rsrRenderStats() {
+  var box = $('rsrStats'); if (!box) return;
+  var active = rsrUsers.filter(function (u) { return u.active !== false; }).length;
+  var total = null;
+  if (rsrCounts) {
+    total = 0;
+    RSR_LEAD_SECTIONS.forEach(function (s) { total += Number(rsrCounts[s[0]] || 0); });
+  }
+  var ov = rsrOverrideStats();
+  var cards = [
+    [rsrLoaded.users ? rsrUsers.length : null, 'Resellers'],
+    [rsrLoaded.users ? active : null, 'Active resellers'],
+    [total, 'Leads in files'],
+    [rsrLoaded.claims ? rsrClaims.length : null, 'Leads taken'],
+    [ov.hiddenTotal, 'Leads hidden / deleted'],
+    [ov.addedTotal, 'Leads added by admin']
+  ];
+  box.innerHTML = cards.map(function (c) {
+    return '<div class="stat">' + icon('reseller') + '<b>' +
+      (c[0] == null ? '—' : Number(c[0]).toLocaleString()) + '</b><span>' + esc(c[1]) + '</span></div>';
+  }).join('');
+}
+function rsrRenderCounts() {
+  var box = $('rsrCounts'); if (!box) return;
+  var taken = rsrTakenBySec(), ov = rsrOverrideStats();
+  box.innerHTML = RSR_SECTIONS.map(function (s) {
+    var k = s[0];
+    var total = rsrCounts && rsrCounts[k] != null ? Number(rsrCounts[k]) : null;
+    var avail = total == null ? null
+      : Math.max(0, total - (taken[k] || 0) - (ov.hidden[k] || 0) + (ov.added[k] || 0));
+    var permEl = document.querySelector('[data-rsrcount="' + k + '"]');
+    if (permEl) permEl.textContent = total == null ? '' : total.toLocaleString() + ' leads';
+    return '<div class="countrow"><b>' + esc(s[1]) + '</b>' +
+      '<span class="lbl">Total</span><span class="num">' + (total == null ? '—' : total.toLocaleString()) + '</span>' +
+      '<span class="lbl">Taken</span><span class="num">' + (taken[k] || 0).toLocaleString() + '</span>' +
+      '<span class="lbl">Available</span><span class="num">' + (avail == null ? '—' : avail.toLocaleString()) + '</span></div>';
+  }).join('');
+}
+
+/* ---------- Resellers ---------- */
+function rsrPermsSelected() {
+  return Array.prototype.map.call(
+    document.querySelectorAll('#rsrPerms input:checked'),
+    function (x) { return x.value; });
+}
+function rsrSetPerms(list) {
+  document.querySelectorAll('#rsrPerms input').forEach(function (x) {
+    x.checked = (list || []).indexOf(x.value) >= 0;
+  });
+}
+function rsrClearUserForm() {
+  $('rsrEditUid').value = ''; $('rsrUsername').value = ''; $('rsrUsername').disabled = false;
+  $('rsrPassword').value = ''; $('rsrPassword').disabled = false;
+  $('rsrWhatsapp').value = ''; $('rsrAddress').value = '';
+  $('rsrActive').checked = true; rsrSetPerms([]);
+  $('rsrUserFormTitle').textContent = 'Add reseller';
+  $('rsrUserHint').textContent = '';
+}
+function rsrEditUser(uid) {
+  var u = null;
+  rsrUsers.forEach(function (x) { if (x.uid === uid) u = x; });
+  if (!u) return;
+  $('rsrEditUid').value = u.uid;
+  $('rsrUsername').value = u.username || ''; $('rsrUsername').disabled = true;
+  $('rsrPassword').value = ''; $('rsrPassword').disabled = true;
+  $('rsrWhatsapp').value = u.whatsapp || ''; $('rsrAddress').value = u.address || '';
+  $('rsrActive').checked = u.active !== false;
+  rsrSetPerms(u.sections || []);
+  $('rsrUserFormTitle').textContent = 'Edit reseller: ' + (u.username || '');
+  $('rsrUserHint').textContent = 'Username and password cannot be changed here. Everything else saves live.';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function rsrSaveUser() {
+  var db = rsrDb();
+  if (!db || !rsrSignedIn) { toast('Not signed in to Firebase. Lock and unlock the panel again.'); return; }
+  var editUid = $('rsrEditUid').value;
+  var w = $('rsrWhatsapp').value.replace(/[^0-9]/g, '');
+  var secs = rsrPermsSelected();
+  var active = $('rsrActive').checked;
+  var hint = $('rsrUserHint');
+  if (w.length < 10) { hint.textContent = 'Enter the WhatsApp number with country code, for example 923001234567.'; return; }
+  if (editUid) {
+    var u = null;
+    rsrUsers.forEach(function (x) { if (x.uid === editUid) u = x; });
+    if (!secs.length && !confirm((u ? u.username : 'This reseller') + ' will have no lead sections. Save anyway?')) return;
+    db.collection('msr_users').doc(editUid).update({
+      whatsapp: w, address: $('rsrAddress').value.trim(), sections: secs, active: active,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function () {
+      toast('Reseller saved: ' + (u ? u.username : ''));
+      rsrClearUserForm();
+    }).catch(function (e) { hint.textContent = rsrErrText(e); });
+    return;
+  }
+  var username = $('rsrUsername').value.trim();
+  var pw = $('rsrPassword').value;
+  if (!username || !pw) { hint.textContent = 'Username and password are required.'; return; }
+  if (!/^[A-Za-z0-9._-]{3,30}$/.test(username)) {
+    hint.textContent = 'Username must be 3-30 letters, numbers, dot, dash or underscore.'; return;
+  }
+  if (pw.length < 6) { hint.textContent = 'Password must be at least 6 characters long.'; return; }
+  if (!secs.length) { hint.textContent = 'Select at least one lead section for this reseller.'; return; }
+  if (rsrUsers.some(function (x) { return String(x.username).toLowerCase() === username.toLowerCase(); })) {
+    hint.textContent = 'This username already exists. Choose another.'; return;
+  }
+  var btn = $('rsrUserSaveBtn'); btn.disabled = true;
+  var secApp = null, uid = null;
+  /* Secondary Firebase app, same method as the old reseller admin,
+     so creating the reseller does not log the admin out. The config
+     is read from the already-initialised default app. */
+  secApp = firebase.initializeApp(firebase.app().options, 'msr-secondary-' + Date.now());
+  secApp.auth().createUserWithEmailAndPassword(username.toLowerCase() + '@musastorereseller.local', pw)
+    .then(function (cred) {
+      uid = cred.user.uid;
+      return db.collection('msr_users').doc(uid).set({
+        username: username, whatsapp: w, address: $('rsrAddress').value.trim(),
+        sections: secs, active: active,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }).then(function () {
+      rsrCreatedPw[uid] = pw; /* memory only, for the WhatsApp details message */
+      return secApp.auth().signOut();
+    }).then(function () {
+      toast('Reseller added: ' + username + '. Use "Send on WhatsApp" in the list to send the login details.');
+      rsrClearUserForm();
+    }).catch(function (e) {
+      hint.textContent = rsrErrText(e);
+      if (secApp && uid && secApp.auth().currentUser) {
+        return secApp.auth().currentUser.delete().catch(function () {});
+      }
+    }).then(function () {
+      btn.disabled = false;
+      if (secApp) return secApp.delete().catch(function () {});
+    });
+}
+function rsrToggleUser(uid) {
+  var u = null;
+  rsrUsers.forEach(function (x) { if (x.uid === uid) u = x; });
+  if (!u || !rsrDb()) return;
+  var next = u.active === false;
+  rsrDb().collection('msr_users').doc(uid).update({
+    active: next, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function () {
+    toast(u.username + ' is now ' + (next ? 'ON' : 'OFF') + '.');
+  }).catch(function (e) { toast(rsrErrText(e)); });
+}
+function rsrDeleteUser(uid) {
+  var u = null;
+  rsrUsers.forEach(function (x) { if (x.uid === uid) u = x; });
+  if (!u || !rsrDb()) return;
+  if (!confirm('Delete reseller ' + u.username + '?\n\nTheir account record is removed and they cannot login. Their taken leads stay in Claims History. The same username cannot be created again later, because the Firebase login itself cannot be deleted from this panel.')) return;
+  rsrDb().collection('msr_users').doc(uid).delete().then(function () {
+    delete rsrCreatedPw[uid];
+    toast('Reseller deleted: ' + u.username);
+    if ($('rsrEditUid').value === uid) rsrClearUserForm();
+  }).catch(function (e) { toast(rsrErrText(e)); });
+}
+function rsrSendDetails(uid) {
+  var u = null;
+  rsrUsers.forEach(function (x) { if (x.uid === uid) u = x; });
+  if (!u) return;
+  var secs = (u.sections || []).map(rsrSecName).join(', ');
+  var link = ($('rUrl') && $('rUrl').value.trim()) || '';
+  var msg = 'Assalam o Alaikum ' + u.username + ', your Musa Store for Reseller account is ready.\n\n' +
+    'Username: ' + u.username +
+    (rsrCreatedPw[uid] ? '\nPassword: ' + rsrCreatedPw[uid] : '') +
+    '\nYour lead sections: ' + secs +
+    (link ? '\n\nLogin here: ' + link : '') +
+    '\n\nOpen the link and enter your username and password on the login screen. Your leads will be waiting for you.';
+  if (!rsrCreatedPw[uid]) toast('Password is not included because it was not set in this session. Add it yourself before sending if needed.');
+  window.open('https://wa.me/' + String(u.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank');
+}
+function rsrUserHistory(username) {
+  rsrSub('claims');
+  $('rsrClaimSearch').value = username;
+  rsrClaimShown = 30;
+  rsrRenderClaims();
+}
+function rsrRenderUsers() {
+  var box = $('rsrUserList'); if (!box) return;
+  if (!rsrLoaded.users) {
+    box.innerHTML = '<div class="empty">' + (rsrErr.users ? 'Resellers could not load. ' + esc(rsrErr.users) : 'Loading resellers...') + '</div>';
+    return;
+  }
+  var q = (($('rsrUserSearch') && $('rsrUserSearch').value) || '').toLowerCase();
+  var list = rsrUsers.filter(function (u) {
+    return !q || (String(u.username) + ' ' + String(u.whatsapp || '')).toLowerCase().indexOf(q) >= 0;
+  });
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">' + (rsrUsers.length ? 'No reseller matches your search.' : 'No resellers yet. Add the first reseller above.') + '</div>';
+    return;
+  }
+  box.innerHTML = list.map(function (u) {
+    var taken = rsrClaims.filter(function (c) { return c.resellerUid === u.uid; }).length;
+    var secs = (u.sections && u.sections.length)
+      ? u.sections.map(function (k) { return '<span class="tag">' + esc(rsrSecName(k)) + '</span>'; }).join(' ')
+      : '<span class="tag taken">No lead sections</span>';
+    return '<div class="item"><div class="thumb">' + icon('reseller') + '</div>' +
+      '<div class="grow"><b>' + esc(u.username) +
+      (u.active === false ? '<span class="tag off">ACCOUNT OFF</span>' : '<span class="tag added">ACCOUNT ON</span>') +
+      '<span class="tag taken">' + taken.toLocaleString() + ' taken</span></b>' +
+      '<small>WhatsApp: ' + esc(u.whatsapp || '—') + (u.address ? ' · ' + esc(u.address) : '') + '</small>' +
+      '<small style="white-space:normal">' + secs + '</small></div>' +
+      '<div class="acts">' +
+      '<button class="btn small" onclick="rsrEditUser(this.dataset.uid)" data-uid="' + esc(u.uid) + '">Edit</button>' +
+      '<button class="btn small" onclick="rsrToggleUser(this.dataset.uid)" data-uid="' + esc(u.uid) + '">' + (u.active === false ? 'Turn On' : 'Turn Off') + '</button>' +
+      '<button class="btn small" onclick="rsrSendDetails(this.dataset.uid)" data-uid="' + esc(u.uid) + '">Send on WhatsApp</button>' +
+      '<button class="btn small" onclick="rsrUserHistory(this.dataset.name)" data-name="' + esc(u.username) + '">History</button>' +
+      '<button class="btn small danger" onclick="rsrDeleteUser(this.dataset.uid)" data-uid="' + esc(u.uid) + '">Delete</button>' +
+      '</div></div>';
+  }).join('');
+}
+
+/* ---------- Leads ---------- */
+function rsrLeadSecChange() {
+  rsrLeadSec = $('rsrLeadSec').value;
+  $('rsrLeadFormSec').value = rsrLeadSec;
+  rsrLeadShown = 30;
+  rsrLoadLeads(rsrLeadSec);
+}
+function rsrLoadLeads(sec, force) {
+  if (rsrLeadsCache[sec] && !force) { rsrRenderLeads(); return; }
+  $('rsrLeadMeta').textContent = 'Loading ' + rsrSecName(sec) + ' leads...';
+  $('rsrLeadList').innerHTML = '<div class="empty">Loading leads...</div>';
+  fetch('data/reseller/leads-' + sec + '.json').then(function (r) {
+    if (!r.ok) throw new Error('leads ' + r.status);
+    return r.json();
+  }).then(function (d) {
+    rsrLeadsCache[sec] = Array.isArray(d) ? d : [];
+    rsrRenderLeads();
+  }).catch(function () {
+    delete rsrLeadsCache[sec];
+    $('rsrLeadMeta').textContent = '';
+    $('rsrLeadList').innerHTML = '<div class="empty">data/reseller/leads-' + esc(sec) +
+      '.json could not be loaded. The lead files may not be copied into this website yet. ' +
+      'Added leads from Firestore overrides, if any, are listed below once overrides load.</div>' +
+      rsrAddedOnlyHTML(sec);
+  });
+}
+function rsrMergedLeads(sec) {
+  var base = rsrLeadsCache[sec] || [];
+  var seen = {};
+  var out = base.map(function (l) {
+    seen[l.id] = true;
+    var o = rsrOverrides[l.id];
+    var m = {};
+    Object.keys(l).forEach(function (k) { m[k] = l[k]; });
+    if (o && o.lead) Object.keys(o.lead).forEach(function (k) { m[k] = o.lead[k]; });
+    m.id = l.id; m._sec = sec;
+    m._hidden = !!(o && o.hidden); m._edited = !!(o && o.edited); m._added = false;
+    return m;
+  });
+  Object.keys(rsrOverrides).forEach(function (id) {
+    var o = rsrOverrides[id];
+    if (o.section !== sec || seen[id] || !o.lead) return;
+    var m = {};
+    Object.keys(o.lead).forEach(function (k) { m[k] = o.lead[k]; });
+    m.id = id; m._sec = sec;
+    m._hidden = !!o.hidden; m._edited = !!o.edited; m._added = !!o.added;
+    out.unshift(m);
+  });
+  return out;
+}
+function rsrLeadTags(l) {
+  var claim = rsrClaimOf(l.id);
+  var t = '';
+  if (l._added) t += '<span class="tag added">ADDED</span>';
+  if (l._edited) t += '<span class="tag">EDITED</span>';
+  if (l._hidden) t += '<span class="tag off">HIDDEN / DELETED</span>';
+  if (claim) t += '<span class="tag taken">TAKEN BY ' + esc(String(claim.resellerUsername || '').toUpperCase()) + '</span>';
+  return t;
+}
+function rsrLeadItemHTML(l) {
+  var claim = rsrClaimOf(l.id);
+  var meta = [l.type || l.cat, l.area, l.city, l.country, l.phone, l.email]
+    .filter(Boolean).join(' · ');
+  var acts = '';
+  if (!claim && !l._hidden) {
+    acts += '<button class="btn small primary" onclick="rsrTakeLead(this.dataset.id)" data-id="' + esc(l.id) + '">Take Lead Myself</button>';
+  }
+  acts += '<button class="btn small" onclick="rsrEditLead(this.dataset.id)" data-id="' + esc(l.id) + '">Edit</button>';
+  if (l._hidden) {
+    acts += '<button class="btn small" onclick="rsrRestoreLead(this.dataset.id)" data-id="' + esc(l.id) + '">Restore</button>';
+  } else {
+    acts += '<button class="btn small danger" onclick="rsrDeleteLead(this.dataset.id)" data-id="' + esc(l.id) + '">Delete</button>';
+  }
+  if (l.link) acts += '<button class="btn small" onclick="rsrOpenLead(this.dataset.id)" data-id="' + esc(l.id) + '">Open Link</button>';
+  if (l.pitch) acts += '<button class="btn small" onclick="rsrCopyPitch(this.dataset.id)" data-id="' + esc(l.id) + '">Copy Message</button>';
+  return '<div class="item"><div class="thumb">' + icon('website') + '</div>' +
+    '<div class="grow"><b>' + esc(l.name || '(no name)') + rsrLeadTags(l) + '</b>' +
+    '<small>ID: ' + esc(l.id) + ' · ' + esc(l.ch || l.channel || '') + (meta ? ' · ' + esc(meta) : '') + '</small>' +
+    (claim ? '<small>Taken by ' + esc(claim.resellerUsername || '') + ' · ' + esc(rsrFmtDate(claim.claimedAt)) + '</small>' : '') +
+    '</div><div class="acts">' + acts + '</div></div>';
+}
+function rsrAddedOnlyHTML(sec) {
+  var added = rsrMergedLeads(sec).filter(function (l) { return l._added; });
+  return added.map(rsrLeadItemHTML).join('');
+}
+function rsrRenderLeads() {
+  var box = $('rsrLeadList'); if (!box) return;
+  if (!rsrLeadsCache[rsrLeadSec]) return; /* loading / error state already shown */
+  var filter = $('rsrLeadFilter').value;
+  var q = ($('rsrLeadSearch').value || '').toLowerCase();
+  var all = rsrMergedLeads(rsrLeadSec);
+  var list = all.filter(function (l) {
+    var claim = rsrClaimOf(l.id);
+    if (filter === 'available' && (claim || l._hidden)) return false;
+    if (filter === 'taken' && !claim) return false;
+    if (filter === 'hidden' && !l._hidden) return false;
+    if (filter === 'edited' && !l._edited) return false;
+    if (filter === 'added' && !l._added) return false;
+    if (!q) return true;
+    return [l.name, l.phone, l.email, l.city, l.country, l.cat, l.type, l.id]
+      .join(' ').toLowerCase().indexOf(q) >= 0;
+  });
+  $('rsrLeadMeta').textContent = rsrSecName(rsrLeadSec) + ': ' + all.length.toLocaleString() +
+    ' leads loaded (file + overrides), ' + list.length.toLocaleString() + ' match the current filter.';
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">No leads match. Try another section, filter or search.</div>';
+    return;
+  }
+  box.innerHTML = list.slice(0, rsrLeadShown).map(rsrLeadItemHTML).join('') +
+    (list.length > rsrLeadShown
+      ? '<button class="btn primary" style="width:100%;justify-content:center" onclick="rsrLeadShown+=30;rsrRenderLeads()">Show More (' +
+        (list.length - rsrLeadShown).toLocaleString() + ' more)</button>'
+      : '');
+}
+function rsrFindLead(id) {
+  var list = rsrMergedLeads(rsrLeadSec);
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function rsrClearLeadForm() {
+  $('rsrLeadEditId').value = '';
+  ['rsrLeadName', 'rsrLeadType', 'rsrLeadCat', 'rsrLeadCountry', 'rsrLeadCity',
+   'rsrLeadArea', 'rsrLeadPhone', 'rsrLeadEmail', 'rsrLeadLink', 'rsrLeadPitch',
+   'rsrLeadSource', 'rsrLeadSrcLink'].forEach(function (id) { $(id).value = ''; });
+  $('rsrLeadChannel').value = 'whatsapp';
+  $('rsrLeadFormSec').value = rsrLeadSec;
+  $('rsrLeadFormTitle').textContent = 'Add lead';
+  $('rsrLeadHint').textContent = '';
+}
+function rsrEditLead(id) {
+  var l = rsrFindLead(id); if (!l) return;
+  $('rsrLeadEditId').value = id;
+  $('rsrLeadFormSec').value = rsrLeadSec;
+  $('rsrLeadChannel').value = l.ch || l.channel || 'whatsapp';
+  $('rsrLeadName').value = l.name || '';
+  $('rsrLeadType').value = l.type || '';
+  $('rsrLeadCat').value = l.cat || '';
+  $('rsrLeadCountry').value = l.country || '';
+  $('rsrLeadCity').value = l.city || '';
+  $('rsrLeadArea').value = l.area || '';
+  $('rsrLeadPhone').value = (l.phone && String(l.phone).indexOf('@') < 0) ? l.phone : '';
+  $('rsrLeadEmail').value = l.email || (l.phone && String(l.phone).indexOf('@') >= 0 ? l.phone : '');
+  $('rsrLeadLink').value = l.link || '';
+  $('rsrLeadPitch').value = l.pitch || '';
+  $('rsrLeadSource').value = l.source || '';
+  $('rsrLeadSrcLink').value = l.srclink || '';
+  $('rsrLeadFormTitle').textContent = 'Edit lead: ' + (l.name || id);
+  $('rsrLeadHint').textContent = 'Saving writes a Firestore override. The static JSON file itself is not changed.';
+  $('rsrLeadFormTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function rsrLeadFromForm(existing) {
+  var l = {};
+  if (existing) Object.keys(existing).forEach(function (k) {
+    if (k.charAt(0) !== '_') l[k] = existing[k];
+  });
+  l.name = $('rsrLeadName').value.trim();
+  l.type = $('rsrLeadType').value.trim();
+  l.cat = $('rsrLeadCat').value.trim();
+  l.ch = $('rsrLeadChannel').value;
+  l.country = $('rsrLeadCountry').value.trim();
+  l.city = $('rsrLeadCity').value.trim();
+  l.area = $('rsrLeadArea').value.trim();
+  l.phone = $('rsrLeadPhone').value.trim();
+  l.email = $('rsrLeadEmail').value.trim();
+  l.link = $('rsrLeadLink').value.trim();
+  l.pitch = $('rsrLeadPitch').value.trim();
+  l.source = $('rsrLeadSource').value.trim();
+  l.srclink = $('rsrLeadSrcLink').value.trim();
+  if (!l.link && l.ch === 'whatsapp' && l.phone) {
+    l.link = 'https://wa.me/' + l.phone.replace(/\D/g, '');
+  }
+  if (!l.link && l.ch === 'email' && l.email) l.link = 'mailto:' + l.email;
+  return l;
+}
+function rsrSaveLead() {
+  var db = rsrDb();
+  if (!db || !rsrSignedIn) { toast('Not signed in to Firebase. Lock and unlock the panel again.'); return; }
+  var sec = $('rsrLeadFormSec').value;
+  var editId = $('rsrLeadEditId').value;
+  var hint = $('rsrLeadHint');
+  if (!$('rsrLeadName').value.trim()) { hint.textContent = 'Lead name is required.'; return; }
+  var existing = editId ? rsrFindLead(editId) : null;
+  var lead = rsrLeadFromForm(existing);
+  var id = editId || ('adm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  lead.id = id;
+  var prev = rsrOverrides[id] || {};
+  var doc = {
+    leadId: id, section: sec,
+    hidden: !!prev.hidden, deleted: !!prev.deleted,
+    edited: !!editId && !prev.added, added: !!prev.added || !editId,
+    lead: lead, updatedBy: 'Admin',
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  var btn = $('rsrLeadSaveBtn'); btn.disabled = true;
+  db.collection('msr_lead_overrides').doc(id).set(doc).then(function () {
+    btn.disabled = false;
+    toast(editId ? 'Lead edit saved as Firestore override.' : 'Lead added in Firestore overrides.');
+    rsrClearLeadForm();
+    if (sec !== rsrLeadSec) { $('rsrLeadSec').value = sec; rsrLeadSecChange(); }
+  }).catch(function (e) {
+    btn.disabled = false;
+    hint.textContent = rsrErrText(e) +
+      ' If this is a permission error, the Firestore rules must allow msr_lead_overrides for the admin.';
+  });
+}
+function rsrDeleteLead(id) {
+  var l = rsrFindLead(id); if (!l || !rsrDb()) return;
+  var msg = l._added
+    ? 'Delete added lead "' + (l.name || id) + '"? Its Firestore override record will be removed completely.'
+    : 'Delete lead "' + (l.name || id) + '"?\n\nThe static JSON file cannot be changed from the browser, so this lead is marked hidden in Firestore (msr_lead_overrides). It disappears for resellers only when the frontend applies overrides. You can Restore it here any time.';
+  if (!confirm(msg)) return;
+  var ref = rsrDb().collection('msr_lead_overrides').doc(id);
+  var job;
+  if (l._added) {
+    job = ref.delete();
+  } else {
+    var prev = rsrOverrides[id] || {};
+    var doc = {
+      leadId: id, section: rsrLeadSec, hidden: true, deleted: true,
+      edited: !!prev.edited, added: false, updatedBy: 'Admin',
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    if (prev.lead) doc.lead = prev.lead;
+    job = ref.set(doc);
+  }
+  job.then(function () { toast('Lead deleted / hidden: ' + (l.name || id)); })
+     .catch(function (e) { toast(rsrErrText(e)); });
+}
+function rsrRestoreLead(id) {
+  var l = rsrFindLead(id); if (!l || !rsrDb()) return;
+  var prev = rsrOverrides[id] || {};
+  var ref = rsrDb().collection('msr_lead_overrides').doc(id);
+  var job = prev.edited || prev.added
+    ? ref.update({ hidden: false, deleted: false, updatedBy: 'Admin',
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
+    : ref.delete();
+  job.then(function () { toast('Lead restored: ' + (l.name || id)); })
+     .catch(function (e) { toast(rsrErrText(e)); });
+}
+function rsrCopyPitch(id) {
+  var l = rsrFindLead(id); if (!l || !l.pitch) return;
+  var done = function () { toast('Message copied.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(l.pitch).then(done).catch(function () { toast('Copy failed in this browser.'); });
+  } else toast('Copy is not available in this browser.');
+}
+function rsrOpenLead(id) {
+  var l = rsrFindLead(id); if (!l || !l.link) return;
+  window.open(l.link, '_blank');
+}
+/* Admin takes a lead himself — same claim transaction and the same
+   record fields as the old reseller admin, so the existing
+   Firestore rules accept it. resellerUsername is "Admin". */
+function rsrTakeLead(id) {
+  var l = rsrFindLead(id); if (!l || !rsrDb()) return;
+  var user = window.firebase && firebase.auth ? firebase.auth().currentUser : null;
+  if (!user) { toast('Admin sign-in is not active. Lock and unlock the panel again.'); return; }
+  if (rsrClaimOf(id)) { toast('This lead was already taken.'); return; }
+  if (!confirm('Take lead "' + (l.name || id) + '" yourself?\n\nIt will move to Claims History under Admin and hide from all resellers.')) return;
+  var db = rsrDb();
+  var claimedRef = db.collection('msr_claimed').doc(id);
+  var claimRef = db.collection('msr_claims').doc(id);
+  var takenByOther = false;
+  db.runTransaction(function (tx) {
+    return tx.get(claimedRef).then(function (a) {
+      if (a.exists) { takenByOther = true; return; }
+      var now = firebase.firestore.FieldValue.serverTimestamp();
+      tx.set(claimedRef, { section: rsrLeadSec, leadId: id, claimedAt: now });
+      tx.set(claimRef, {
+        leadId: id, section: rsrLeadSec,
+        name: l.name || '', type: l.type || '',
+        channel: l.ch || l.channel || '', category: l.cat || '',
+        country: l.country || '', city: l.city || '', area: l.area || '',
+        phone: (l.phone && String(l.phone).indexOf('@') < 0) ? l.phone : (l.email || l.phone || ''),
+        link: l.link || '', pitch: l.pitch || '',
+        resellerUid: user.uid, resellerUsername: 'Admin', claimedAt: now
+      });
+    });
+  }).then(function () {
+    if (takenByOther) { toast('That lead was already taken by a reseller.'); return; }
+    toast('Lead taken by Admin. It is now in Claims History.');
+    if (l.ch === 'whatsapp' && l.phone) {
+      window.open('https://wa.me/' + String(l.phone).replace(/\D/g, '') +
+        (l.pitch ? '?text=' + encodeURIComponent(l.pitch) : ''), '_blank');
+    } else if (l.link) {
+      if (l.pitch && l.ch !== 'email') rsrCopyPitch(id);
+      window.open(l.link, '_blank');
+    }
+  }).catch(function (e) { toast(rsrErrText(e)); });
+}
+
+/* ---------- Claims history ---------- */
+function rsrReleaseClaim(id) {
+  var c = rsrClaimOf(id); if (!c || !rsrDb()) return;
+  if (!confirm('Release / delete this claim?\n\nLead: ' + (c.name || id) +
+      '\nTaken by: ' + (c.resellerUsername || '') +
+      '\n\nThe lead becomes available to all resellers again and is removed from that history.')) return;
+  var batch = rsrDb().batch();
+  batch.delete(rsrDb().collection('msr_claims').doc(id));
+  batch.delete(rsrDb().collection('msr_claimed').doc(id));
+  batch.commit().then(function () {
+    toast('Claim released. Lead is available again: ' + (c.name || id));
+  }).catch(function (e) { toast(rsrErrText(e)); });
+}
+function rsrRenderClaims() {
+  var box = $('rsrClaimList'); if (!box) return;
+  if (!rsrLoaded.claims) {
+    box.innerHTML = '<div class="empty">' + (rsrErr.claims ? 'Claims could not load. ' + esc(rsrErr.claims) : 'Loading claims...') + '</div>';
+    return;
+  }
+  var q = (($('rsrClaimSearch') && $('rsrClaimSearch').value) || '').toLowerCase();
+  var list = rsrClaims.filter(function (c) {
+    if (!q) return true;
+    return [c.resellerUsername, c.name, c.city, c.country, c.phone, rsrSecName(c.section)]
+      .join(' ').toLowerCase().indexOf(q) >= 0;
+  });
+  $('rsrClaimMeta').textContent = rsrClaims.length.toLocaleString() + ' taken leads in total, ' +
+    list.length.toLocaleString() + ' match the current search.';
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">' + (rsrClaims.length ? 'No claim matches your search.' : 'No leads taken yet. When a reseller or Admin messages a lead, it will appear here.') + '</div>';
+    return;
+  }
+  box.innerHTML = list.slice(0, rsrClaimShown).map(function (c) {
+    var meta = [c.type || c.category, c.area, c.city, c.country, c.phone].filter(Boolean).join(' · ');
+    return '<div class="item"><div class="thumb">' + icon('comments') + '</div>' +
+      '<div class="grow"><b>' + esc(c.name || '(no name)') +
+      '<span class="tag">' + esc(rsrSecName(c.section)) + '</span></b>' +
+      '<small>Taken by <b>' + esc(c.resellerUsername || '') + '</b> · ' + esc(rsrFmtDate(c.claimedAt)) + '</small>' +
+      '<small>' + esc(c.channel || '') + (meta ? ' · ' + esc(meta) : '') + '</small></div>' +
+      '<div class="acts">' +
+      (c.link ? '<button class="btn small" onclick="window.open(this.dataset.link,\'_blank\')" data-link="' + esc(c.link) + '">Open Link</button>' : '') +
+      '<button class="btn small danger" onclick="rsrReleaseClaim(this.dataset.id)" data-id="' + esc(c.id) + '">Release / Delete Claim</button>' +
+      '</div></div>';
+  }).join('') +
+  (list.length > rsrClaimShown
+    ? '<button class="btn primary" style="width:100%;justify-content:center" onclick="rsrClaimShown+=30;rsrRenderClaims()">Show More (' +
+      (list.length - rsrClaimShown).toLocaleString() + ' more)</button>'
+    : '');
 }
 
 /* Stay unlocked for this browser session after a refresh.
