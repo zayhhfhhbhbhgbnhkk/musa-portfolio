@@ -231,7 +231,12 @@ const ICONS={
  catering:'<path d="M4 17a8 8 0 0 1 16 0M2.5 17h19M12 9V7M10 6.5a2 2 0 1 1 4 0M5 20.5h14M7 13.5c1-1.6 2.6-2.6 4.5-2.9"/>',
  tent:'<path d="M12 4 2.5 20h19L12 4ZM12 11l-4.5 9h9L12 11ZM12 4v3M5.5 20l2-4M18.5 20l-2-4"/>',
  language:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>',
- computerinstitute:'<rect x="3" y="6" width="18" height="11" rx="2"/><path d="M12 17v2.5M8 21h8M7.5 10.5 12 8l4.5 2.5L12 13l-4.5-2.5ZM16.5 11.5V14"/>'
+ computerinstitute:'<rect x="3" y="6" width="18" height="11" rx="2"/><path d="M12 17v2.5M8 21h8M7.5 10.5 12 8l4.5 2.5L12 13l-4.5-2.5ZM16.5 11.5V14"/>',
+ interior:'<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M4 21h16M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5M8 17h8M12 3v4M9.5 7h5l-1.2 3h-2.6L9.5 7Z"/>',
+ construction:'<path d="M6 21V9h9v12M6 21h15M9 12h2M9 15.5h2M12.5 12h.01M12.5 15.5h.01M4 9V3h17M4 3v6M18 3v5M16.5 8h3l-1.5 2.5L16.5 8Z"/>',
+ steel:'<path d="M5 4h14M5 20h14M8 4v16M16 4v16M8 12h8M5 4v3M19 4v3M5 17v3M19 17v3M2.5 8.5h.01M21.5 8.5h.01M2.5 15.5h.01M21.5 15.5h.01"/>',
+ marble:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M6 8c3-2 5 1 8-1 2-1.3 4-.5 6 .5M5.5 15c2.5-2.5 5 .5 7.5-1.5 2-1.6 4.5-1 6.5.5M9 21c1-3-.5-5 1.5-7.5"/>',
+ law:'<path d="M12 3v18M8 21h8M12 6H5M12 6h7M5 6l-2.5 6a3.8 3.8 0 0 0 5 0L5 6ZM19 6l-2.5 6a3.8 3.8 0 0 0 5 0L19 6ZM10 3.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>'
 };
 const CATEGORIES=[
  {id:"restaurant",name:"Restaurant",icon:"restaurant",videos:["restaurant"],demos:["royal","pizzaviza","foodys","dash","charsi","pizzahub"]},
@@ -288,7 +293,12 @@ const CATEGORIES=[
  {id:"catering",name:"Catering Service",icon:"catering",tag:"Catering service website — menu, packages aur booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["catering"],demos:GENERAL_DEMOS},
  {id:"tent",name:"Tent Service",icon:"tent",tag:"Tent service website — tent, shamiana aur event booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["tent"],demos:GENERAL_DEMOS},
  {id:"language",name:"Language Institute",icon:"language",tag:"Language institute website — courses, timings aur admission student ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["language"],demos:GENERAL_DEMOS},
- {id:"computer-institute",name:"Computer Institute",icon:"computerinstitute",tag:"Computer institute website — courses, timings aur admission student ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["computer-institute"],demos:GENERAL_DEMOS}
+ {id:"computer-institute",name:"Computer Institute",icon:"computerinstitute",tag:"Computer institute website — courses, timings aur admission student ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["computer-institute"],demos:GENERAL_DEMOS},
+ {id:"interior",name:"Interior Design",icon:"interior",tag:"Interior design website — ghar aur office ke designs, portfolio aur consultation booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["interior"],demos:GENERAL_DEMOS},
+ {id:"construction",name:"Construction Company",icon:"construction",tag:"Construction company website — projects, services aur quote ki darkhwast customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["construction"],demos:GENERAL_DEMOS},
+ {id:"steel",name:"Steel Fabrication",icon:"steel",tag:"Steel fabrication website — gates, grills aur steel kaam ke designs customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["steel"],demos:GENERAL_DEMOS},
+ {id:"marble",name:"Marble Shop",icon:"marble",tag:"Marble shop website — marble aur granite ke designs aur selection customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["marble"],demos:GENERAL_DEMOS},
+ {id:"law",name:"Law Firm",icon:"law",tag:"Law firm website — legal services, wakeel ka taaruf aur consultation booking client ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["law"],demos:GENERAL_DEMOS}
 ];
 let chosen=null;
 const catsEl=document.getElementById('cats');
