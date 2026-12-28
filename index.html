@@ -32,6 +32,38 @@
 .ms-viewer iframe{flex:1;width:100%;border:0}
 .ms-viewer-bar{display:flex;gap:10px;padding:12px 16px;border-top:1px solid #e0f2fe;background:#f0f9ff}
 .ms-viewer-bar a{flex:1;text-align:center}
+
+.ms-quick{padding:28px 0 4px}
+.ms-quick-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.ms-quick-grid{grid-template-columns:1fr 1fr}}
+.ms-quick-card{position:relative;text-align:left;border:1.5px solid #bae6fd;border-radius:28px;padding:28px 24px;cursor:pointer;overflow:hidden;background:linear-gradient(150deg,#e0f2fe,#fff 65%);box-shadow:0 18px 40px rgba(2,132,199,.14);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;font-family:inherit;width:100%}
+.ms-quick-card:hover{transform:translateY(-5px);box-shadow:0 26px 52px rgba(2,132,199,.22)}
+.ms-quick-card:active{transform:scale(.985)}
+.ms-quick-card--videos{background:linear-gradient(150deg,#0284c7,#38bdf8 60%,#7dd3fc);border-color:#0284c7;color:#fff}
+.ms-quick-ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:#fff;color:#0284c7;box-shadow:0 14px 28px rgba(2,132,199,.28);margin-bottom:16px;animation:msQuickFloat 3.6s ease-in-out infinite}
+.ms-quick-ico .ms-icon{width:30px;height:30px}
+@keyframes msQuickFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ms-quick-card h3{margin:0;font-size:24px;font-weight:900;letter-spacing:-.02em;color:#0c4a6e}
+.ms-quick-card--videos h3{color:#fff}
+.ms-quick-card p{margin:8px 0 0;font-size:15px;line-height:1.6;font-weight:600;color:#475569}
+.ms-quick-card--videos p{color:#e0f2fe}
+.ms-quick-cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:13px 20px;border-radius:999px;background:#0284c7;color:#fff;font-weight:900;font-size:15px;box-shadow:0 12px 24px rgba(2,132,199,.32)}
+.ms-quick-card--videos .ms-quick-cta{background:#fff;color:#0284c7}
+.ms-quick-cta .ms-icon{width:18px;height:18px}
+.ms-quick-play{position:absolute;right:18px;top:18px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;color:#fff;animation:msPlayPulse 2s ease-out infinite}
+.ms-quick-play .ms-icon{width:24px;height:24px;margin-left:3px}
+@keyframes msPlayPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.ms-reseller-view{position:fixed;inset:0;z-index:96;background:#fff;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .45s cubic-bezier(.22,1,.36,1);visibility:hidden}
+.ms-reseller-view.is-open{transform:none;visibility:visible}
+.ms-reseller-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,#f0f9ff,#fff);border-bottom:1px solid #e0f2fe;box-shadow:0 6px 20px rgba(2,132,199,.08)}
+.ms-back-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1.5px solid #bae6fd;background:#fff;color:#0284c7;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(2,132,199,.14);font-family:inherit;transition:transform .25s,box-shadow .25s}
+.ms-back-btn:hover{transform:translateX(-2px);box-shadow:0 10px 22px rgba(2,132,199,.2)}
+.ms-back-btn .ms-icon{width:18px;height:18px;transform:rotate(180deg)}
+.ms-reseller-head h2{margin:0;font-size:19px;color:#0c4a6e;flex:1}
+.ms-reseller-head small{display:block;font-size:12px;color:#64748b;font-weight:700}
+.ms-reseller-frame-wrap{flex:1;position:relative;background:#f0f9ff}
+.ms-reseller-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ms-reseller-loading{position:absolute;inset:0;display:grid;place-items:center;color:#0284c7;font-weight:800;font-size:15px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -128,6 +160,11 @@
       <span>Create My Category Website<small>Free demo for your business type</small></span>
       <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
     </a>
+    <a class="ms-drawer-link" href="#" data-nav="videos">
+      <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-video"/></svg></span>
+      <span>Videos<small>Watch all videos, TikTok style</small></span>
+      <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
+    </a>
     <a class="ms-drawer-link" href="#" data-nav="resellers-login">
       <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-login"/></svg></span>
       <span>Resellers Login<small>Partner panel and leads</small></span>
@@ -216,6 +253,28 @@
           <div class="ms-stat-label">Free Demo</div>
           <p class="ms-stat-note">See it first, pay later</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Dashboard quick actions: Videos + Resellers, prominent on dashboard -->
+  <section class="ms-quick" aria-label="Videos and Resellers">
+    <div class="ms-wrap">
+      <div class="ms-quick-grid">
+        <button class="ms-quick-card ms-quick-card--videos ms-reveal" id="btnVideosDash" type="button" data-open-videos>
+          <span class="ms-quick-play" aria-hidden="true"><svg class="ms-icon"><use href="#ms-i-play"/></svg></span>
+          <span class="ms-quick-ico"><svg class="ms-icon"><use href="#ms-i-video"/></svg></span>
+          <h3>Videos</h3>
+          <p>Watch all our videos in a full-screen TikTok style feed. Scroll, like, comment and save.</p>
+          <span class="ms-quick-cta"><svg class="ms-icon"><use href="#ms-i-play"/></svg> Watch Videos</span>
+        </button>
+        <button class="ms-quick-card ms-reveal ms-reveal--d1" id="btnResellerDash" type="button" data-nav="resellers-login">
+          <span class="ms-quick-ico"><svg class="ms-icon"><use href="#ms-i-login"/></svg></span>
+          <h3>Resellers</h3>
+          <p>Reseller partner panel, right here inside Musa Store. Open it, work, and come back with the back button.</p>
+          <span class="ms-quick-cta"><svg class="ms-icon"><use href="#ms-i-arrow"/></svg> Open Reseller Panel</span>
+        </button>
       </div>
     </div>
   </section>
@@ -459,6 +518,20 @@
   <div class="ms-viewer-bar">
     <a class="ms-btn ms-btn--ghost" id="pvOpen" target="_blank" rel="noopener" href="#">Open Live Website</a>
     <a class="ms-btn ms-btn--primary" id="pvWhats" target="_blank" rel="noopener" href="#">I Want a Website Like This</a>
+  </div>
+</section>
+
+
+<section class="ms-reseller-view" id="resellerView" aria-label="Reseller panel">
+  <div class="ms-reseller-head">
+    <button class="ms-back-btn" id="resellerBack" type="button" aria-label="Back to dashboard">
+      <svg class="ms-icon"><use href="#ms-i-arrow"/></svg> Back
+    </button>
+    <h2>Resellers<small>Musa Store partner panel</small></h2>
+  </div>
+  <div class="ms-reseller-frame-wrap">
+    <div class="ms-reseller-loading" id="resellerLoading">Loading reseller panel...</div>
+    <iframe id="resellerFrame" title="Musa Store reseller panel" loading="lazy"></iframe>
   </div>
 </section>
 
