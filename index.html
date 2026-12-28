@@ -1,730 +1,469 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Musa Store — Professional Websites, Social Media, Premium Accounts & Courses</title>
-<meta name="description" content="Musa Store: professional business websites with online ordering, admin panel and WhatsApp orders. 65 business categories with videos and live demos. FREE demo first. Plus social media services, premium accounts, courses and SMM.">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musa Store — Professional Websites, Social Media, Premium Accounts &amp; Courses</title>
+<meta name="description" content="Musa Store makes professional business websites with online ordering, admin panel and WhatsApp orders. Free demo first.">
+<link rel="icon" href="images/musa-logo-cut.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/feed.css">
 <style>
-:root{--navy:#06153d;--navy2:#0a2470;--blue:#0057e7;--sky:#00a3ff;--gold:#ffb020;--gold2:#ffd27a;--ink:#0d1b3e;--mut:#52627f;--line:#e3ebfb;--bg:#f4f7ff;--green:#16a34a;--r:24px;--sh:0 18px 44px rgba(8,32,110,.12);--sh2:0 30px 64px rgba(0,64,200,.20)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;width:100%;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:1180px;margin:auto;padding:0 18px}
-::selection{background:var(--gold);color:#3d2a00}
-/* header */
-header{position:sticky;top:0;z-index:80;background:linear-gradient(180deg,rgba(6,21,61,.97),rgba(8,30,86,.94));backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 14px 38px rgba(4,16,58,.4);border-bottom:1px solid rgba(255,176,32,.28)}
-.hbar{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1180px;margin:auto}
-.hbar .lg{width:52px;height:52px;border-radius:15px;object-fit:contain;background:#fff;padding:3px;box-shadow:0 0 0 2px rgba(255,176,32,.55),0 10px 24px rgba(0,0,0,.35);animation:float 4.5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.brand{color:#fff}.brand b{font-size:21px;letter-spacing:-.02em}.brand span{display:block;font-size:9.5px;color:var(--gold2);letter-spacing:.26em;font-weight:800}
-.hwa{position:relative;overflow:hidden;margin-left:auto;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-weight:900;padding:12px 20px;border-radius:999px;border:0;font-size:14px;white-space:nowrap;box-shadow:0 10px 26px rgba(22,163,74,.5);transition:transform .2s}
-.hwa:active{transform:scale(.96)}
-.topnav{display:flex;gap:7px;overflow-x:auto;padding:2px 14px 13px;max-width:1180px;margin:auto;scrollbar-width:none}
-.topnav::-webkit-scrollbar{display:none}
-.topnav a{flex:0 0 auto;color:#dbe7ff;font-weight:800;font-size:13.5px;padding:9px 17px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);transition:.25s}
-.topnav a:hover{transform:translateY(-1px);border-color:rgba(255,176,32,.7)}
-.topnav a.on{background:linear-gradient(135deg,var(--gold),#ff8a00);color:#3d2a00;border-color:transparent;box-shadow:0 10px 24px rgba(255,150,0,.45)}
-/* hero */
-.hero{position:relative;color:#fff;text-align:center;padding:64px 18px 58px;overflow:hidden;background:radial-gradient(900px 460px at 50% -160px,rgba(0,163,255,.6),transparent 65%),radial-gradient(620px 340px at 96% 6%,rgba(255,176,32,.45),transparent 65%),radial-gradient(520px 320px at 4% 90%,rgba(0,87,231,.55),transparent 65%),linear-gradient(165deg,#050f33 0%,#0a2470 48%,#0057e7 100%)}
-.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px);background-size:27px 27px;opacity:.32;mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent)}
-.hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:140px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
-.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
-.orb1{width:150px;height:150px;left:6%;top:16%;background:radial-gradient(circle at 35% 35%,rgba(255,210,122,.95),rgba(255,138,0,.15) 70%);animation:drift 9s ease-in-out infinite}
-.orb2{width:96px;height:96px;right:8%;top:34%;background:radial-gradient(circle at 35% 35%,rgba(125,211,252,.95),rgba(0,87,231,.12) 70%);animation:drift 11s ease-in-out infinite reverse}
-.orb3{width:56px;height:56px;left:16%;bottom:22%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.9),rgba(0,163,255,.1) 70%);animation:drift 8s ease-in-out infinite}
-@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-22px)}}
-.hero>*{position:relative;z-index:2}
-.hero .biglogo{width:148px;height:148px;margin:0 auto 20px;border-radius:38px;object-fit:contain;background:linear-gradient(160deg,#fff,#eaf2ff);padding:9px;box-shadow:0 30px 64px rgba(0,0,0,.45),0 0 0 6px rgba(255,176,32,.32),0 0 70px rgba(255,176,32,.35);animation:float 4.5s ease-in-out infinite}
-.hero .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,176,32,.16);border:1.5px solid rgba(255,176,32,.85);color:var(--gold2);font-weight:900;font-size:12.5px;letter-spacing:.1em;padding:9px 19px;border-radius:999px;margin-bottom:18px;backdrop-filter:blur(6px)}
-.hero .pill i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.hero h1{font-size:clamp(35px,7.6vw,64px);line-height:1.05;letter-spacing:-.03em;max-width:900px;margin:auto;font-weight:900}
-.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--gold2),var(--gold) 55%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#d7e6ff;max-width:720px;margin:19px auto 0;font-size:16.5px;line-height:1.72}
-.ctas{margin-top:28px;display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
-.bigcta{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-weight:900;font-size:17px;padding:17px 34px;border-radius:999px;border:0;box-shadow:0 16px 36px rgba(22,163,74,.5);transition:transform .2s,box-shadow .2s}
-.bigcta:hover{transform:translateY(-2px);box-shadow:0 22px 44px rgba(22,163,74,.55)}
-.bigcta:active,.ghost:active{transform:scale(.97)}
-.bigcta:after,.hwa:after,.stickycta button:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-22deg);animation:shine 3.2s ease-in-out infinite}
-@keyframes shine{0%,55%{left:-80%}85%,100%{left:130%}}
-.ghost{display:inline-block;background:rgba(255,255,255,.1);color:#fff;font-weight:900;font-size:16px;padding:16px 29px;border-radius:999px;border:2px solid rgba(255,255,255,.55);backdrop-filter:blur(8px);transition:.2s}
-.ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
-.stats{max-width:980px;margin:42px auto 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.stat{background:linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.32);border-radius:22px;padding:19px 6px;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px rgba(2,10,40,.3);transition:transform .25s}
-.stat:hover{transform:translateY(-4px)}
-.stat b{font-size:clamp(21px,4.6vw,32px);color:var(--gold);display:block;letter-spacing:-.02em}
-.stat span{font-size:10.5px;color:#d7e6ff;font-weight:800;letter-spacing:.07em}
-.marquee{position:relative;z-index:3;background:linear-gradient(90deg,#ff8a00,var(--gold),#ff8a00);color:#3d2a00;font-weight:900;overflow:hidden;white-space:nowrap;padding:12px 0;font-size:14px;letter-spacing:.05em;box-shadow:0 14px 34px rgba(255,150,0,.35)}
-.marquee div{display:inline-block;animation:mq 26s linear infinite}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-/* sections */
-section{padding:60px 0;scroll-margin-top:118px;position:relative}
-section.alt{background:linear-gradient(180deg,#fff,#fbfcff)}
-.kick{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--blue);font-weight:900;letter-spacing:.22em;font-size:12px;text-align:center}
-.kick:before,.kick:after{content:"";width:36px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold))}
-.kick:after{background:linear-gradient(90deg,var(--gold),transparent)}
-h2{font-size:clamp(28px,5.6vw,42px);letter-spacing:-.025em;text-align:center;margin-top:9px;font-weight:900}
-.sub{color:var(--mut);margin:13px auto 34px;line-height:1.72;text-align:center;max-width:700px;font-size:15.5px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:16px}
-.scard{position:relative;background:linear-gradient(180deg,#fff,#fbfcff);border:1.5px solid var(--line);border-radius:var(--r);padding:27px 21px;box-shadow:var(--sh);transition:transform .3s cubic-bezier(.2,.8,.25,1),box-shadow .3s,border-color .3s;overflow:hidden}
-.scard:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--blue),var(--sky),var(--gold));opacity:0;transition:.3s}
-.scard:hover{transform:translateY(-7px);border-color:#b9d2fb;box-shadow:var(--sh2)}
-.scard:hover:before{opacity:1}
-.scard:active{transform:scale(.985)}
-.scard .ic{width:62px;height:62px;border-radius:19px;background:linear-gradient(140deg,var(--navy2),var(--blue) 60%,var(--sky));display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 14px 28px rgba(0,64,200,.36),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .3s}
-.scard:hover .ic{transform:scale(1.07) rotate(-3deg)}
-.scard .ic.gold{background:linear-gradient(140deg,#f59e0b,var(--gold) 60%,#ffcf6b);box-shadow:0 14px 28px rgba(245,158,11,.4),inset 0 1px 0 rgba(255,255,255,.5)}
-.scard .ic svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.scard h3{font-size:18.5px;margin-bottom:8px;letter-spacing:-.01em}
-.scard p{color:var(--mut);font-size:14px;line-height:1.66}
-.scard ul{list-style:none;margin-top:13px}
-.scard li{font-size:13.5px;color:#33456e;padding:5px 0 5px 25px;position:relative;line-height:1.45}
-.scard li:before{content:"";position:absolute;left:2px;top:9px;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
-.scard .go{display:inline-block;margin-top:17px;background:linear-gradient(135deg,#eef4ff,#e2edff);color:var(--navy2);font-weight:900;padding:11px 21px;border-radius:999px;border:1px solid #cbdefc;font-size:14px;transition:.25s}
-.scard .go:hover{background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;box-shadow:0 12px 26px rgba(0,87,231,.4)}
-.scard .go:active{transform:scale(.96)}
-.searchbar{max-width:580px;margin:0 auto 26px;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #d7e0f2;border-radius:999px;padding:7px 9px 7px 21px;box-shadow:var(--sh);transition:.25s}
-.searchbar:focus-within{border-color:var(--gold);box-shadow:0 18px 42px rgba(255,176,32,.3)}
-.searchbar svg{width:20px;height:20px;stroke:#64748f;fill:none;stroke-width:2.2;stroke-linecap:round;flex:0 0 auto}
-.searchbar input{flex:1;border:0;outline:0;font-size:16px;font-family:inherit;min-width:0;background:transparent;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:13px}
-.cat{position:relative;background:linear-gradient(180deg,#fff,#fbfcff);border:1.5px solid var(--line);border-radius:22px;padding:21px 12px 17px;text-align:center;transition:transform .28s cubic-bezier(.2,.8,.25,1),box-shadow .28s,border-color .28s;box-shadow:0 8px 22px rgba(8,32,110,.06);width:100%;overflow:hidden;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
-.cat:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 40px rgba(245,158,11,.26)}
-.cat:active{transform:scale(.96)}
-.cat svg{width:43px;height:43px;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 11px;display:block;transition:transform .3s}
-.cat:hover svg{transform:scale(1.12)}
-.cat b{font-size:15px;display:block;line-height:1.3;color:var(--ink)}
-.cat span{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--green);display:block;margin-top:7px}
-.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
-.filters button{background:#fff;border:1.5px solid #d7e0f2;color:#33456e;font-weight:900;padding:11px 21px;border-radius:999px;font-size:14px;transition:.25s;box-shadow:0 6px 16px rgba(8,32,110,.05)}
-.filters button:hover{transform:translateY(-2px);border-color:var(--sky)}
-.filters button.on{background:linear-gradient(135deg,var(--navy2),var(--blue) 60%,var(--sky));color:#fff;border-color:transparent;box-shadow:0 14px 30px rgba(0,64,200,.36)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.proj{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--sh);transition:transform .32s cubic-bezier(.2,.8,.25,1),box-shadow .32s;text-align:left;padding:0;width:100%;animation:pop .55s cubic-bezier(.2,.9,.3,1.15) both}
-.proj:hover{transform:translateY(-7px);box-shadow:var(--sh2)}
-.proj:active{transform:scale(.985)}
-.proj .cover{position:relative;display:block;overflow:hidden}
-.proj .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,21,61,.42))}
-.proj .cover img{width:100%;height:176px;object-fit:cover;background:#eef4ff;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
-.proj:hover .cover img{transform:scale(1.07)}
-.proj .cover img.logoimg{object-fit:contain;padding:26px}
-.proj .tag{position:absolute;z-index:2;top:13px;left:13px;background:linear-gradient(135deg,var(--gold),#ff8a00);color:#3d2a00;font-size:11px;font-weight:900;letter-spacing:.12em;padding:6px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.proj .tag.live{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff}
-.proj .body{padding:18px;display:block}.proj h3{font-size:17.5px;margin-bottom:5px;color:var(--ink);letter-spacing:-.01em}
-.proj p{color:var(--mut);font-size:14px;line-height:1.56;min-height:44px}
-.proj .open{display:block;text-align:center;background:linear-gradient(135deg,var(--navy2),var(--blue) 60%,var(--sky));color:#fff;font-weight:900;padding:14px;border-radius:15px;margin-top:13px;box-shadow:0 12px 26px rgba(0,64,200,.32);transition:.25s}
-.proj:hover .open{box-shadow:0 16px 34px rgba(0,87,231,.45)}
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px}
-.stepcard{background:radial-gradient(300px 180px at 90% -40px,rgba(255,176,32,.5),transparent),linear-gradient(165deg,#0b2a7a,var(--blue) 62%,#0090ff);color:#fff;border-radius:26px;padding:28px 23px;box-shadow:0 20px 44px rgba(0,50,160,.32);position:relative;overflow:hidden;transition:transform .3s}
-.stepcard:hover{transform:translateY(-6px)}
-.stepcard .no{font-size:54px;font-weight:900;line-height:1;background:linear-gradient(180deg,var(--gold2),#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stepcard h3{font-size:18.5px;margin:13px 0 8px}
-.stepcard p{color:#d7e6ff;font-size:14px;line-height:1.68}
-.whygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(242px,1fr));gap:16px}
-.whycard{background:linear-gradient(180deg,#fff,#fbfcff);border:1.5px solid var(--line);border-radius:var(--r);padding:25px;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s}
-.whycard:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
-.whycard .ic{width:54px;height:54px;border-radius:17px;background:linear-gradient(150deg,#fff7e6,#ffeec9);border:1.5px solid #f5d78e;display:flex;align-items:center;justify-content:center;margin-bottom:14px;transition:transform .3s}
-.whycard:hover .ic{transform:scale(1.08) rotate(-3deg)}
-.whycard .ic svg{width:28px;height:28px;stroke:#b07d10;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.whycard h3{font-size:17px;margin-bottom:7px}.whycard p{color:var(--mut);font-size:14px;line-height:1.66}
-.faq{max-width:830px;margin:auto}
-.faqitem{background:#fff;border:1.5px solid var(--line);border-radius:21px;margin-bottom:12px;overflow:hidden;box-shadow:0 8px 24px rgba(8,32,110,.05);transition:border-color .3s,box-shadow .3s}
-.faqitem.open{border-color:#b9d2fb;box-shadow:var(--sh)}
-.faqitem button{width:100%;background:none;border:0;text-align:left;padding:20px 23px;font-weight:900;font-size:16px;color:var(--ink);display:flex;gap:12px;align-items:center}
-.faqitem button svg{margin-left:auto;flex:0 0 auto;width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.2,.8,.25,1)}
-.faqitem.open button svg{transform:rotate(180deg)}
-.faqitem .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.25,1)}
-.faqitem .ans>div{overflow:hidden}
-.faqitem .ans p{padding:0 23px 21px;color:var(--mut);line-height:1.72;font-size:15px}
-.faqitem.open .ans{grid-template-rows:1fr}
-.contact{position:relative;overflow:hidden;text-align:center;background:radial-gradient(640px 320px at 90% -70px,rgba(255,176,32,.55),transparent),radial-gradient(520px 300px at 0% 110%,rgba(0,163,255,.5),transparent),linear-gradient(135deg,var(--navy),var(--navy2) 45%,var(--blue) 80%,#0090ff);border-radius:34px;padding:54px 22px;color:#fff;box-shadow:0 30px 64px rgba(0,50,160,.38)}
-.contact p{color:#d7e6ff;line-height:1.72;max-width:590px;margin:13px auto 26px}
-.contact .nums{margin-top:24px;font-weight:900;font-size:18px;color:var(--gold2);letter-spacing:.02em}
-footer{background:linear-gradient(180deg,#081c52,var(--navy));color:#b9cdf5;text-align:center;padding:44px 16px 116px;font-size:13.5px;line-height:2;border-top:1px solid rgba(255,176,32,.3)}
-footer img{width:66px;height:66px;object-fit:contain;background:#fff;border-radius:17px;padding:4px;margin:0 auto 11px;box-shadow:0 0 0 2px rgba(255,176,32,.5)}
-footer b{color:#fff;font-size:17px}
-footer .reseller{display:inline-block;margin-top:13px;font-size:12px;font-weight:800;color:#b9cdf5;border:1px solid rgba(255,255,255,.35);padding:8px 19px;border-radius:999px;transition:.25s}
-footer .reseller:hover{border-color:var(--gold);color:var(--gold2)}
-.tabbar{display:none}
-@media(max-width:820px){
- body{padding-bottom:78px}
- .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;background:rgba(6,21,61,.94);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:8px 5px;box-shadow:0 22px 48px rgba(3,12,44,.5)}
- .tabbar a{flex:1;text-align:center;color:#b9cdf5;font-size:10.5px;font-weight:800;padding:5px 2px;border-radius:16px;transition:.25s}
- .tabbar a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 3px;transition:transform .25s}
- .tabbar a.on{color:var(--gold);background:rgba(255,176,32,.13)}
- .tabbar a.on svg{transform:translateY(-2px) scale(1.1)}
- .tabbar a.watab{color:#4ade80}
- section{scroll-margin-top:112px}
-}
-@media(max-width:560px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.cat{padding:16px 6px 13px;border-radius:18px}.cat b{font-size:13px}.cat svg{width:34px;height:34px}.stats{grid-template-columns:repeat(2,1fr)}.brand span{display:none}.hwa{padding:10px 14px;font-size:13px}.hero{padding:50px 16px 64px}}
-.overlay{position:fixed;inset:0;z-index:200;background:var(--bg);display:none;flex-direction:column;animation:slidein .38s cubic-bezier(.2,.85,.25,1)}
-@keyframes slidein{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.obar{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(180deg,rgba(6,21,61,.98),rgba(8,30,86,.96));color:#fff;box-shadow:0 10px 28px rgba(4,16,58,.35);border-bottom:1px solid rgba(255,176,32,.3)}
-.obar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
-.back{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:900;padding:11px 18px;border-radius:999px;font-size:14px;transition:.2s}
-.back:active{transform:scale(.95)}
-.vwa{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:0;font-weight:900;padding:11px 18px;border-radius:999px;font-size:14px;box-shadow:0 10px 24px rgba(22,163,74,.45)}
-.vopen{background:linear-gradient(135deg,var(--gold),#ff8a00);color:#3d2a00;border:0;font-weight:900;padding:11px 18px;border-radius:999px;font-size:14px}
-.oscroll{flex:1;overflow-y:auto;padding-bottom:116px}
-.oscroll iframe{width:100%;height:100%;border:0;display:block}
-.catbanner{margin:18px 16px 0;max-width:1148px;border-radius:32px;padding:40px 24px;text-align:center;color:#fff;background:radial-gradient(580px 280px at 85% -60px,rgba(255,176,32,.55),transparent),radial-gradient(460px 260px at 0% 110%,rgba(0,163,255,.5),transparent),linear-gradient(135deg,#0b2a7a,var(--blue) 58%,#0090ff);box-shadow:0 26px 54px rgba(0,50,160,.36);animation:pop .5s cubic-bezier(.2,.9,.3,1.15) both}
-@media(min-width:1180px){.catbanner{margin-left:auto;margin-right:auto}}
-.catbanner .bic{width:90px;height:90px;margin:0 auto 15px;border-radius:27px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;animation:float 4s ease-in-out infinite;backdrop-filter:blur(6px)}
-.catbanner .bic svg{width:50px;height:50px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.catbanner h2{font-size:clamp(28px,6vw,45px)}
-.catbanner p{color:#d7e6ff;max-width:630px;margin:11px auto 0;line-height:1.66;font-size:15.5px}
-.catbanner .free{display:inline-block;margin-top:17px;background:linear-gradient(135deg,var(--gold),#ff8a00);color:#3d2a00;font-weight:900;padding:10px 19px;border-radius:999px;font-size:13.5px;box-shadow:0 12px 28px rgba(255,150,0,.45)}
-.oinner{max-width:1180px;margin:auto;padding:32px 16px 10px}
-.oinner h3.sec{font-size:clamp(21px,4.5vw,29px);margin:28px 0 6px;letter-spacing:-.02em}
-.oinner p.secsub{color:var(--mut);line-height:1.66;margin-bottom:21px;max-width:710px}
-.videos{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory}
-.vcard{flex:0 0 min(300px,82vw);scroll-snap-align:start;animation:pop .55s both}
-.vbox{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(300px 220px at 85% 0%,rgba(255,176,32,.65),transparent),linear-gradient(160deg,#0b2a7a,#0090ff 72%,#ffb020);aspect-ratio:9/16;box-shadow:0 20px 44px rgba(0,50,160,.3)}
-.vbox video{width:100%;height:100%;object-fit:cover;display:none;background:#000}
-.vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;background:transparent;border:0;width:100%}
-.vplay .ring{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.17);border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;animation:pulse 1.8s ease-in-out infinite;backdrop-filter:blur(4px)}
-@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{transform:scale(1.07);box-shadow:0 0 0 16px rgba(255,255,255,0)}}
-.vplay svg{width:35px;height:35px;fill:#fff;margin-left:5px}
-.vplay b{font-size:17px;padding:0 18px;text-align:center;line-height:1.35}
-.vplay span{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.92}
-.vcard p{font-weight:800;margin-top:11px;text-align:center}
-.stickycta{position:fixed;left:0;right:0;bottom:0;z-index:210;display:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 34px rgba(8,32,110,.16)}
-.stickycta .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px}
-.stickycta .txt{flex:1;min-width:0}.stickycta .txt b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stickycta .txt span{font-size:12.5px;color:#64748f;font-weight:700}
-.stickycta button{position:relative;overflow:hidden;flex:0 0 auto;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-weight:900;font-size:16.5px;padding:16px 27px;border-radius:999px;border:0;box-shadow:0 14px 32px rgba(22,163,74,.45)}
-.stickycta button:active{transform:scale(.97)}
-@media(max-width:560px){.stickycta .txt{display:none}.stickycta button{flex:1;padding:17px}}
-.gallery{display:flex;gap:13px;overflow-x:auto;padding:4px 2px 15px;scroll-snap-type:x mandatory}
-.gallery img{flex:0 0 min(340px,84vw);height:232px;object-fit:cover;border-radius:23px;scroll-snap-align:start;box-shadow:0 16px 36px rgba(8,32,110,.18);background:#eef4ff}
-.featgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:13px;margin:8px 0 6px}
-.feat{background:#fff;border:1.5px solid var(--line);border-radius:19px;padding:17px 17px 17px 45px;position:relative;font-size:14.5px;color:#33456e;line-height:1.56;box-shadow:0 8px 22px rgba(8,32,110,.05);animation:pop .5s both}
-.feat:before{content:"";position:absolute;left:17px;top:22px;width:14px;height:8px;border-left:3.5px solid var(--green);border-bottom:3.5px solid var(--green);transform:rotate(-45deg)}
-#sheet{position:fixed;inset:0;z-index:300;background:rgba(5,16,50,.62);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
-#sheet .panel{background:#fff;width:100%;max-width:520px;border-radius:30px 30px 0 0;padding:28px 21px 36px;animation:up .38s cubic-bezier(.2,.9,.3,1.1);box-shadow:0 -24px 60px rgba(3,12,44,.4)}
-@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
-#sheet h3{font-size:21px;margin-bottom:6px}#sheet p{color:var(--mut);line-height:1.6;margin-bottom:19px}
-.num{display:flex;align-items:center;gap:14px;border:1.5px solid #d7e0f2;border-radius:19px;padding:16px;margin-bottom:12px;font-weight:900;font-size:18px;transition:.25s}
-.num:hover{border-color:#22c55e;box-shadow:0 14px 32px rgba(22,163,74,.2);transform:translateY(-2px)}
-.num small{display:block;font-size:12px;color:#64748f;font-weight:700;margin-top:2px}
-.num .dot{flex:0 0 auto;width:47px;height:47px;border-radius:50%;background:linear-gradient(140deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(22,163,74,.45)}
-.num svg{width:24px;height:24px;fill:#fff}
-.close{width:100%;background:#eef4ff;border:0;border-radius:15px;padding:15px;font-weight:900;color:var(--ink);margin-top:4px}
-.reveal{opacity:0;transform:translateY(30px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body id="home">
+.ms-lock{overflow:hidden}
+.ms-overlay-view{position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#f0f9ff,#fff 40%);overflow-y:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.22,1,.36,1);visibility:hidden}
+.ms-overlay-view.is-open{transform:none;visibility:visible}
+.ms-overlay-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #e0f2fe}
+.ms-overlay-head h2{margin:0;font-size:20px;color:#0c4a6e;flex:1}
+.ms-close-btn{width:40px;height:40px;border-radius:50%;border:1px solid #bae6fd;background:#fff;color:#0284c7;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(2,132,199,.15)}
+.ms-cat-search{width:calc(100% - 32px);margin:16px;padding:14px 16px;border:2px solid #bae6fd;border-radius:16px;font-size:16px;outline:none}
+.ms-cat-search:focus{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+.ms-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px 40px}
+@media(min-width:760px){.ms-cat-grid{grid-template-columns:repeat(4,1fr)}}
+.ms-cat-card{text-align:left;padding:16px;border:1px solid #e0f2fe;border-radius:18px;background:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(2,132,199,.08);transition:transform .25s,box-shadow .25s}
+.ms-cat-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(2,132,199,.16)}
+.ms-cat-name{display:block;font-weight:800;color:#075985;font-size:16px}
+.ms-cat-tag{display:block;margin-top:6px;color:#64748b;font-size:12.5px;line-height:1.45}
+.ms-cat-detail{display:none;padding:8px 16px 48px}
+.ms-cat-detail.is-open{display:block;animation:msFadeUp .45s ease}
+@keyframes msFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ms-cat-detail h3{color:#0c4a6e;font-size:22px}
+.ms-viewer{position:fixed;inset:0;z-index:95;background:#fff;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .45s cubic-bezier(.22,1,.36,1);visibility:hidden}
+.ms-viewer.is-open{transform:none;visibility:visible}
+.ms-viewer iframe{flex:1;width:100%;border:0}
+.ms-viewer-bar{display:flex;gap:10px;padding:12px 16px;border-top:1px solid #e0f2fe;background:#f0f9ff}
+.ms-viewer-bar a{flex:1;text-align:center}
+</style>
+</head>
+<body>
+<!-- ==========================================================================
+     MUSA STORE — Dashboard screen fragment (parts/dashboard.html)
+     Styles: assets/site.css  |  Theme: white + light blue, total English
+     JS hooks: #burgerBtn #drawer #drawerOverlay #drawerClose [data-nav]
+               [data-stat] #portfolioGrid #btnCreateWebsite #btnVideos
+               #videosPanel #videosGrid #socialRow #servicesGrid
+               #sellingGrid #coursesGrid  +  .ms-reveal -> .is-visible
+     Logo: images/musa-logo-cut.png (transparent background)
+     ========================================================================== -->
 
-<header>
-<div class="hbar"><img class="lg" src="images/logo.png" alt="Musa Store"><div class="brand"><b>Musa Store</b><span>WEBSITES THAT SELL</span></div>
-<button class="hwa" onclick="openSheet()">WhatsApp</button></div>
-<nav class="topnav" id="topnav">
-<a href="#home">Home</a><a href="#services">Services</a><a href="#categories">Categories</a><a href="#portfolio">Portfolio</a><a href="#store">Store</a><a href="#webdev">WebDev</a><a href="#process">Process</a><a href="#why">Why Us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
-</nav>
+<!-- Inline SVG icon sprite (stroke icons, currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ms-i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="ms-i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="ms-i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="ms-i-services" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="ms-i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+    <symbol id="ms-i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5z"/></symbol>
+    <symbol id="ms-i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></symbol>
+    <symbol id="ms-i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h11"/></symbol>
+    <symbol id="ms-i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="ms-i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="17.5" cy="5.5" r="3"/><circle cx="17.5" cy="18.5" r="3"/><path d="M8.7 10.6l6-3.6M8.7 13.4l6 3.6"/></symbol>
+    <symbol id="ms-i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3.5 13L12 17.5 20.5 13"/></symbol>
+    <symbol id="ms-i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="ms-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></symbol>
+    <symbol id="ms-i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5.5 12v8a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 18.5 20v-8M12 8v13.5M12 8s-4.5.2-4.5-2.3C7.5 3.4 12 3.8 12 8zM12 8s4.5.2 4.5-2.3C16.5 3.4 12 3.8 12 8z"/></symbol>
+    <symbol id="ms-i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11-7.2c.6-.4.6-1.4 0-1.8l-11-7.2C7.9 3.5 7 4 7 4.8z"/></symbol>
+    <symbol id="ms-i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+    <symbol id="ms-i-cart" viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/><path d="M3 3.5h2.2l2.3 11.2a1.8 1.8 0 0 0 1.8 1.3h7.9a1.8 1.8 0 0 0 1.8-1.4L20.5 7H6"/></symbol>
+    <symbol id="ms-i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></symbol>
+    <symbol id="ms-i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.8-3.2 8-7.5 9.5C7.7 19.5 4.5 16.3 4.5 11.5V6z"/><path d="M9 11.8l2.2 2.2L15.5 9.7"/></symbol>
+    <symbol id="ms-i-chat" viewBox="0 0 24 24"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4v4l5-4h7a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M7.5 9.5h9M7.5 13h5.5"/></symbol>
+    <symbol id="ms-i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== Topbar + Burger ===================== -->
+<header class="ms-topbar">
+  <div class="ms-topbar-inner">
+    <a class="ms-brand" href="#dashboard" data-nav="dashboard" aria-label="Musa Store home">
+      <img class="ms-brand-logo" src="images/musa-logo-cut.png" alt="Musa Store logo">
+      <span class="ms-brand-text">
+        <b>Musa <em>Store</em></b>
+        <span>Professional Websites</span>
+      </span>
+    </a>
+    <div class="ms-topbar-actions">
+      <a class="ms-btn ms-btn--wa ms-topbar-cta" href="https://wa.me/923114033546" target="_blank" rel="noopener">
+        <svg class="ms-icon"><use href="#ms-i-chat"/></svg> WhatsApp Us
+      </a>
+      <button class="ms-burger" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span class="ms-burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<div class="hero"><span class="orb orb1"></span><span class="orb orb2"></span><span class="orb orb3"></span>
-<img class="biglogo" src="images/logo.png" alt="Musa Store logo"><br>
-<span class="pill"><i></i>FREE DEMO FIRST — PAY ONLY WHEN YOU LOVE IT</span>
-<h1>Your Business Deserves a <em>Professional Website</em></h1>
-<p>Websites with online ordering, admin panel and WhatsApp orders — plus social media services, premium accounts, courses and SMM. Everything your business needs to grow online, in one place.</p>
-<div class="ctas">
-<button class="bigcta" onclick="openSheet()">Chat on WhatsApp</button>
-<a class="ghost" href="#categories">Choose Your Category</a>
-</div>
-<div class="stats">
-<div class="stat"><b><span class="count" data-to="65">0</span></b><span>BUSINESS CATEGORIES</span></div>
-<div class="stat"><b><span class="count" data-to="14">0</span></b><span>PROJECTS &amp; DEMOS</span></div>
-<div class="stat"><b><span class="count" data-to="100">0</span>%</b><span>MOBILE FRIENDLY</span></div>
-<div class="stat"><b>FREE</b><span>FIRST DEMO</span></div>
-</div>
-</div>
-<div class="marquee"><div id="mq"></div></div>
+<!-- ===================== Slide Drawer ===================== -->
+<div class="ms-drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+<aside class="ms-drawer" id="drawer" aria-label="Main menu" aria-hidden="true">
+  <div class="ms-drawer-head">
+    <img class="ms-drawer-logo" src="images/musa-logo-cut.png" alt="Musa Store logo">
+    <div class="ms-drawer-head-text">
+      <b>Musa Store</b>
+      <span>Websites, Social Media &amp; Courses</span>
+    </div>
+    <button class="ms-drawer-close" id="drawerClose" type="button" aria-label="Close menu">
+      <svg class="ms-icon"><use href="#ms-i-close"/></svg>
+    </button>
+  </div>
 
-<section id="services"><div class="wrap">
-<div class="kick">WHAT WE DO</div><h2>Our Services</h2>
-<p class="sub">One team for your complete online growth — website, social media, premium accounts, courses and SMM. Tap any service to start on WhatsApp.</p>
-<div class="sgrid" id="sgrid"></div>
-</div></section>
+  <nav class="ms-drawer-nav">
+    <a class="ms-drawer-link" href="#services" data-nav="services">
+      <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-services"/></svg></span>
+      <span>Services<small>Websites, ordering and social media</small></span>
+      <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
+    </a>
+    <a class="ms-drawer-link" href="#selling-point" data-nav="selling-point">
+      <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-star"/></svg></span>
+      <span>Selling Point<small>Why businesses choose Musa Store</small></span>
+      <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
+    </a>
+    <a class="ms-drawer-link" href="#courses" data-nav="courses">
+      <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-book"/></svg></span>
+      <span>Courses<small>Learn practical digital skills</small></span>
+      <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
+    </a>
+    <a class="ms-drawer-link ms-drawer-link--highlight" href="#create" data-nav="create-category">
+      <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-layout"/></svg></span>
+      <span>Create My Category Website<small>Free demo for your business type</small></span>
+      <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
+    </a>
+    <a class="ms-drawer-link" href="#" data-nav="resellers-login">
+      <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-login"/></svg></span>
+      <span>Resellers Login<small>Partner panel and leads</small></span>
+      <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
+    </a>
+    <a class="ms-drawer-link" href="#contact" data-nav="contact">
+      <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-phone"/></svg></span>
+      <span>Contact<small>Call or WhatsApp anytime</small></span>
+      <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
+    </a>
+    <a class="ms-drawer-link" href="#social" data-nav="social">
+      <span class="ms-drawer-ico"><svg class="ms-icon"><use href="#ms-i-share"/></svg></span>
+      <span>Social Media<small>Follow Musa Store everywhere</small></span>
+      <svg class="ms-icon ms-drawer-arrow"><use href="#ms-i-arrow"/></svg>
+    </a>
+  </nav>
 
-<section id="categories" class="alt"><div class="wrap">
-<div class="kick">GET MY WEBSITE</div><h2>Choose Your Business Category</h2>
-<p class="sub">65 business categories. Tap yours to watch its animated video, test live website demos, and get your own website with one tap. First demo is completely FREE.</p>
-<div class="searchbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="catsearch" type="text" placeholder="Search your business... restaurant, salon, factory" oninput="filterCats(this.value)"></div>
-<div class="grid" id="cats"></div>
-<p id="catcount" style="text-align:center;color:#64748f;font-weight:800;margin-top:20px;font-size:14px"></p>
-</div></section>
+  <div class="ms-drawer-foot">
+    <a class="ms-btn ms-btn--wa ms-btn--block" href="https://wa.me/923114033546" target="_blank" rel="noopener">
+      <svg class="ms-icon"><use href="#ms-i-chat"/></svg> Chat on WhatsApp
+    </a>
+    <p>0311 4033546 &nbsp;|&nbsp; 0343 8220191</p>
+  </div>
+</aside>
 
-<section id="portfolio"><div class="wrap">
-<div class="kick">OUR WORK</div><h2>Portfolio — Projects &amp; Demos</h2>
-<p class="sub">Real projects and customer demos with screenshots and full detail. Tap any project to see its gallery and open the live website inside this page.</p>
-<div class="filters" id="pfilters"></div>
-<div class="pgrid" id="pgrid"></div>
-</div></section>
+<!-- ===================== Dashboard ===================== -->
+<main class="ms-dashboard" id="dashboard">
 
-<section id="store" class="alt"><div class="wrap">
-<div class="kick">MUSA SOCIAL STORE</div><h2>Store — Accounts, Courses &amp; Growth</h2>
-<p class="sub">Premium accounts, online courses, social accounts and SMM services. Tap Order on WhatsApp for today's prices and availability — quick delivery, honest dealing.</p>
-<div class="sgrid" id="storegrid"></div>
-</div></section>
+  <!-- Hero: logo + hook -->
+  <section class="ms-hero">
+    <div class="ms-hero-blob ms-hero-blob--a" aria-hidden="true"></div>
+    <div class="ms-hero-blob ms-hero-blob--b" aria-hidden="true"></div>
+    <div class="ms-hero-inner">
+      <div class="ms-logo-stage ms-reveal">
+        <img class="ms-hero-logo" src="images/musa-logo-cut.png" alt="Musa Store logo">
+      </div>
+      <div class="ms-logo-shadow" aria-hidden="true"></div>
 
-<section id="webdev"><div class="wrap">
-<div class="kick">MUSA WEBDEV</div><h2>Web Development, Done Professionally</h2>
-<p class="sub">We design and build complete business websites — your logo, your products, online ordering, admin panel and WhatsApp orders. First demo FREE, pay only when you love it.</p>
-<div class="sgrid" id="webgrid"></div>
-</div></section>
+      <span class="ms-hero-eyebrow ms-reveal ms-reveal--d1"><span class="ms-dot"></span> Free Demo First</span>
+      <h1 class="ms-hero-title ms-reveal ms-reveal--d1">Your Business Deserves a <span class="ms-grad">Professional Website</span></h1>
+      <p class="ms-hero-sub ms-reveal ms-reveal--d2">We build modern business websites with <b>online ordering</b>, a simple <b>admin panel</b> and orders straight to your <b>WhatsApp</b>. See your free demo first, then decide.</p>
 
-<section id="process" class="alt"><div class="wrap">
-<div class="kick">HOW IT WORKS</div><h2>Simple Process, Zero Tension</h2>
-<p class="sub">No advance for the demo. You see your website first, then decide.</p>
-<div class="steps" id="steps"></div>
-</div></section>
+      <div class="ms-hero-cta ms-reveal ms-reveal--d3">
+        <a class="ms-btn ms-btn--primary" href="#create" data-nav="create-category">
+          <svg class="ms-icon"><use href="#ms-i-spark"/></svg> Get My Free Demo
+        </a>
+        <a class="ms-btn ms-btn--white" href="#portfolio" data-nav="portfolio">
+          <svg class="ms-icon"><use href="#ms-i-eye"/></svg> View Portfolio
+        </a>
+      </div>
 
-<section id="why"><div class="wrap">
-<div class="kick">WHY MUSA STORE</div><h2>Why Businesses Choose Us</h2>
-<p class="sub">Professional work, honest dealing, and support after delivery.</p>
-<div class="whygrid" id="whygrid"></div>
-</div></section>
+      <div class="ms-hero-points ms-reveal ms-reveal--d4">
+        <span><svg class="ms-icon"><use href="#ms-i-check"/></svg> Free demo first</span>
+        <span><svg class="ms-icon"><use href="#ms-i-check"/></svg> Admin panel included</span>
+        <span><svg class="ms-icon"><use href="#ms-i-check"/></svg> WhatsApp orders</span>
+        <span><svg class="ms-icon"><use href="#ms-i-check"/></svg> One month support</span>
+      </div>
+    </div>
+  </section>
 
-<section id="faq" class="alt"><div class="wrap">
-<div class="kick">QUESTIONS</div><h2>Frequently Asked Questions</h2>
-<p class="sub">Everything customers usually ask us — answered clearly.</p>
-<div class="faq" id="faq"></div>
-</div></section>
+  <!-- Stats (numbers are filled by JS through data-stat) -->
+  <section class="ms-stats" aria-label="Musa Store in numbers">
+    <div class="ms-wrap">
+      <div class="ms-stats-grid">
+        <div class="ms-stat-card ms-reveal">
+          <div class="ms-stat-ico"><svg class="ms-icon"><use href="#ms-i-layers"/></svg></div>
+          <div class="ms-stat-num" data-stat="total">0</div>
+          <div class="ms-stat-label">Total Projects</div>
+          <p class="ms-stat-note">Websites designed and built</p>
+        </div>
+        <div class="ms-stat-card ms-reveal ms-reveal--d1">
+          <div class="ms-stat-ico"><svg class="ms-icon"><use href="#ms-i-eye"/></svg></div>
+          <div class="ms-stat-num" data-stat="demo">0</div>
+          <div class="ms-stat-label">Demo Projects</div>
+          <p class="ms-stat-note">Ready to preview right now</p>
+        </div>
+        <div class="ms-stat-card ms-reveal ms-reveal--d2">
+          <div class="ms-stat-ico"><svg class="ms-icon"><use href="#ms-i-globe"/></svg></div>
+          <div class="ms-stat-num" data-stat="live">0</div>
+          <div class="ms-stat-label">Live Projects</div>
+          <p class="ms-stat-note">Running for real businesses</p>
+        </div>
+        <div class="ms-stat-card ms-stat-card--free ms-reveal ms-reveal--d3">
+          <div class="ms-stat-ico"><svg class="ms-icon"><use href="#ms-i-gift"/></svg></div>
+          <div class="ms-stat-num">FREE</div>
+          <div class="ms-stat-label">Free Demo</div>
+          <p class="ms-stat-note">See it first, pay later</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="contact"><div class="wrap">
-<div class="contact">
-<h2 style="color:#fff">Ready to Start?</h2>
-<p>Send us a ready-made message on WhatsApp. Your first demo is completely FREE — pay only when you love it.</p>
-<button class="bigcta" onclick="openSheet()">Chat on WhatsApp</button>
-<div class="nums">0311 4033546 &nbsp;·&nbsp; 0343 8220191</div>
-</div>
-</div></section>
+  <!-- Portfolio preview (cards rendered by JS into #portfolioGrid) -->
+  <section class="ms-section" id="portfolio">
+    <div class="ms-wrap">
+      <div class="ms-section-head ms-reveal">
+        <span class="ms-section-eyebrow">Portfolio</span>
+        <h2 class="ms-section-title">Recent Work, <span class="ms-grad">Real Businesses</span></h2>
+        <p class="ms-section-sub">Tap any project to open its live demo and see exactly what your customers will experience.</p>
+      </div>
+      <div class="ms-portfolio-grid" id="portfolioGrid">
+        <!-- JS renders .ms-project-card items here (markup contract in site.css) -->
+      </div>
+    </div>
+  </section>
 
-<footer>
-<img src="images/logo.png" alt="Musa Store">
-<b>Musa Store</b> — Professional Websites for Every Business<br>
-Websites · Social Media · Premium Accounts · Courses · SMM<br>
-WhatsApp 0311 4033546 · 0343 8220191<br>
-FREE demo first — pay only when you love it<br>
-<a class="reseller" href="https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/">Reseller Login</a>
-</footer>
+  <!-- Create My Website + Videos -->
+  <section class="ms-wrap" id="create">
+    <div class="ms-action-band ms-reveal">
+      <h2>Ready to See Your Own Website?</h2>
+      <p>Choose your business category and we will prepare a free demo with your name, logo and products. No advance, no risk.</p>
+      <div class="ms-action-row">
+        <button class="ms-btn ms-btn--primary" id="btnCreateWebsite" type="button">
+          <svg class="ms-icon"><use href="#ms-i-layout"/></svg> Create My Website
+        </button>
+        <button class="ms-btn ms-btn--white" id="btnVideos" type="button" aria-expanded="false" aria-controls="videosPanel">
+          <svg class="ms-icon"><use href="#ms-i-video"/></svg> Watch Videos
+        </button>
+      </div>
+      <p class="ms-action-note">Free demo first. You only pay when you love it.</p>
+    </div>
 
-<nav class="tabbar" id="tabbar">
-<a href="#home" data-sec="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg>Home</a>
-<a href="#categories" data-sec="categories"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Categories</a>
-<a href="#portfolio" data-sec="portfolio"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M3 13h18"/></svg>Portfolio</a>
-<a href="#store" data-sec="store"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7ZM4 7l-1-3M9 10V6a3 3 0 0 1 6 0v4"/></svg>Store</a>
-<a href="#" class="watab" onclick="openSheet();return false"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2.5-1.2-1 .8a6.6 6.6 0 0 1-1.8-1.8l.8-1L9.8 7.8 9 9.5Z"/></svg>WhatsApp</a>
-</nav>
+    <!-- Videos stay hidden until #btnVideos is tapped -->
+    <div class="ms-videos-panel" id="videosPanel" aria-hidden="true">
+      <div class="ms-videos-inner">
+        <div class="ms-section-head">
+          <span class="ms-section-eyebrow">Videos</span>
+          <h2 class="ms-section-title">See It <span class="ms-grad">In Action</span></h2>
+          <p class="ms-section-sub">Short walkthroughs of our websites, admin panels and ordering flow.</p>
+        </div>
+        <div class="ms-videos-grid" id="videosGrid">
+          <!-- JS renders .ms-video-card items here -->
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="overlay" id="catview">
-<div class="obar"><button class="back" onclick="closeCat()">Back</button><b id="cvtitle">Category</b><button class="vwa" onclick="openSheet()">Get My Website</button></div>
-<div class="oscroll" id="cvscroll"></div>
-</div>
-<div class="stickycta" id="catcta"><div class="in">
-<div class="txt"><b id="catctatitle">Get My Website</b><span>FREE demo first — pay only when you love it</span></div>
-<button onclick="openSheet()">Get My Website</button>
-</div></div>
+  <!-- Services -->
+  <section class="ms-section" id="services">
+    <div class="ms-wrap">
+      <div class="ms-section-head ms-reveal">
+        <span class="ms-section-eyebrow">Services</span>
+        <h2 class="ms-section-title">Everything Your Business Needs <span class="ms-grad">Online</span></h2>
+        <p class="ms-section-sub">One team for your website, ordering system and social media growth.</p>
+      </div>
+      <div class="ms-cards-grid" id="servicesGrid">
+        <article class="ms-feature-card ms-reveal">
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-layout"/></svg></div>
+          <h3>Professional Business Websites</h3>
+          <p>A fast, mobile-first website designed for your business category, with your logo, photos and prices.</p>
+          <ul class="ms-feature-list">
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Free demo before you pay</li>
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Separate admin panel</li>
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> One month free support</li>
+          </ul>
+        </article>
+        <article class="ms-feature-card ms-reveal ms-reveal--d1">
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-cart"/></svg></div>
+          <h3>Online Ordering System</h3>
+          <p>Customers browse your menu or catalogue, add items to the cart and confirm the order in seconds.</p>
+          <ul class="ms-feature-list">
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Orders on your WhatsApp</li>
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Name, number and address checkout</li>
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Easy menu and price updates</li>
+          </ul>
+        </article>
+        <article class="ms-feature-card ms-reveal">
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-chart"/></svg></div>
+          <h3>Social Media Services</h3>
+          <p>Professional pages, posts and short videos that bring customers from Facebook, Instagram and TikTok.</p>
+          <ul class="ms-feature-list">
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Page setup and branding</li>
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Ad-ready posters and videos</li>
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Growth-focused content</li>
+          </ul>
+        </article>
+        <article class="ms-feature-card ms-reveal ms-reveal--d1">
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-shield"/></svg></div>
+          <h3>Premium Accounts</h3>
+          <p>Trusted premium accounts and digital services with quick delivery and honest guidance.</p>
+          <ul class="ms-feature-list">
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Fast WhatsApp delivery</li>
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Clear pricing, no surprises</li>
+            <li><svg class="ms-icon"><use href="#ms-i-check"/></svg> Support after purchase</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<div class="overlay" id="projview">
-<div class="obar"><button class="back" onclick="closeProj()">Back</button><b id="pvtitle">Project</b><button class="vwa" onclick="openSheet()">WhatsApp</button></div>
-<div class="oscroll" id="pvscroll"></div>
-</div>
+  <!-- Selling Point -->
+  <section class="ms-section" id="selling-point">
+    <div class="ms-wrap">
+      <div class="ms-section-head ms-reveal">
+        <span class="ms-section-eyebrow">Selling Point</span>
+        <h2 class="ms-section-title">Why Businesses <span class="ms-grad">Choose Musa Store</span></h2>
+        <p class="ms-section-sub">A simple, honest process. You see the result before you spend anything.</p>
+      </div>
+      <div class="ms-cards-grid ms-cards-grid--3" id="sellingGrid">
+        <article class="ms-feature-card ms-reveal">
+          <span class="ms-step-num">01</span>
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-gift"/></svg></div>
+          <h3>Free Demo First</h3>
+          <p>We build a demo for your business category first. You check every page before making any decision.</p>
+        </article>
+        <article class="ms-feature-card ms-reveal ms-reveal--d1">
+          <span class="ms-step-num">02</span>
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-eye"/></svg></div>
+          <h3>Live Preview, Real Feel</h3>
+          <p>Open the demo on your own phone, place a test order and feel the exact experience your customers get.</p>
+        </article>
+        <article class="ms-feature-card ms-reveal ms-reveal--d2">
+          <span class="ms-step-num">03</span>
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-shield"/></svg></div>
+          <h3>Launch With Support</h3>
+          <p>Your website goes live with a simple admin panel, and our team supports you for a full month.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<div class="overlay" id="viewer">
-<div class="obar"><button class="back" onclick="closeViewer()">Back</button><b id="vtitle">Live Website</b><a class="vopen" id="vopen" href="#" target="_blank" rel="noopener">Open</a><button class="vwa" onclick="openSheet()">WhatsApp</button></div>
-<iframe id="vframe" title="Live website" style="flex:1;width:100%;border:0"></iframe>
-</div>
+  <!-- Courses -->
+  <section class="ms-section" id="courses">
+    <div class="ms-wrap">
+      <div class="ms-section-head ms-reveal">
+        <span class="ms-section-eyebrow">Courses</span>
+        <h2 class="ms-section-title">Learn Skills That <span class="ms-grad">Earn Online</span></h2>
+        <p class="ms-section-sub">Practical, step-by-step learning in simple language, built for beginners.</p>
+      </div>
+      <div class="ms-cards-grid ms-cards-grid--3" id="coursesGrid">
+        <article class="ms-feature-card ms-reveal">
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-layout"/></svg></div>
+          <h3>Website Building</h3>
+          <p>Learn how professional business websites are planned, designed and launched, step by step.</p>
+        </article>
+        <article class="ms-feature-card ms-reveal ms-reveal--d1">
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-chart"/></svg></div>
+          <h3>Social Media Marketing</h3>
+          <p>Grow pages, create content that sells and turn followers into real customers.</p>
+        </article>
+        <article class="ms-feature-card ms-reveal ms-reveal--d2">
+          <div class="ms-feature-ico"><svg class="ms-icon"><use href="#ms-i-spark"/></svg></div>
+          <h3>Freelancing Starter</h3>
+          <p>Start offering digital services, find your first clients and deliver work professionally.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<div id="sheet" onclick="if(event.target===this)closeSheet()">
-<div class="panel">
-<h3>Send on WhatsApp</h3>
-<p id="sheettext">Choose a number — your ready-made message will open in WhatsApp. Just press Send.</p>
-<div id="nums"></div>
-<button class="close" onclick="closeSheet()">Close</button>
-</div></div>
+  <!-- Social Media Accounts (chips rendered by JS into #socialRow) -->
+  <section class="ms-section" id="social">
+    <div class="ms-wrap">
+      <div class="ms-section-head ms-reveal">
+        <span class="ms-section-eyebrow">Social Media</span>
+        <h2 class="ms-section-title">Follow <span class="ms-grad">Musa Store</span></h2>
+        <p class="ms-section-sub">New demos, offers and videos, posted on every platform.</p>
+      </div>
+      <div class="ms-social-row" id="socialRow">
+        <!-- JS renders .ms-social-chip items here -->
+      </div>
+    </div>
+  </section>
 
-<script>
-const ICONS={
- restaurant:'<path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 6 0 2 1 3 3 3v9M17 3v18"/>',
- clothing:'<path d="M9 4 4 8l3 3 2-1v10h6V10l2 1 3-3-5-4a3 3 0 0 1-6 0Z"/>',
- factory:'<path d="M3 21V10l6 4v-4l6 4V6h6v15H3ZM7 17h2M12 17h2M17 17h2"/>',
- electronics:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
- seller:'<path d="M4 7h16l-1.5 12h-13L4 7ZM4 7l-1-3M9 10V6a3 3 0 0 1 6 0v4"/>',
- salon:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/>',
- clinic:'<path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="9"/>',
- school:'<path d="M3 9l9-5 9 5-9 5-9-5ZM7 11v5c0 1.5 10 1.5 10 0v-5M21 9v6"/>',
- furniture:'<path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3ZM6 18v2M18 18v2"/>',
- decoration:'<path d="M12 3a5 5 0 0 1 5 5c0 4-5 7-5 7s-5-3-5-7a5 5 0 0 1 5-5ZM12 15c0 3-2 3-2 6"/>',
- gym:'<path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10"/>',
- workshop:'<path d="M14 7a4 4 0 0 1 5.6-3.6L16 7l1 3 3.6-3.6A4 4 0 0 1 17 12L8 21a2.1 2.1 0 0 1-3-3l9-9Z"/>',
- bakery:'<path d="M4 13a8 6 0 0 1 16 0v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3ZM8 10c1 1 1 2 0 3M12 9c1 1 1 2 0 3M16 10c1 1 1 2 0 3"/>',
- jewellery:'<circle cx="12" cy="15" r="6"/><path d="M9 4h6l-3 5-3-5ZM9 4l3 5M15 4l-3 5"/>',
- travel:'<path d="M3 11l18-7-6 16-3-6-9-3ZM12 14l9-10"/>',
- pharmacy:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5h6v3M12 11v6M9 14h6"/>',
- grocery:'<path d="M4 5h2l2 12h10l2-8H7"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>',
- mobile:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18h2M10 6h4"/>',
- property:'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"/>',
- hall:'<path d="M4 21V10M20 21V10M2 10h20M12 3l9 7H3l9-7ZM8 21v-7M16 21v-7"/>',
- shoes:'<path d="M3 16c4 0 7-1 9-4l2 2c2 1.5 4 2 7 2v3H3v-3ZM3 19h18M12 9l2-3 3 2"/>',
- cosmetics:'<path d="M10 3h4v7h-4zM9 10h6v4H9zM8 14h8v7H8zM10 3c1-1 3-1 4 0"/>',
- watch:'<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 2M9.5 6 9 3h6l-.5 3M9.5 18 9 21h6l-.5-3"/>',
- printing:'<path d="M7 8V3h10v5M5 8h14a2 2 0 0 1 2 2v6h-4M3 16v-6a2 2 0 0 1 2-2M7 13h10v8H7zM17 11h.01"/>',
- courier:'<path d="M3 8l9-4 9 4v8l-9 4-9-4V8ZM3 8l9 4 9-4M12 12v8M7.5 6l9 4"/>',
- hotel:'<path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M16 10h3v11M3 21h18M8.5 7h2M8.5 11h2M12 15v6M9.5 21v-3h5v3"/>',
- driving:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10h6M14.5 10h6M12 14.5V21"/>',
- pet:'<circle cx="7" cy="8" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="8" r="2"/><path d="M12 11c3.5 0 6 2.6 6 5.2 0 2-1.6 3.3-3.6 3.3-1 0-1.5-.4-2.4-.4s-1.4.4-2.4.4C7.6 19.5 6 18.2 6 16.2 6 13.6 8.5 11 12 11Z"/>',
- solar:'<circle cx="17" cy="6" r="3"/><path d="M17 1v1.5M22 6h-1.5M20.5 2.5l-1 1M3 21l3-9h13l-2 9H3ZM6 12l-1 9M10.5 12L10 21M15 12l.5 9M4.5 16.5h14"/>',
- tractor:'<path d="M4 17V8h6l2 5h4l2 4M10 8V4h5v6M4 13h8"/><circle cx="7" cy="18" r="3.2"/><circle cx="18" cy="18.5" r="2.3"/><path d="M10.2 18h5.5"/>',
- optical:'<circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 13a2.2 2.2 0 0 1 3 0M3.5 13 2 8M20.5 13 22 8M5 10.8c1.2-.6 2.8-.6 4 0M15 10.8c1.2-.6 2.8-.6 4 0"/>',
- toys:'<rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="8" y="4" width="8" height="8" rx="1.5"/><path d="M12 6.5v3M10.5 8h3M7 15.5v3M5.5 17h3M17 15.5v3M15.5 17h3"/>',
- sports:'<circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7ZM12 7V3.2M9 9.2 5.2 7.8M15 9.2l3.8-1.4M10.1 12.8 7.8 16M13.9 12.8l2.3 3.2"/>',
- books:'<path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2ZM12 6v14M7 8c1.2-.1 2.3.1 3.2.6M13.8 8.6c.9-.5 2-.7 3.2-.6"/>',
- tailor:'<path d="M5 20c6-1 13-8 14-14l1.5-1.5L19 3c-6 1-13 8-14 14l-1 4 1-1ZM5 20l2.5-.5M17.5 5.5l1 1"/><circle cx="6.5" cy="17.5" r="1.4"/>',
- paint:'<rect x="3" y="4" width="13" height="6" rx="1.5"/><path d="M16 7h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-7v3M10 17h4v4h-4zM6 10v2M10 10v3"/>',
- hardware:'<path d="M4 21v-6a5 5 0 0 1 5-5h3M12 10V6M8 6h8M12 6V4M9 4h6M4 21h7M7.5 15v6M17 14l4 4M14.5 16.5l3-3a2.8 2.8 0 0 1 3.9.4l-2.4 2.4-2-.7-.7 2-2.4 2.4a2.8 2.8 0 0 1 .6-4.5Z"/>',
- carpet:'<ellipse cx="7" cy="7" rx="3.5" ry="3"/><path d="M7 4h11a3 3 0 0 1 3 3v3H10.5M3.5 7v10a3 3 0 0 0 3 3h14M7 10v10M11 14h6M11 17.5h6"/>',
- perfume:'<rect x="8" y="10" width="8" height="11" rx="2"/><path d="M10.5 10V7h3v3M10 7V4h4v3M12 14.5c1.2 1.4 1.8 2.3 1.8 3.2a1.8 1.8 0 1 1-3.6 0c0-.9.6-1.8 1.8-3.2ZM18.5 4.5h.01M20 7h.01M17 2.8h.01"/>',
- computer:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3M8 21h8M12 19v2M7 8l2.5 2L7 12M12.5 12H17"/>',
- dairy:'<path d="M10 3h4M10.5 3v3c0 1-2 2-2 4v9a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-9c0-2-2-3-2-4V3M8.5 13h7M10.5 17h3"/>',
- meat:'<path d="M15.5 4.5a5.5 5.5 0 0 1 4 8.8L9 19.5a3 3 0 1 1-4.2-4.2l1.7-1.7A5.5 5.5 0 0 1 15.5 4.5ZM13 8.5a2.5 2.5 0 0 1 3 3"/>',
- fruit:'<path d="M12 8c-1-2 .5-4.5 3-5-.2 2.5-1.5 4.2-3 5ZM12 8c-1.2-1-3-1.2-4.5 0C5 10 5.5 15 8 19c1 1.6 2.2 2 4 1.2 1.8.8 3 .4 4-1.2 2.5-4 3-9 .5-11C15 6.8 13.2 7 12 8Z"/>',
- icecream:'<path d="M7 10h10l-5 11-5-11ZM7 10a5 5 0 0 1 10 0M9.5 13.5l5 0M10.8 17h2.4M12 5.5V3"/>',
- cafe:'<path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-5ZM17 11h1.5a2.8 2.8 0 0 1 0 5.6H17M7 3.5c0 1.5 1.5 1.5 1.5 3M11.5 3.5c0 1.5 1.5 1.5 1.5 3M3 21.5h16"/>',
- homerepair:'<path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.6 2.6 1 2.4 2.4 1a4 4 0 0 1-5.1 4.3L7 21.5a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 1 2-3.5Z"/>',
- rentcar:'<path d="M4 16l1.5-6A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 16M4 16h16M4 16v3M20 16v3M7 19a1.8 1.8 0 1 0 0-.01M17 19a1.8 1.8 0 1 0 0-.01M14.5 11.5h3"/>',
- movers:'<path d="M3 8l9-4 9 4v8l-9 4-9-4V8ZM3 8l9 4 9-4M12 12v8M7.5 6l9 4"/>',
- cleaning:'<path d="M10 3h4M12 3v3M9 6h6l1 4v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9l1-4ZM8.5 14h7M18.5 4l.7 1.8L21 6.5l-1.8.7L18.5 9l-.7-1.8L16 6.5l1.8-.7L18.5 4Z"/>',
- security:'<path d="M12 3l7 2.5V11c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V5.5L12 3ZM9 11.5l2 2 4-4.5"/>',
- photography:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/><path d="M18.5 10.5h.01"/>',
- catering:'<path d="M4 17a8 8 0 0 1 16 0M2.5 17h19M12 9V7M10 6.5a2 2 0 1 1 4 0M5 20.5h14M7 13.5c1-1.6 2.6-2.6 4.5-2.9"/>',
- tent:'<path d="M12 4 2.5 20h19L12 4ZM12 11l-4.5 9h9L12 11ZM12 4v3M5.5 20l2-4M18.5 20l-2-4"/>',
- language:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>',
- computerinstitute:'<rect x="3" y="6" width="18" height="11" rx="2"/><path d="M12 17v2.5M8 21h8M7.5 10.5 12 8l4.5 2.5L12 13l-4.5-2.5ZM16.5 11.5V14"/>',
- interior:'<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M4 21h16M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5M8 17h8M12 3v4M9.5 7h5l-1.2 3h-2.6L9.5 7Z"/>',
- construction:'<path d="M6 21V9h9v12M6 21h15M9 12h2M9 15.5h2M12.5 12h.01M12.5 15.5h.01M4 9V3h17M4 3v6M18 3v5M16.5 8h3l-1.5 2.5L16.5 8Z"/>',
- steel:'<path d="M5 4h14M5 20h14M8 4v16M16 4v16M8 12h8M5 4v3M19 4v3M5 17v3M19 17v3M2.5 8.5h.01M21.5 8.5h.01M2.5 15.5h.01M21.5 15.5h.01"/>',
- marble:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M6 8c3-2 5 1 8-1 2-1.3 4-.5 6 .5M5.5 15c2.5-2.5 5 .5 7.5-1.5 2-1.6 4.5-1 6.5.5M9 21c1-3-.5-5 1.5-7.5"/>',
- law:'<path d="M12 3v18M8 21h8M12 6H5M12 6h7M5 6l-2.5 6a3.8 3.8 0 0 0 5 0L5 6ZM19 6l-2.5 6a3.8 3.8 0 0 0 5 0L19 6ZM10 3.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>',
- flowers:'<circle cx="12" cy="8" r="2.2"/><path d="M12 5.8c-1-2 .5-3.8 2.5-3.8.5 2-.8 3.6-2.5 3.8ZM14.2 8c2-1 3.8.5 3.8 2.5-2 .5-3.6-.8-3.8-2.5ZM9.8 8c-2-1-3.8.5-3.8 2.5 2 .5 3.6-.8 3.8-2.5ZM10.4 9.8c-1.8 1.2-1.6 3.4-.2 4.6 1.4-1.2 1.6-3.4.2-4.6ZM13.6 9.8c1.8 1.2 1.6 3.4.2 4.6-1.4-1.2-1.6-3.4-.2-4.6ZM12 14.5V21M12 17.5c-2 0-3.5-1-4-3 2 0 3.5 1 4 3ZM12 19c2 0 3.5-1 4-3-2 0-3.5 1-4 3Z"/>',
- gifts:'<rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11M12 10c-4 0-5.5-1.6-5.5-3.2C6.5 4.6 8.3 3.5 9.7 4.4 11.2 5.4 12 8 12 10ZM12 10c4 0 5.5-1.6 5.5-3.2 0-2.2-1.8-3.3-3.2-2.4C12.8 5.4 12 8 12 10Z"/>',
- sweets:'<path d="M4 20h16M5 20v-3.5h14V20M7 16.5a3.2 3.2 0 0 1 6.4 0M11 16.5a3.2 3.2 0 0 1 6.4 0M8.5 13.5a3 3 0 0 1 6 0M12.5 13.5a3 3 0 0 1 5-2.2M10 10.5h.01M14.5 10.5h.01M12 7.5h.01"/>',
- dryfruit:'<path d="M3.5 12h17a8.5 6.5 0 0 1-17 0ZM6 19.5h12M8.5 12c-.5-2.5 1-4.5 3-5 .3 2.3-.8 4.2-3 5ZM12.5 12c0-3 1.8-5 4.2-5.5.2 2.8-1.4 4.9-4.2 5.5ZM10 9.5h.01M15 9h.01"/>',
- honey:'<path d="M9 8h6M9.5 8v2.5C8 11.5 7 13 7 15v4a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-4c0-2-1-3.5-2.5-4.5V8M7.5 15.5c1.5 1 3 1 4.5 0s3-1 4.5 0M12 3v5M9.8 3.5h4.4M10.5 5.5h3"/>'
-};
-const DEMOS={
- royal:{n:"Royal Chicks Sargodha",img:"images/royal-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/royal-chicks-demo/",d:"Restaurant website — 2 branches, full menu, cart and WhatsApp ordering."},
- pizzaviza:{n:"Pizza Viza Hut",img:"images/pizzaviza-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/pizza-viza-hut-demo/",d:"Pizza website — full menu, deals, cart, live location checkout."},
- foodys:{n:"Foody's Sargodha",img:"images/foodys-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/foodys-demo/",d:"Fast-food ordering website — menu, deals, cart, WhatsApp order."},
- dash:{n:"Dash Diner",img:"images/dash-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/dash-diner-demo/",d:"Diner website — real menu, deals and smooth mobile ordering."},
- charsi:{n:"Charsi Shinwari Tikka & BBQ",img:"images/charsi-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/charsi-shinwari-demo/",d:"BBQ restaurant website — menu, cart, order status and admin."},
- pizzahub:{n:"Pizza Hub",img:"images/pizzahub-1.jpg",u:"https://pizza-hub-3d.vercel.app/",d:"Pizza ordering website with separate admin panel."},
- techno:{n:"Techno Pipe Industry",img:"images/techno-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/techno-pipes-demo/",d:"Factory website — product catalogue, detail pages, quote form."},
- sk:{n:"SK Light and Event",img:"images/sk-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/sk-light-event-demo/",d:"Event website — packages, gallery and WhatsApp booking."}
-};
-const GENERAL_DEMOS=["royal","techno","sk"];
-const CATEGORIES=[
- {id:"restaurant",name:"Restaurant",icon:"restaurant",videos:["restaurant"],demos:["royal","pizzaviza","foodys","dash","charsi","pizzahub"]},
- {id:"clothing",name:"Clothing Brand",icon:"clothing",videos:["clothing"],demos:GENERAL_DEMOS},
- {id:"factory",name:"Factory",icon:"factory",videos:["factory"],demos:["techno","royal","sk"]},
- {id:"electronics",name:"Electronics",icon:"electronics",videos:["electronics"],demos:GENERAL_DEMOS},
- {id:"online-seller",name:"Online Seller",icon:"seller",videos:["online-seller"],demos:GENERAL_DEMOS},
- {id:"salon",name:"Salon",icon:"salon",videos:["salon"],demos:GENERAL_DEMOS},
- {id:"clinic",name:"Clinic",icon:"clinic",videos:["clinic"],demos:GENERAL_DEMOS},
- {id:"school",name:"School / Academy",icon:"school",videos:["school"],demos:GENERAL_DEMOS},
- {id:"furniture",name:"Furniture",icon:"furniture",videos:["furniture"],demos:GENERAL_DEMOS},
- {id:"decoration",name:"Decoration / Event",icon:"decoration",videos:["decoration"],demos:["sk","royal","techno"]},
- {id:"gym",name:"Gym",icon:"gym",videos:["gym"],demos:GENERAL_DEMOS},
- {id:"workshop",name:"Car Workshop",icon:"workshop",videos:["workshop"],demos:GENERAL_DEMOS},
- {id:"bakery",name:"Bakery",icon:"bakery",videos:["bakery"],demos:["foodys","royal","sk"]},
- {id:"jewellery",name:"Jewellery",icon:"jewellery",videos:["jewellery"],demos:GENERAL_DEMOS},
- {id:"travel",name:"Travel",icon:"travel",videos:["travel"],demos:GENERAL_DEMOS},
- {id:"pharmacy",name:"Pharmacy",icon:"pharmacy",videos:["pharmacy"],demos:GENERAL_DEMOS},
- {id:"grocery",name:"Grocery / Kiryana",icon:"grocery",videos:["grocery"],demos:GENERAL_DEMOS},
- {id:"mobile-shop",name:"Mobile Shop",icon:"mobile",videos:["mobile-shop"],demos:GENERAL_DEMOS},
- {id:"property",name:"Property Dealer",icon:"property",videos:["property"],demos:GENERAL_DEMOS},
- {id:"wedding-hall",name:"Wedding Hall",icon:"hall",videos:["wedding-hall"],demos:["sk","royal","techno"]},
- {id:"shoes",name:"Shoe Brand",icon:"shoes",tag:"Shoe brand website — naye designs, har size aur order ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["shoes"],demos:GENERAL_DEMOS},
- {id:"cosmetics",name:"Cosmetics",icon:"cosmetics",tag:"Cosmetics website — products, shades aur offers customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["cosmetics"],demos:GENERAL_DEMOS},
- {id:"watch",name:"Watch Shop",icon:"watch",tag:"Watch shop website — naye models aur collection online, bharose ke saath. Pehle animated video dekhein, phir live demos test karein.",videos:["watch"],demos:GENERAL_DEMOS},
- {id:"printing",name:"Printing Press",icon:"printing",tag:"Printing press website — services, samples aur quote ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["printing"],demos:GENERAL_DEMOS},
- {id:"courier",name:"Courier",icon:"courier",tag:"Courier website — booking, rates aur parcel tracking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["courier"],demos:GENERAL_DEMOS},
- {id:"hotel",name:"Hotel / Guest House",icon:"hotel",tag:"Hotel website — rooms, facilities aur booking guest ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["hotel"],demos:GENERAL_DEMOS},
- {id:"driving-school",name:"Driving School",icon:"driving",tag:"Driving school website — courses, timings aur admission ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["driving-school"],demos:GENERAL_DEMOS},
- {id:"pet-shop",name:"Pet Shop",icon:"pet",tag:"Pet shop website — pets, food aur accessories customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["pet-shop"],demos:GENERAL_DEMOS},
- {id:"solar",name:"Solar Company",icon:"solar",tag:"Solar company website — packages, savings aur free survey ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["solar"],demos:GENERAL_DEMOS},
- {id:"tractor",name:"Tractor / Agriculture",icon:"tractor",tag:"Tractor aur agriculture website — models, implements aur service kisan ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["tractor"],demos:GENERAL_DEMOS},
- {id:"optical",name:"Optical / Eyewear",icon:"optical",tag:"Optical website — frames, lenses aur eye test booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["optical"],demos:GENERAL_DEMOS},
- {id:"toys",name:"Toy Shop",icon:"toys",tag:"Toy shop website — khilonay, age groups aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["toys"],demos:GENERAL_DEMOS},
- {id:"sports",name:"Sports Shop",icon:"sports",tag:"Sports shop website — kits, shoes aur equipment khilari ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["sports"],demos:GENERAL_DEMOS},
- {id:"books",name:"Book Store",icon:"books",tag:"Book store website — kitabein, categories aur order parhne walon ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["books"],demos:GENERAL_DEMOS},
- {id:"tailor",name:"Tailor / Boutique",icon:"tailor",tag:"Tailor aur boutique website — designs, stitching booking aur order ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["tailor"],demos:GENERAL_DEMOS},
- {id:"paint",name:"Paint Shop",icon:"paint",tag:"Paint shop website — rang, shades aur ghar ka hisaab customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["paint"],demos:GENERAL_DEMOS},
- {id:"hardware",name:"Hardware / Sanitary",icon:"hardware",tag:"Hardware aur sanitary website — fittings, tools aur order builder ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["hardware"],demos:GENERAL_DEMOS},
- {id:"carpet",name:"Carpet Shop",icon:"carpet",tag:"Carpet shop website — designs, sizes aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["carpet"],demos:GENERAL_DEMOS},
- {id:"perfume",name:"Perfume Shop",icon:"perfume",tag:"Perfume shop website — khushboo, collection aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["perfume"],demos:GENERAL_DEMOS},
- {id:"computer",name:"Computer Shop",icon:"computer",tag:"Computer shop website — laptops, parts aur service customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["computer"],demos:GENERAL_DEMOS},
- {id:"dairy",name:"Dairy / Milk Shop",icon:"dairy",tag:"Dairy aur milk shop website — doodh, dahi aur ghee ka order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["dairy"],demos:GENERAL_DEMOS},
- {id:"meat",name:"Meat Shop",icon:"meat",tag:"Meat shop website — taaza gosht aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["meat"],demos:GENERAL_DEMOS},
- {id:"fruit",name:"Fruit / Vegetable",icon:"fruit",tag:"Fruit aur vegetable website — taaza phal sabzi aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["fruit"],demos:GENERAL_DEMOS},
- {id:"icecream",name:"Ice Cream Shop",icon:"icecream",tag:"Ice cream shop website — flavours, cones aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["icecream"],demos:GENERAL_DEMOS},
- {id:"cafe",name:"Chai / Coffee Cafe",icon:"cafe",tag:"Chai aur coffee cafe website — menu aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["cafe"],demos:GENERAL_DEMOS},
- {id:"home-repair",name:"Home Repair",icon:"homerepair",tag:"Home repair website — plumber, electrician aur AC service ki booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["home-repair"],demos:GENERAL_DEMOS},
- {id:"rent-car",name:"Rent a Car",icon:"rentcar",tag:"Rent a car website — gaariyan, booking aur safar ki sahulat customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["rent-car"],demos:GENERAL_DEMOS},
- {id:"movers",name:"Packers & Movers",icon:"movers",tag:"Packers aur movers website — ghar shifting, packing aur booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["movers"],demos:GENERAL_DEMOS},
- {id:"cleaning",name:"Cleaning Service",icon:"cleaning",tag:"Cleaning service website — ghar aur office ki safai ki booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["cleaning"],demos:GENERAL_DEMOS},
- {id:"security",name:"Security Company",icon:"security",tag:"Security company website — guards, CCTV aur hifazat ki service customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["security"],demos:GENERAL_DEMOS},
- {id:"photography",name:"Photography Studio",icon:"photography",tag:"Photography studio website — portfolio, packages aur booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["photography"],demos:GENERAL_DEMOS},
- {id:"catering",name:"Catering Service",icon:"catering",tag:"Catering service website — menu, packages aur booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["catering"],demos:GENERAL_DEMOS},
- {id:"tent",name:"Tent Service",icon:"tent",tag:"Tent service website — tent, shamiana aur event booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["tent"],demos:GENERAL_DEMOS},
- {id:"language",name:"Language Institute",icon:"language",tag:"Language institute website — courses, timings aur admission student ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["language"],demos:GENERAL_DEMOS},
- {id:"computer-institute",name:"Computer Institute",icon:"computerinstitute",tag:"Computer institute website — courses, timings aur admission student ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["computer-institute"],demos:GENERAL_DEMOS},
- {id:"interior",name:"Interior Design",icon:"interior",tag:"Interior design website — ghar aur office ke designs, portfolio aur consultation booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["interior"],demos:GENERAL_DEMOS},
- {id:"construction",name:"Construction Company",icon:"construction",tag:"Construction company website — projects, services aur quote ki darkhwast customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["construction"],demos:GENERAL_DEMOS},
- {id:"steel",name:"Steel Fabrication",icon:"steel",tag:"Steel fabrication website — gates, grills aur steel kaam ke designs customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["steel"],demos:GENERAL_DEMOS},
- {id:"marble",name:"Marble Shop",icon:"marble",tag:"Marble shop website — marble aur granite ke designs aur selection customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["marble"],demos:GENERAL_DEMOS},
- {id:"law",name:"Law Firm",icon:"law",tag:"Law firm website — legal services, wakeel ka taaruf aur consultation booking client ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["law"],demos:GENERAL_DEMOS},
- {id:"flowers",name:"Flower Shop",icon:"flowers",tag:"Flower shop website — guldaste, bouquets aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["flowers"],demos:GENERAL_DEMOS},
- {id:"gifts",name:"Gift Shop",icon:"gifts",tag:"Gift shop website — tohfay, gift hampers aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["gifts"],demos:GENERAL_DEMOS},
- {id:"sweets",name:"Sweet Shop",icon:"sweets",tag:"Sweet shop website — mithaas, mithai boxes aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["sweets"],demos:GENERAL_DEMOS},
- {id:"dryfruit",name:"Dry Fruit Shop",icon:"dryfruit",tag:"Dry fruit shop website — badam, kaju, khajoor aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["dryfruit"],demos:GENERAL_DEMOS},
- {id:"honey",name:"Honey Shop",icon:"honey",tag:"Honey shop website — khalis shehad aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["honey"],demos:GENERAL_DEMOS}
-];
-const WA_NUMBERS=[
- {n:"923114033546",show:"0311 4033546",label:"Main number — fast reply"},
- {n:"923438220191",show:"0343 8220191",label:"Second number"}
-];
-let sheetMsg='Assalam o Alaikum, mujhe apne business ke liye website banwani hai. Maine Musa Store ki website par demos dekh liye hain. FREE demo se shuru karte hain.';
-let chosenCat=null;
-const WA_PATH='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z';
-function openSheet(msg){
- if(msg)sheetMsg=msg;
- document.getElementById('nums').innerHTML=WA_NUMBERS.map(w=>
-  '<a class="num" href="https://wa.me/'+w.n+'?text='+encodeURIComponent(sheetMsg)+'" target="_blank" rel="noopener"><span class="dot"><svg viewBox="0 0 24 24"><path d="'+WA_PATH+'"/></svg></span><span>'+w.show+'<small>'+w.label+'</small></span></a>'
- ).join('');
- document.getElementById('sheet').style.display='flex';
-}
-function closeSheet(){document.getElementById('sheet').style.display='none';}
-function esc(s){return s.replace(/'/g,"\\'");}
+  <!-- Contact -->
+  <section class="ms-section" id="contact">
+    <div class="ms-wrap">
+      <div class="ms-section-head ms-reveal">
+        <span class="ms-section-eyebrow">Contact</span>
+        <h2 class="ms-section-title">Talk to Us <span class="ms-grad">Right Now</span></h2>
+        <p class="ms-section-sub">Call or message on WhatsApp. Tell us your business type and get your free demo.</p>
+      </div>
+      <div class="ms-contact-grid">
+        <div class="ms-contact-card ms-reveal">
+          <div class="ms-contact-ico"><svg class="ms-icon"><use href="#ms-i-chat"/></svg></div>
+          <span class="ms-contact-label">WhatsApp / Call</span>
+          <a class="ms-contact-number" href="tel:+923114033546">0311 4033546</a>
+          <a class="ms-btn ms-btn--wa" href="https://wa.me/923114033546" target="_blank" rel="noopener">
+            <svg class="ms-icon"><use href="#ms-i-chat"/></svg> Chat on WhatsApp
+          </a>
+        </div>
+        <div class="ms-contact-card ms-reveal ms-reveal--d1">
+          <div class="ms-contact-ico"><svg class="ms-icon"><use href="#ms-i-phone"/></svg></div>
+          <span class="ms-contact-label">WhatsApp / Call</span>
+          <a class="ms-contact-number" href="tel:+923438220191">0343 8220191</a>
+          <a class="ms-btn ms-btn--wa" href="https://wa.me/923438220191" target="_blank" rel="noopener">
+            <svg class="ms-icon"><use href="#ms-i-chat"/></svg> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-const SICONS={
- web:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M6 6h.01M9 6h.01M12 17v3M8 21h8M9 12l2 2-2 2M13.5 16H17"/>',
- social:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.5 15.3 7.5M8.7 13.5l6.6 3"/>',
- crown:'<path d="M4 18h16M4 18L3 8l5.5 4L12 5l3.5 7L21 8l-1 10H4Z"/><path d="M5 21h14"/>',
- course:'<path d="M3 9l9-5 9 5-9 5-9-5ZM7 11v5c0 1.5 10 1.5 10 0v-5M21 9v6"/>',
- growth:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3M14 6l4-3 3 3"/>',
- order:'<path d="M4 5h2l2 12h10l2-8H7"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>',
- admin:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15h4M7 12h7M16.5 14.5l1.5 1.5 2.5-2.5"/>',
- mobile:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18h2"/>',
- shield:'<path d="M12 3l7 2.5V11c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V5.5L12 3ZM9 11.5l2 2 4-4.5"/>',
- bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
- heart:'<path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
- star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/>'
-};
-function card(s,gold,idx){
- return '<div class="scard reveal" style="transition-delay:'+((idx||0)%6*70)+'ms"><div class="ic'+(gold?' gold':'')+'"><svg viewBox="0 0 24 24">'+SICONS[s.i]+'</svg></div><h3>'+s.n+'</h3><p>'+s.d+'</p>'+
- (s.list?'<ul>'+s.list.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
- '<button class="go" onclick="openSheet(\''+esc(s.msg)+'\')">'+s.btn+'</button></div>';
-}
-const SERVICES=[
- {i:"web",n:"Business Websites",d:"Professional website for your business — your logo, your products, online ordering and WhatsApp orders.",list:["65 business categories","Online ordering + cart","Admin panel included","FREE demo first"],btn:"Get My Website",msg:"Assalam o Alaikum, mujhe apne business ke liye website banwani hai. FREE demo se shuru karte hain."},
- {i:"social",n:"Social Media Services",d:"Short videos, posts and page management that bring real customers to your business.",list:["TikTok, YouTube, Facebook, Instagram","Animated ad videos","Page setup and management","Regular posting"],btn:"Start on WhatsApp",msg:"Assalam o Alaikum, mujhe apne business ke liye social media service chahiye. Detail bata dein."},
- {i:"crown",n:"Premium Accounts",d:"Premium subscriptions and accounts at affordable prices with quick WhatsApp delivery.",list:["Streaming and tools accounts","Student-friendly prices","Quick delivery","Support after delivery"],btn:"Ask Prices",msg:"Assalam o Alaikum, mujhe premium accounts ki latest list aur prices chahiye."},
- {i:"course",n:"Online Courses",d:"Skill courses to learn and earn — web development, freelancing and more.",list:["Web development courses","Freelancing guidance","Low prices for students","Learn at your own pace"],btn:"Course List",msg:"Assalam o Alaikum, mujhe courses ki list aur prices chahiye."},
- {i:"growth",n:"SMM — Social Growth",d:"Followers, views and engagement services to grow your pages faster.",list:["Followers and likes","Views and watch time","All major platforms","Fast start"],btn:"Grow My Page",msg:"Assalam o Alaikum, mujhe apne page ke liye SMM service chahiye. Detail bata dein."},
- {i:"order",n:"Online Ordering System",d:"Complete ordering system for restaurants and shops — menu, cart, checkout and order status.",list:["Menu with categories","Cart and checkout","Live location order","Order status for customer"],btn:"Order System",msg:"Assalam o Alaikum, mujhe apni shop ke liye online ordering system chahiye."}
-];
-document.getElementById('sgrid').innerHTML=SERVICES.map((s,i)=>card(s,false,i)).join('');
+  <!-- Footer -->
+  <footer class="ms-footer">
+    <div class="ms-footer-inner">
+      <img class="ms-footer-logo" src="images/musa-logo-cut.png" alt="Musa Store logo">
+      <b>Musa Store</b>
+      <p>Professional websites, online ordering, social media services and courses.<br>Free demo first, always.</p>
+      <nav class="ms-footer-links">
+        <a href="#services" data-nav="services">Services</a>
+        <a href="#selling-point" data-nav="selling-point">Selling Point</a>
+        <a href="#courses" data-nav="courses">Courses</a>
+        <a href="#create" data-nav="create-category">Create My Website</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <p>0311 4033546 &nbsp;|&nbsp; 0343 8220191</p>
+    </div>
+  </footer>
+</main>
 
-const STORE=[
- {i:"crown",n:"Premium Accounts",d:"Streaming, tools and software premium accounts — message us for today's list, prices and availability.",list:["Video streaming premium","Design and AI tools","Software subscriptions","Quick WhatsApp delivery"],btn:"Order on WhatsApp",msg:"Assalam o Alaikum, mujhe premium accounts ki latest list aur prices chahiye."},
- {i:"course",n:"Online Courses",d:"Paid courses at low prices for students and freelancers who want to learn real skills.",list:["Web development","Freelancing and earning skills","Design and video editing","Student-friendly prices"],btn:"Course List",msg:"Assalam o Alaikum, mujhe courses ki list aur prices chahiye."},
- {i:"growth",n:"SMM Services",d:"Grow your social pages with followers, likes, views and watch-time services.",list:["TikTok, YouTube, Facebook, Instagram","Followers, likes and views","Watch time services","Fast start after order"],btn:"Order on WhatsApp",msg:"Assalam o Alaikum, mujhe SMM service chahiye. Prices bata dein."},
- {i:"social",n:"Social Accounts",d:"Ready social media accounts and pages — ask about current availability on WhatsApp.",list:["Ready pages and accounts","Ask current availability","Honest dealing","Support after delivery"],btn:"Ask Availability",msg:"Assalam o Alaikum, mujhe social accounts ki availability bata dein."}
-];
-document.getElementById('storegrid').innerHTML=STORE.map((s,i)=>card(s,true,i)).join('');
 
-const WEBDEV=[
- {i:"web",n:"What We Build",d:"Complete websites for every type of business — shops, restaurants, factories, clinics, schools and 65 categories.",list:["Business and shop websites","Restaurant ordering websites","Factory and company websites","School, clinic and service websites"],btn:"Get My Website",msg:"Assalam o Alaikum, mujhe apne business ke liye website banwani hai. FREE demo se shuru karte hain."},
- {i:"order",n:"Ordering & WhatsApp",d:"Customers order directly from your website and the order reaches your WhatsApp with name, number and address.",list:["Menu, cart and checkout","Live location with order","Order on your WhatsApp","Customer order status"],btn:"See Demo First",msg:"Assalam o Alaikum, mujhe ordering wali website ka FREE demo chahiye."},
- {i:"admin",n:"Admin Panel",d:"Your own separate admin panel to control everything — no technical knowledge needed.",list:["Add and edit products","Change prices anytime","See and manage orders","Full control in your hands"],btn:"Ask Detail",msg:"Assalam o Alaikum, website ke admin panel ki detail bata dein."},
- {i:"mobile",n:"Mobile First Design",d:"Most customers come from mobile — your website will look perfect and load fast on every phone.",list:["Full-screen mobile design","Fast loading","Smooth scrolling","Works on all phones"],btn:"Get My Website",msg:"Assalam o Alaikum, mujhe mobile friendly website banwani hai. FREE demo se shuru karte hain."}
-];
-document.getElementById('webgrid').innerHTML=WEBDEV.map((s,i)=>card(s,false,i)).join('');
+<section class="ms-overlay-view" id="categoriesView" aria-label="Create my website categories">
+  <div class="ms-overlay-head"><h2>Create My Website</h2><button class="ms-close-btn" id="catClose" type="button" aria-label="Close">&times;</button></div>
+  <input class="ms-cat-search" id="catSearch" type="search" placeholder="Search your business category" aria-label="Search category">
+  <div class="ms-cat-grid" id="catGrid"></div>
+  <div class="ms-cat-detail" id="catDetail">
+    <h3 id="catDetailTitle"></h3>
+    <p class="ms-section-sub">Watch the category video, open a live demo, then message us. Your free demo will be made with your name, logo and products.</p>
+    <div class="ms-action-row">
+      <button class="ms-btn ms-btn--primary" id="catWatch" type="button">Watch Video</button>
+      <a class="ms-btn ms-btn--white" id="catWhats" target="_blank" rel="noopener" href="#">Get Free Demo on WhatsApp</a>
+    </div>
+    <div class="ms-portfolio-grid" id="catDetailDemos" style="margin-top:20px"></div>
+  </div>
+</section>
+<section class="ms-viewer" id="projectViewer" aria-label="Project viewer">
+  <div class="ms-overlay-head"><h2 id="pvTitle"></h2><button class="ms-close-btn" id="pvClose" type="button" aria-label="Close">&times;</button></div>
+  <iframe id="pvFrame" title="Project live website" loading="lazy"></iframe>
+  <div class="ms-viewer-bar">
+    <a class="ms-btn ms-btn--ghost" id="pvOpen" target="_blank" rel="noopener" href="#">Open Live Website</a>
+    <a class="ms-btn ms-btn--primary" id="pvWhats" target="_blank" rel="noopener" href="#">I Want a Website Like This</a>
+  </div>
+</section>
 
-const STEPS=[
- {n:"Choose Your Category",d:"Tap your business category above, watch its animated video and test the live demos yourself."},
- {n:"Message on WhatsApp",d:"One tap opens a ready-made message on our WhatsApp. Just press Send — no typing needed."},
- {n:"FREE Demo First",d:"We build your website demo with your logo and products. You check everything before paying anything."},
- {n:"Love It? Deal Final",d:"Pasand aaye tab deal final. We complete your website, hand over the admin panel and support you after delivery."}
-];
-document.getElementById('steps').innerHTML=STEPS.map((s,i)=>'<div class="stepcard reveal" style="transition-delay:'+(i*90)+'ms"><div class="no">0'+(i+1)+'</div><h3>'+s.n+'</h3><p>'+s.d+'</p></div>').join('');
-
-const WHY=[
- {i:"shield",n:"Demo Before Payment",d:"You see your complete website demo first. Pay only when you love it — no risk, no tension."},
- {i:"bolt",n:"Fast and Professional",d:"Premium design, fast loading and smooth mobile experience — your business will look big and trusted."},
- {i:"heart",n:"Made For Your Business",d:"Your logo, your products, your prices, your WhatsApp number — everything is yours, nothing dummy."},
- {i:"clock",n:"Support After Delivery",d:"We stay with you after delivery. Any change or question, just message us on WhatsApp."},
- {i:"star",n:"65 Categories Ready",d:"Restaurant to factory, salon to school — videos and demos are ready for 65 business categories."},
- {i:"growth",n:"Complete Online Growth",d:"Website, social media, premium accounts, courses and SMM — everything from one trusted place."}
-];
-document.getElementById('whygrid').innerHTML=WHY.map((s,i)=>'<div class="whycard reveal" style="transition-delay:'+(i%6*70)+'ms"><div class="ic"><svg viewBox="0 0 24 24">'+SICONS[s.i]+'</svg></div><h3>'+s.n+'</h3><p>'+s.d+'</p></div>').join('');
-
-const FAQ=[
- {q:"Is the first demo really FREE?",a:"Yes, completely FREE. We build your website demo with your logo and products first. You check it fully, and pay only when you love it and want to go final."},
- {q:"How do I start?",a:"Choose your business category on this page, watch the video and demos, then tap Get My Website. A ready-made message opens on our WhatsApp — just press Send."},
- {q:"Will orders come on my WhatsApp?",a:"Yes. When a customer orders from your website, the complete order with name, number, address and live location comes directly to your WhatsApp."},
- {q:"Can I change products and prices myself?",a:"Yes, you get your own admin panel. You can add products, change prices and manage orders yourself — no technical knowledge needed, we guide you."},
- {q:"My business category is not in the list. Can you still make my website?",a:"Yes, absolutely. The 65 categories are ready examples — we build websites for every type of business. Message us on WhatsApp and tell us about your business."},
- {q:"What else does Musa Store offer?",a:"Along with websites, we offer social media services, premium accounts, online courses and SMM growth services. See the Store section above and ask prices on WhatsApp."}
-];
-document.getElementById('faq').innerHTML=FAQ.map(f=>'<div class="faqitem"><button onclick="this.parentElement.classList.toggle(\'open\')">'+f.q+'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="ans">'+f.a+'</div></div>').join('');
-
-const mqText='FREE DEMO FIRST &nbsp;·&nbsp; 65 BUSINESS CATEGORIES &nbsp;·&nbsp; ONLINE ORDERING &nbsp;·&nbsp; ADMIN PANEL &nbsp;·&nbsp; WHATSAPP ORDERS &nbsp;·&nbsp; PREMIUM ACCOUNTS &nbsp;·&nbsp; COURSES &nbsp;·&nbsp; SMM SERVICES &nbsp;·&nbsp; ';
-document.getElementById('mq').innerHTML=mqText+mqText;
-
-/* Categories */
-function renderCats(list){
- document.getElementById('cats').innerHTML=list.map((c,ci)=>
-  '<button class="cat" style="animation-delay:'+Math.min(ci,24)*28+'ms" onclick="openCat(\''+c.id+'\')"><svg viewBox="0 0 24 24">'+ICONS[c.icon]+'</svg><b>'+c.name+'</b><span>VIDEO READY</span></button>').join('');
- document.getElementById('catcount').textContent=list.length+' of '+CATEGORIES.length+' categories — tap yours to watch video and demos';
-}
-function filterCats(q){
- q=q.trim().toLowerCase();
- renderCats(q?CATEGORIES.filter(c=>c.name.toLowerCase().includes(q)):CATEGORIES);
-}
-renderCats(CATEGORIES);
-
-function videoCard(file,title,tag){
- return '<div class="vcard"><div class="vbox"><video controls playsinline preload="none"></video>'+
- '<button class="vplay" onclick="playVideo(this,\''+file+'\')"><span class="ring"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><b>'+title+'</b><span>'+tag+'</span></button></div><p>'+title+'</p></div>';
-}
-async function playVideo(btn,file){
- const box=btn.parentElement,vid=box.querySelector('video');
- btn.querySelector('b').textContent='Loading video...';
- try{
-  const r=await fetch('videos/'+file+'.b64.txt');
-  if(!r.ok)throw new Error(r.status);
-  const b64=(await r.text()).replace(/\s+/g,'');
-  const bin=atob(b64),bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
-  vid.style.display='block';btn.style.display='none';
-  await vid.play();
- }catch(e){btn.querySelector('b').textContent='Video load nahi hui — dobara tap karein';}
-}
-function openCat(id){
- const c=CATEGORIES.find(x=>x.id===id);if(!c)return;
- chosenCat=c;
- sheetMsg='Assalam o Alaikum, mujhe apne '+c.name+' business ke liye website banwani hai. Maine aap ki video aur demo dekh liye hain. FREE demo se shuru karte hain.';
- document.getElementById('cvtitle').textContent=c.name+' Website';
- document.getElementById('catctatitle').textContent='Get My '+c.name+' Website';
- let vh='<div class="videos">';
- if(c.videos&&c.videos.length&&!c.soon)vh+=videoCard(c.videos[0],c.name+' Website Video','TAP TO PLAY');
- vh+=videoCard('general','Why Your Business Needs a Website','TAP TO PLAY');
- vh+=videoCard('documentary','Website Kyun Zaroori Hai — Documentary','TAP TO PLAY');
- vh+='</div>';
- const demos=c.demos.map(k=>{const d=DEMOS[k];if(!d)return '';
-  return '<div class="proj"><span class="cover"><img src="'+d.img+'" alt="'+d.n+'" loading="lazy"><span class="tag">DEMO</span></span><span class="body"><h3>'+d.n+'</h3><p>'+d.d+'</p><button class="open" style="width:100%;border:0" onclick="openViewer(\''+esc(d.n)+'\',\''+d.u+'\')">Open Live Demo</button></span></div>';
- }).join('');
- document.getElementById('cvscroll').innerHTML=
- '<div class="catbanner"><div class="bic"><svg viewBox="0 0 24 24">'+ICONS[c.icon]+'</svg></div><h2>'+c.name+' Website</h2><p>'+(c.tag||(c.name+' business ke liye professional website — pehle animated video dekhein, phir live demos test karein, phir ek tap mein Get My Website.'))+'</p><span class="free">FREE DEMO FIRST — PAY ONLY WHEN YOU LOVE IT</span></div>'+
- '<div class="oinner"><h3 class="sec">Step 1 — Watch the Video</h3><p class="secsub">Pehle '+c.name+' ki animated video dekhein, phir general aur documentary video bhi dekhein ke website kyun zaroori hai.</p>'+vh+
- '<h3 class="sec">Step 2 — Test Live Demos</h3><p class="secsub">Ye demo websites khol kar khud test karein — aap ki website bhi isi professional style mein banegi, aap ke logo aur products ke saath.</p><div class="pgrid">'+demos+'</div>'+
- '<h3 class="sec">Step 3 — Get My Website</h3><p class="secsub">Video aur demo dekh liye? Neeche wale button se ready-made message hamare WhatsApp par bhej dein. Pehla demo bilkul FREE hai.</p>'+
- '<div style="text-align:center;padding:10px 0 30px"><button class="bigcta" onclick="openSheet()">Get My '+c.name+' Website</button></div></div>';
- const v=document.getElementById('catview');v.style.display='flex';
- document.getElementById('cvscroll').scrollTop=0;
- document.getElementById('catcta').style.display='block';
- document.body.style.overflow='hidden';
-}
-function closeCat(){
- document.getElementById('catview').style.display='none';
- document.getElementById('catcta').style.display='none';
- document.body.style.overflow='';
-}
-
-/* Portfolio */
-const PROJECTS=[
- {n:"Royal Chicks Sargodha",cat:"restaurant",img:"images/royal-1.jpg",gal:["images/royal-1.jpg","images/royal-2.jpg","images/royal-3.jpg","images/royal-4.jpg"],tag:"DEMO",u:"https://zayhhfhhbhbhgbnhkk.github.io/royal-chicks-demo/",d:"Restaurant website — 2 branches, full menu, cart and WhatsApp ordering.",f:["2 branches with nearest branch finder","Full menu with real prices and deals","Cart, checkout and live location","Orders on WhatsApp + admin panel"]},
- {n:"SK Light and Event",cat:"business",img:"images/sk-1.jpg",gal:["images/sk-1.jpg","images/sk-2.jpg","images/sk-3.jpg","images/sk-4.jpg"],tag:"DEMO",u:"https://zayhhfhhbhbhgbnhkk.github.io/sk-light-event-demo/",d:"Event website — packages, gallery and WhatsApp booking.",f:["Services and packages","Event gallery","WhatsApp booking form","Live location and call buttons"]},
- {n:"Techno Pipe Industry",cat:"business",img:"images/techno-1.jpg",gal:["images/techno-1.jpg","images/techno-2.jpg","images/techno-3.jpg","images/techno-4.jpg"],tag:"DEMO",u:"https://zayhhfhhbhbhgbnhkk.github.io/techno-pipes-demo/",d:"Factory website — product catalogue, detail pages, quote form.",f:["Complete product catalogue","Product detail and specifications","Quote request form","Enquiry on WhatsApp"]},
- {n:"Pizza Viza Hut",cat:"restaurant",img:"images/pizzaviza-1.jpg",gal:["images/pizzaviza-1.jpg","images/pizzaviza-2.jpg","images/pizzaviza-3.jpg","images/pizzaviza-4.jpg"],tag:"DEMO",u:"https://zayhhfhhbhbhgbnhkk.github.io/pizza-viza-hut-demo/",d:"Pizza website — full menu, deals, cart, live location checkout.",f:["Full menu with sizes and add-ons","Deals section","Cart and live location checkout","My Orders status + admin"]},
- {n:"Foody's Sargodha",cat:"restaurant",img:"images/foodys-1.jpg",gal:["images/foodys-1.jpg","images/foodys-2.jpg","images/foodys-3.jpg"],tag:"DEMO",u:"https://zayhhfhhbhbhgbnhkk.github.io/foodys-demo/",d:"Fast-food ordering website — menu, deals, cart, WhatsApp order.",f:["Menu and deals with real prices","Pizza size selection","Cart and WhatsApp order","Admin panel for orders"]},
- {n:"Dash Diner",cat:"restaurant",img:"images/dash-1.jpg",gal:["images/dash-1.jpg","images/dash-2.jpg","images/dash-3.jpg"],tag:"DEMO",u:"https://zayhhfhhbhbhgbnhkk.github.io/dash-diner-demo/",d:"Diner website — real menu, deals and smooth mobile ordering.",f:["Real menu and deals","Smooth mobile ordering","Cart and checkout","Order status + admin"]},
- {n:"Charsi Shinwari Tikka & BBQ",cat:"restaurant",img:"images/charsi-1.jpg",gal:["images/charsi-1.jpg","images/charsi-2.jpg","images/charsi-3.jpg"],tag:"DEMO",u:"https://zayhhfhhbhbhgbnhkk.github.io/charsi-shinwari-demo/",d:"BBQ restaurant website — menu, cart, order status and admin.",f:["BBQ menu with categories","Cart and checkout","Customer order status","Separate admin panel"]},
- {n:"Pizza Hub",cat:"restaurant",img:"images/pizzahub-1.jpg",gal:["images/pizzahub-1.jpg","images/pizzahub-2.jpg","images/pizzahub-3.jpg"],tag:"DEMO",u:"https://pizza-hub-3d.vercel.app/",d:"Pizza ordering website with separate admin panel.",f:["Pizza menu and ordering","Separate admin panel","Orders on WhatsApp","Mobile friendly design"]},
- {n:"Food Ordering",cat:"restaurant",img:"images/food-ordering-logo.png",logo:1,gal:["images/food-ordering-logo.png"],tag:"DEMO",u:"https://food-ordering-website-dun.vercel.app/",d:"Complete food ordering website — menu, cart and checkout.",f:["Complete ordering flow","Menu and categories","Cart and checkout","Clean professional design"]},
- {n:"Student Helper",cat:"app",img:"images/student-helper-logo.png",logo:1,gal:["images/student-helper-logo.png"],tag:"DEMO",u:"https://student-helper-rust.vercel.app/",d:"Speaking study app for school students — lessons, questions and teacher voice.",f:["Speaking teacher voice","Lessons and questions","Urdu medium support","Made for school students"]},
- {n:"MMEM",cat:"app",img:"images/mmem-1.jpg",gal:["images/mmem-1.jpg","images/mmem-2.jpg","images/mmem-3.jpg"],tag:"DEMO",u:"https://mmem.duckdns.org/",d:"Services platform website with user accounts and admin system.",f:["User accounts system","Services platform","Admin system","Professional dashboard"]},
- {n:"TradeBull",cat:"app",img:"images/tradebull-1.jpg",gal:["images/tradebull-1.jpg","images/tradebull-2.jpg","images/tradebull-3.jpg"],tag:"DEMO",u:"https://trade-bull.vercel.app/",d:"Trading practice platform — try with free credits first.",f:["Practice trading platform","Free credits to start","Live charts interface","User accounts"]},
- {n:"Musa WebDev",cat:"business",img:"images/musa-webdev-logo.png",logo:1,gal:["images/musa-webdev-logo.png"],tag:"LIVE",u:"https://musa-webdev-website.vercel.app/",d:"Web development services website — websites for every business.",f:["Web development services","Business website demos","WhatsApp contact","Professional portfolio"]},
- {n:"Musa Social Store",cat:"business",img:"images/musastore-1.jpg",gal:["images/musastore-1.jpg","images/musastore-2.jpg","images/musastore-3.jpg"],tag:"LIVE",u:"https://musa-cyan-nu.vercel.app/",d:"Premium accounts, courses and SMM services store.",f:["Premium accounts store","Courses and SMM","WhatsApp ordering","Quick delivery"]}
-];
-const PFILTERS=[["all","All Projects"],["restaurant","Restaurants"],["business","Business"],["app","Apps & Platforms"],["live","Live Websites"]];
-let pfilter="all";
-function renderFilters(){
- document.getElementById('pfilters').innerHTML=PFILTERS.map(f=>'<button class="'+(pfilter===f[0]?'on':'')+'" onclick="setFilter(\''+f[0]+'\')">'+f[1]+'</button>').join('');
-}
-function setFilter(f){pfilter=f;renderFilters();renderProjects();}
-function renderProjects(){
- const list=PROJECTS.filter(p=>pfilter==="all"||p.cat===pfilter||(pfilter==="live"&&p.tag==="LIVE"));
- document.getElementById('pgrid').innerHTML=list.map(p=>{
-  const i=PROJECTS.indexOf(p);
-  return '<button class="proj" style="animation-delay:'+(list.indexOf(p)*55)+'ms" onclick="openProj('+i+')"><span class="cover"><img class="'+(p.logo?'logoimg':'')+'" src="'+p.img+'" alt="'+p.n+'" loading="lazy"><span class="tag'+(p.tag==="LIVE"?' live':'')+'">'+p.tag+'</span></span><span class="body"><h3>'+p.n+'</h3><p>'+p.d+'</p><span class="open">View Detail &amp; Live Website</span></span></button>';
- }).join('');
-}
-renderFilters();renderProjects();
-
-function openProj(i){
- const p=PROJECTS[i];
- sheetMsg='Assalam o Alaikum, maine Musa Store portfolio mein '+p.n+' dekha hai. Mujhe bhi apne business ke liye aisi hi website banwani hai. FREE demo se shuru karte hain.';
- document.getElementById('pvtitle').textContent=p.n;
- document.getElementById('pvscroll').innerHTML=
- '<div class="oinner"><div style="text-align:center"><span class="tag" style="position:static;display:inline-block;background:'+(p.tag==="LIVE"?'#16a34a;color:#fff':'#ffb020;color:#3d2a00')+';font-size:12px;font-weight:900;letter-spacing:.12em;padding:7px 14px;border-radius:999px">'+p.tag+'</span>'+
- '<h2 style="margin-top:14px">'+p.n+'</h2><p class="sub" style="margin-bottom:8px">'+p.d+'</p></div>'+
- '<h3 class="sec">Screenshots</h3><div class="gallery">'+p.gal.map(g=>'<img src="'+g+'" alt="'+p.n+' screenshot" loading="lazy">').join('')+'</div>'+
- '<h3 class="sec">What Is Inside</h3><div class="featgrid">'+p.f.map(x=>'<div class="feat">'+x+'</div>').join('')+'</div>'+
- '<div style="text-align:center;padding:30px 0 40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">'+
- '<button class="bigcta" style="background:linear-gradient(135deg,#0033cc,#0090ff);box-shadow:0 14px 32px rgba(0,60,200,.4)" onclick="openViewer(\''+esc(p.n)+'\',\''+p.u+'\')">Open Live Website</button>'+
- '<button class="bigcta" onclick="openSheet()">I Want a Website Like This</button></div></div>';
- const v=document.getElementById('projview');v.style.display='flex';
- document.getElementById('pvscroll').scrollTop=0;
- document.body.style.overflow='hidden';
-}
-function closeProj(){document.getElementById('projview').style.display='none';document.body.style.overflow='';}
-function openViewer(title,url){
- document.getElementById('vtitle').textContent=title;
- document.getElementById('vframe').src=url;
- document.getElementById('vopen').href=url;
- document.getElementById('viewer').style.display='flex';
- document.body.style.overflow='hidden';
-}
-function closeViewer(){
- document.getElementById('viewer').style.display='none';
- document.getElementById('vframe').src='about:blank';
-}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),2600);
-const secIds=['home','services','categories','portfolio','store','webdev','process','why','faq','contact'];
-window.addEventListener('scroll',()=>{
- let cur='home';
- secIds.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<220)cur=id;});
- document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
- document.querySelectorAll('#tabbar a[data-sec]').forEach(a=>a.classList.toggle('on',a.dataset.sec===cur));
-},{passive:true});
-
-/* premium motion: counters + section reveal */
-document.querySelectorAll('section .kick,section h2,section .sub,.contact,.searchbar,.filters').forEach(el=>{el.classList.add('reveal');io.observe(el);});
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
- if(!e.isIntersecting)return;cio.unobserve(e.target);
- const to=+e.target.dataset.to,t0=performance.now(),dur=1400;
- (function tick(t){const k=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-k,3);
-  e.target.textContent=Math.round(to*ease);
-  if(k<1)requestAnimationFrame(tick);})(t0);
-}),{threshold:.4});
-document.querySelectorAll('.count').forEach(el=>cio.observe(el));
-</script></body></html>
+<script src="assets/backend.js"></script>
+<script src="assets/feed.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
