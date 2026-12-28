@@ -6,8 +6,8 @@
 <title>Musa Store — Professional Websites, Social Media, Premium Accounts &amp; Courses</title>
 <meta name="description" content="Musa Store makes professional business websites with online ordering, admin panel and WhatsApp orders. Free demo first.">
 <link rel="icon" data-logo href="images/musa-logo-cut.png">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/feed.css">
+<link rel="stylesheet" href="assets/site.css?v=20261228-2">
+<link rel="stylesheet" href="assets/feed.css?v=20261228-2">
 <style>
 .ms-lock{overflow:hidden}
 .ms-overlay-view{position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#f0f9ff,#fff 40%);overflow-y:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.22,1,.36,1);visibility:hidden}
@@ -262,14 +262,14 @@
   <section class="ms-quick" aria-label="Videos and Resellers">
     <div class="ms-wrap">
       <div class="ms-quick-grid">
-        <button class="ms-quick-card ms-quick-card--videos ms-reveal" id="btnVideosDash" type="button" data-open-videos>
+        <button class="ms-quick-card ms-quick-card--videos" id="btnVideosDash" type="button" data-open-videos>
           <span class="ms-quick-play" aria-hidden="true"><svg class="ms-icon"><use href="#ms-i-play"/></svg></span>
           <span class="ms-quick-ico"><svg class="ms-icon"><use href="#ms-i-video"/></svg></span>
           <h3>Videos</h3>
           <p>Watch all our videos in a full-screen TikTok style feed. Scroll, like, comment and save.</p>
           <span class="ms-quick-cta"><svg class="ms-icon"><use href="#ms-i-play"/></svg> Watch Videos</span>
         </button>
-        <button class="ms-quick-card ms-reveal ms-reveal--d1" id="btnResellerDash" type="button" data-nav="resellers-login">
+        <button class="ms-quick-card" id="btnResellerDash" type="button" data-nav="resellers-login">
           <span class="ms-quick-ico"><svg class="ms-icon"><use href="#ms-i-login"/></svg></span>
           <h3 data-reseller-title>Resellers</h3>
           <p data-reseller-text>Reseller partner panel, right here inside Musa Store. Open it, work, and come back with the back button.</p>
@@ -532,12 +532,55 @@
   </div>
   <div class="ms-reseller-frame-wrap">
     <div class="ms-reseller-loading" id="resellerLoading">Loading reseller panel...</div>
-    <iframe id="resellerFrame" title="Musa Store reseller panel" loading="lazy"></iframe>
+    <iframe id="resellerFrame" title="Musa Store reseller panel" loading="lazy" src="https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/" onload="var l=document.getElementById('resellerLoading');if(l)l.style.display='none'"></iframe>
   </div>
 </section>
 
-<script src="assets/backend.js"></script>
-<script src="assets/feed.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/backend.js?v=20261228-2"></script>
+<script src="assets/feed.js?v=20261228-2"></script>
+<script src="assets/app.js?v=20261228-2"></script>
+<script>
+/* Safety net: Videos card + Reseller andar wala view hamesha chale,
+   chahe purani cached app.js ho ya app handler fail ho jaye.
+   Reseller kabhi alag tab/website par nahi jayega. */
+(function(){
+  function openResellerInside(){
+    var v=document.getElementById('resellerView');
+    var f=document.getElementById('resellerFrame');
+    var d=document.getElementById('drawer'),o=document.getElementById('drawerOverlay');
+    if(d)d.classList.remove('is-open'); if(o)o.classList.remove('is-open');
+    document.body.classList.remove('ms-drawer-open');
+    if(f&&!f.getAttribute('src'))f.src='https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/';
+    if(v)v.classList.add('is-open');
+    document.body.classList.add('ms-lock');
+  }
+  function closeResellerInside(){
+    var v=document.getElementById('resellerView');
+    if(v)v.classList.remove('is-open');
+    document.body.classList.remove('ms-lock');
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-nav="resellers-login"],#btnResellerDash')){
+      e.preventDefault(); openResellerInside(); return;
+    }
+    if(e.target.closest('#resellerBack')){ e.preventDefault(); closeResellerInside(); return; }
+    if(e.target.closest('[data-open-videos],[data-nav="videos"]')){
+      e.preventDefault();
+      setTimeout(function(){
+        if(window.MusaFeed&&MusaFeed.isOpen&&MusaFeed.isOpen())return;
+        if(!window.MusaFeed)return;
+        fetch('data/seed.json').then(function(r){return r.json()}).then(function(d){
+          var cats={}; (d.categories||[]).forEach(function(c){cats[c.id]=c.name});
+          var vids=(d.videos||[]).map(function(v){
+            return {id:v.id,title:v.title,category:v.categoryName||cats[v.category]||v.category,
+                    src:v.src,desc:v.desc||'Free demo first. Pasand aaye tab deal final.',poster:v.poster||''};
+          });
+          if(vids.length)MusaFeed.open(vids,0);
+        }).catch(function(){});
+      },250);
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
