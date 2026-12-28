@@ -1,0 +1,2081 @@
+{
+  "projects": [
+    {
+      "id": "royal",
+      "name": "Royal Chicks Sargodha",
+      "category": "restaurant",
+      "status": "demo",
+      "link": "https://zayhhfhhbhbhgbnhkk.github.io/royal-chicks-demo/",
+      "logo": "images/royal-logo.jpg",
+      "image": "images/royal-1.jpg",
+      "screenshots": [
+        "images/royal-1.jpg",
+        "images/royal-2.jpg",
+        "images/royal-3.jpg",
+        "images/royal-4.jpg"
+      ],
+      "description": "Restaurant website — 2 branches, full menu, cart and WhatsApp ordering.",
+      "features": [
+        "2 branches with nearest branch finder",
+        "Full menu with real prices and deals",
+        "Cart, checkout and live location",
+        "Orders on WhatsApp + admin panel"
+      ]
+    },
+    {
+      "id": "sk",
+      "name": "SK Light and Event",
+      "category": "business",
+      "status": "demo",
+      "link": "https://zayhhfhhbhbhgbnhkk.github.io/sk-light-event-demo/",
+      "logo": "images/sk-logo.jpg",
+      "image": "images/sk-1.jpg",
+      "screenshots": [
+        "images/sk-1.jpg",
+        "images/sk-2.jpg",
+        "images/sk-3.jpg",
+        "images/sk-4.jpg"
+      ],
+      "description": "Event website — packages, gallery and WhatsApp booking.",
+      "features": [
+        "Services and packages",
+        "Event gallery",
+        "WhatsApp booking form",
+        "Live location and call buttons"
+      ]
+    },
+    {
+      "id": "techno",
+      "name": "Techno Pipe Industry",
+      "category": "business",
+      "status": "demo",
+      "link": "https://zayhhfhhbhbhgbnhkk.github.io/techno-pipes-demo/",
+      "logo": "images/techno-logo.jpg",
+      "image": "images/techno-1.jpg",
+      "screenshots": [
+        "images/techno-1.jpg",
+        "images/techno-2.jpg",
+        "images/techno-3.jpg",
+        "images/techno-4.jpg"
+      ],
+      "description": "Factory website — product catalogue, detail pages, quote form.",
+      "features": [
+        "Complete product catalogue",
+        "Product detail and specifications",
+        "Quote request form",
+        "Enquiry on WhatsApp"
+      ]
+    },
+    {
+      "id": "pizzaviza",
+      "name": "Pizza Viza Hut",
+      "category": "restaurant",
+      "status": "demo",
+      "link": "https://zayhhfhhbhbhgbnhkk.github.io/pizza-viza-hut-demo/",
+      "logo": "images/pizzaviza-logo.jpg",
+      "image": "images/pizzaviza-1.jpg",
+      "screenshots": [
+        "images/pizzaviza-1.jpg",
+        "images/pizzaviza-2.jpg",
+        "images/pizzaviza-3.jpg",
+        "images/pizzaviza-4.jpg"
+      ],
+      "description": "Pizza website — full menu, deals, cart, live location checkout.",
+      "features": [
+        "Full menu with sizes and add-ons",
+        "Deals section",
+        "Cart and live location checkout",
+        "My Orders status + admin"
+      ]
+    },
+    {
+      "id": "foodys",
+      "name": "Foody's Sargodha",
+      "category": "restaurant",
+      "status": "demo",
+      "link": "https://zayhhfhhbhbhgbnhkk.github.io/foodys-demo/",
+      "logo": "images/foodys-logo.jpg",
+      "image": "images/foodys-1.jpg",
+      "screenshots": [
+        "images/foodys-1.jpg",
+        "images/foodys-2.jpg",
+        "images/foodys-3.jpg"
+      ],
+      "description": "Fast-food ordering website — menu, deals, cart, WhatsApp order.",
+      "features": [
+        "Menu and deals with real prices",
+        "Pizza size selection",
+        "Cart and WhatsApp order",
+        "Admin panel for orders"
+      ]
+    },
+    {
+      "id": "dash",
+      "name": "Dash Diner",
+      "category": "restaurant",
+      "status": "demo",
+      "link": "https://zayhhfhhbhbhgbnhkk.github.io/dash-diner-demo/",
+      "logo": "images/dash-logo.jpg",
+      "image": "images/dash-1.jpg",
+      "screenshots": [
+        "images/dash-1.jpg",
+        "images/dash-2.jpg",
+        "images/dash-3.jpg"
+      ],
+      "description": "Diner website — real menu, deals and smooth mobile ordering.",
+      "features": [
+        "Real menu and deals",
+        "Smooth mobile ordering",
+        "Cart and checkout",
+        "Order status + admin"
+      ]
+    },
+    {
+      "id": "charsi",
+      "name": "Charsi Shinwari Tikka & BBQ",
+      "category": "restaurant",
+      "status": "demo",
+      "link": "https://zayhhfhhbhbhgbnhkk.github.io/charsi-shinwari-demo/",
+      "logo": "images/charsi-logo.jpg",
+      "image": "images/charsi-1.jpg",
+      "screenshots": [
+        "images/charsi-1.jpg",
+        "images/charsi-2.jpg",
+        "images/charsi-3.jpg"
+      ],
+      "description": "BBQ restaurant website — menu, cart, order status and admin.",
+      "features": [
+        "BBQ menu with categories",
+        "Cart and checkout",
+        "Customer order status",
+        "Separate admin panel"
+      ]
+    },
+    {
+      "id": "pizzahub",
+      "name": "Pizza Hub",
+      "category": "restaurant",
+      "status": "demo",
+      "link": "https://pizza-hub-3d.vercel.app/",
+      "logo": "images/pizzahub-logo.jpg",
+      "image": "images/pizzahub-1.jpg",
+      "screenshots": [
+        "images/pizzahub-1.jpg",
+        "images/pizzahub-2.jpg",
+        "images/pizzahub-3.jpg"
+      ],
+      "description": "Pizza ordering website with separate admin panel.",
+      "features": [
+        "Pizza menu and ordering",
+        "Separate admin panel",
+        "Orders on WhatsApp",
+        "Mobile friendly design"
+      ]
+    },
+    {
+      "id": "food-ordering",
+      "name": "Food Ordering",
+      "category": "restaurant",
+      "status": "demo",
+      "link": "https://food-ordering-website-dun.vercel.app/",
+      "logo": "images/food-ordering-logo.png",
+      "image": "images/food-ordering-logo.png",
+      "screenshots": [],
+      "description": "Complete food ordering website — menu, cart and checkout.",
+      "features": [
+        "Complete ordering flow",
+        "Menu and categories",
+        "Cart and checkout",
+        "Clean professional design"
+      ]
+    },
+    {
+      "id": "student-helper",
+      "name": "Student Helper",
+      "category": "app",
+      "status": "demo",
+      "link": "https://student-helper-rust.vercel.app/",
+      "logo": "images/student-helper-logo.png",
+      "image": "images/student-helper-logo.png",
+      "screenshots": [],
+      "description": "Speaking study app for school students — lessons, questions and teacher voice.",
+      "features": [
+        "Speaking teacher voice",
+        "Lessons and questions",
+        "Urdu medium support",
+        "Made for school students"
+      ]
+    },
+    {
+      "id": "mmem",
+      "name": "MMEM",
+      "category": "app",
+      "status": "demo",
+      "link": "https://mmem.duckdns.org/",
+      "logo": "images/mmem-logo.jpg",
+      "image": "images/mmem-1.jpg",
+      "screenshots": [
+        "images/mmem-1.jpg",
+        "images/mmem-2.jpg",
+        "images/mmem-3.jpg"
+      ],
+      "description": "Services platform website with user accounts and admin system.",
+      "features": [
+        "User accounts system",
+        "Services platform",
+        "Admin system",
+        "Professional dashboard"
+      ]
+    },
+    {
+      "id": "tradebull",
+      "name": "TradeBull",
+      "category": "app",
+      "status": "demo",
+      "link": "https://trade-bull.vercel.app/",
+      "logo": "images/tradebull-logo.jpg",
+      "image": "images/tradebull-1.jpg",
+      "screenshots": [
+        "images/tradebull-1.jpg",
+        "images/tradebull-2.jpg",
+        "images/tradebull-3.jpg"
+      ],
+      "description": "Trading practice platform — try with free credits first.",
+      "features": [
+        "Practice trading platform",
+        "Free credits to start",
+        "Live charts interface",
+        "User accounts"
+      ]
+    },
+    {
+      "id": "musa-webdev",
+      "name": "Musa WebDev",
+      "category": "business",
+      "status": "live",
+      "link": "https://musa-webdev-website.vercel.app/",
+      "logo": "images/musa-webdev-logo.png",
+      "image": "images/musa-webdev-logo.png",
+      "screenshots": [],
+      "description": "Web development services website — websites for every business.",
+      "features": [
+        "Web development services",
+        "Business website demos",
+        "WhatsApp contact",
+        "Professional portfolio"
+      ]
+    },
+    {
+      "id": "musa-social-store",
+      "name": "Musa Social Store",
+      "category": "business",
+      "status": "live",
+      "link": "https://musa-cyan-nu.vercel.app/",
+      "logo": "images/musastore-logo.jpg",
+      "image": "images/musastore-1.jpg",
+      "screenshots": [
+        "images/musastore-1.jpg",
+        "images/musastore-2.jpg",
+        "images/musastore-3.jpg"
+      ],
+      "description": "Premium accounts, courses and SMM services store.",
+      "features": [
+        "Premium accounts store",
+        "Courses and SMM",
+        "WhatsApp ordering",
+        "Quick delivery"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "icon": "restaurant",
+      "tag": "",
+      "video": "videos/restaurant.b64.txt",
+      "videos": [
+        "restaurant"
+      ],
+      "demos": [
+        "royal",
+        "pizzaviza",
+        "foodys",
+        "dash",
+        "charsi",
+        "pizzahub"
+      ]
+    },
+    {
+      "id": "clothing",
+      "name": "Clothing Brand",
+      "icon": "clothing",
+      "tag": "",
+      "video": "videos/clothing.b64.txt",
+      "videos": [
+        "clothing"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "factory",
+      "name": "Factory",
+      "icon": "factory",
+      "tag": "",
+      "video": "videos/factory.b64.txt",
+      "videos": [
+        "factory"
+      ],
+      "demos": [
+        "techno",
+        "royal",
+        "sk"
+      ]
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "icon": "electronics",
+      "tag": "",
+      "video": "videos/electronics.b64.txt",
+      "videos": [
+        "electronics"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "online-seller",
+      "name": "Online Seller",
+      "icon": "seller",
+      "tag": "",
+      "video": "videos/online-seller.b64.txt",
+      "videos": [
+        "online-seller"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "salon",
+      "name": "Salon",
+      "icon": "salon",
+      "tag": "",
+      "video": "videos/salon.b64.txt",
+      "videos": [
+        "salon"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "clinic",
+      "name": "Clinic",
+      "icon": "clinic",
+      "tag": "",
+      "video": "videos/clinic.b64.txt",
+      "videos": [
+        "clinic"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "school",
+      "name": "School / Academy",
+      "icon": "school",
+      "tag": "",
+      "video": "videos/school.b64.txt",
+      "videos": [
+        "school"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "furniture",
+      "name": "Furniture",
+      "icon": "furniture",
+      "tag": "",
+      "video": "videos/furniture.b64.txt",
+      "videos": [
+        "furniture"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "decoration",
+      "name": "Decoration / Event",
+      "icon": "decoration",
+      "tag": "",
+      "video": "videos/decoration.b64.txt",
+      "videos": [
+        "decoration"
+      ],
+      "demos": [
+        "sk",
+        "royal",
+        "techno"
+      ]
+    },
+    {
+      "id": "gym",
+      "name": "Gym",
+      "icon": "gym",
+      "tag": "",
+      "video": "videos/gym.b64.txt",
+      "videos": [
+        "gym"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "Car Workshop",
+      "icon": "workshop",
+      "tag": "",
+      "video": "videos/workshop.b64.txt",
+      "videos": [
+        "workshop"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "bakery",
+      "name": "Bakery",
+      "icon": "bakery",
+      "tag": "",
+      "video": "videos/bakery.b64.txt",
+      "videos": [
+        "bakery"
+      ],
+      "demos": [
+        "foodys",
+        "royal",
+        "sk"
+      ]
+    },
+    {
+      "id": "jewellery",
+      "name": "Jewellery",
+      "icon": "jewellery",
+      "tag": "",
+      "video": "videos/jewellery.b64.txt",
+      "videos": [
+        "jewellery"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "icon": "travel",
+      "tag": "",
+      "video": "videos/travel.b64.txt",
+      "videos": [
+        "travel"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy",
+      "icon": "pharmacy",
+      "tag": "",
+      "video": "videos/pharmacy.b64.txt",
+      "videos": [
+        "pharmacy"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "grocery",
+      "name": "Grocery / Kiryana",
+      "icon": "grocery",
+      "tag": "",
+      "video": "videos/grocery.b64.txt",
+      "videos": [
+        "grocery"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "mobile-shop",
+      "name": "Mobile Shop",
+      "icon": "mobile",
+      "tag": "",
+      "video": "videos/mobile-shop.b64.txt",
+      "videos": [
+        "mobile-shop"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "property",
+      "name": "Property Dealer",
+      "icon": "property",
+      "tag": "",
+      "video": "videos/property.b64.txt",
+      "videos": [
+        "property"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "wedding-hall",
+      "name": "Wedding Hall",
+      "icon": "hall",
+      "tag": "",
+      "video": "videos/wedding-hall.b64.txt",
+      "videos": [
+        "wedding-hall"
+      ],
+      "demos": [
+        "sk",
+        "royal",
+        "techno"
+      ]
+    },
+    {
+      "id": "shoes",
+      "name": "Shoe Brand",
+      "icon": "shoes",
+      "tag": "Shoe brand website — naye designs, har size aur order ek tap mein. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/shoes.b64.txt",
+      "videos": [
+        "shoes"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "cosmetics",
+      "name": "Cosmetics",
+      "icon": "cosmetics",
+      "tag": "Cosmetics website — products, shades aur offers customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/cosmetics.b64.txt",
+      "videos": [
+        "cosmetics"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "watch",
+      "name": "Watch Shop",
+      "icon": "watch",
+      "tag": "Watch shop website — naye models aur collection online, bharose ke saath. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/watch.b64.txt",
+      "videos": [
+        "watch"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "printing",
+      "name": "Printing Press",
+      "icon": "printing",
+      "tag": "Printing press website — services, samples aur quote ek tap mein. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/printing.b64.txt",
+      "videos": [
+        "printing"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "courier",
+      "name": "Courier",
+      "icon": "courier",
+      "tag": "Courier website — booking, rates aur parcel tracking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/courier.b64.txt",
+      "videos": [
+        "courier"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "hotel",
+      "name": "Hotel / Guest House",
+      "icon": "hotel",
+      "tag": "Hotel website — rooms, facilities aur booking guest ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/hotel.b64.txt",
+      "videos": [
+        "hotel"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "driving-school",
+      "name": "Driving School",
+      "icon": "driving",
+      "tag": "Driving school website — courses, timings aur admission ek tap mein. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/driving-school.b64.txt",
+      "videos": [
+        "driving-school"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "pet-shop",
+      "name": "Pet Shop",
+      "icon": "pet",
+      "tag": "Pet shop website — pets, food aur accessories customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/pet-shop.b64.txt",
+      "videos": [
+        "pet-shop"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "solar",
+      "name": "Solar Company",
+      "icon": "solar",
+      "tag": "Solar company website — packages, savings aur free survey ek tap mein. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/solar.b64.txt",
+      "videos": [
+        "solar"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "tractor",
+      "name": "Tractor / Agriculture",
+      "icon": "tractor",
+      "tag": "Tractor aur agriculture website — models, implements aur service kisan ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/tractor.b64.txt",
+      "videos": [
+        "tractor"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "optical",
+      "name": "Optical / Eyewear",
+      "icon": "optical",
+      "tag": "Optical website — frames, lenses aur eye test booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/optical.b64.txt",
+      "videos": [
+        "optical"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "toys",
+      "name": "Toy Shop",
+      "icon": "toys",
+      "tag": "Toy shop website — khilonay, age groups aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/toys.b64.txt",
+      "videos": [
+        "toys"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "Sports Shop",
+      "icon": "sports",
+      "tag": "Sports shop website — kits, shoes aur equipment khilari ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/sports.b64.txt",
+      "videos": [
+        "sports"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "books",
+      "name": "Book Store",
+      "icon": "books",
+      "tag": "Book store website — kitabein, categories aur order parhne walon ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/books.b64.txt",
+      "videos": [
+        "books"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "tailor",
+      "name": "Tailor / Boutique",
+      "icon": "tailor",
+      "tag": "Tailor aur boutique website — designs, stitching booking aur order ek tap mein. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/tailor.b64.txt",
+      "videos": [
+        "tailor"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "paint",
+      "name": "Paint Shop",
+      "icon": "paint",
+      "tag": "Paint shop website — rang, shades aur ghar ka hisaab customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/paint.b64.txt",
+      "videos": [
+        "paint"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "hardware",
+      "name": "Hardware / Sanitary",
+      "icon": "hardware",
+      "tag": "Hardware aur sanitary website — fittings, tools aur order builder ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/hardware.b64.txt",
+      "videos": [
+        "hardware"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "carpet",
+      "name": "Carpet Shop",
+      "icon": "carpet",
+      "tag": "Carpet shop website — designs, sizes aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/carpet.b64.txt",
+      "videos": [
+        "carpet"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "perfume",
+      "name": "Perfume Shop",
+      "icon": "perfume",
+      "tag": "Perfume shop website — khushboo, collection aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/perfume.b64.txt",
+      "videos": [
+        "perfume"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "computer",
+      "name": "Computer Shop",
+      "icon": "computer",
+      "tag": "Computer shop website — laptops, parts aur service customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/computer.b64.txt",
+      "videos": [
+        "computer"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "dairy",
+      "name": "Dairy / Milk Shop",
+      "icon": "dairy",
+      "tag": "Dairy aur milk shop website — doodh, dahi aur ghee ka order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/dairy.b64.txt",
+      "videos": [
+        "dairy"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "meat",
+      "name": "Meat Shop",
+      "icon": "meat",
+      "tag": "Meat shop website — taaza gosht aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/meat.b64.txt",
+      "videos": [
+        "meat"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "fruit",
+      "name": "Fruit / Vegetable",
+      "icon": "fruit",
+      "tag": "Fruit aur vegetable website — taaza phal sabzi aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/fruit.b64.txt",
+      "videos": [
+        "fruit"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "icecream",
+      "name": "Ice Cream Shop",
+      "icon": "icecream",
+      "tag": "Ice cream shop website — flavours, cones aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/icecream.b64.txt",
+      "videos": [
+        "icecream"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": "Chai / Coffee Cafe",
+      "icon": "cafe",
+      "tag": "Chai aur coffee cafe website — menu aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/cafe.b64.txt",
+      "videos": [
+        "cafe"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "home-repair",
+      "name": "Home Repair",
+      "icon": "homerepair",
+      "tag": "Home repair website — plumber, electrician aur AC service ki booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/home-repair.b64.txt",
+      "videos": [
+        "home-repair"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "rent-car",
+      "name": "Rent a Car",
+      "icon": "rentcar",
+      "tag": "Rent a car website — gaariyan, booking aur safar ki sahulat customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/rent-car.b64.txt",
+      "videos": [
+        "rent-car"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "movers",
+      "name": "Packers & Movers",
+      "icon": "movers",
+      "tag": "Packers aur movers website — ghar shifting, packing aur booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/movers.b64.txt",
+      "videos": [
+        "movers"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "name": "Cleaning Service",
+      "icon": "cleaning",
+      "tag": "Cleaning service website — ghar aur office ki safai ki booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/cleaning.b64.txt",
+      "videos": [
+        "cleaning"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security Company",
+      "icon": "security",
+      "tag": "Security company website — guards, CCTV aur hifazat ki service customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/security.b64.txt",
+      "videos": [
+        "security"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "photography",
+      "name": "Photography Studio",
+      "icon": "photography",
+      "tag": "Photography studio website — portfolio, packages aur booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/photography.b64.txt",
+      "videos": [
+        "photography"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "catering",
+      "name": "Catering Service",
+      "icon": "catering",
+      "tag": "Catering service website — menu, packages aur booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/catering.b64.txt",
+      "videos": [
+        "catering"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "tent",
+      "name": "Tent Service",
+      "icon": "tent",
+      "tag": "Tent service website — tent, shamiana aur event booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/tent.b64.txt",
+      "videos": [
+        "tent"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "language",
+      "name": "Language Institute",
+      "icon": "language",
+      "tag": "Language institute website — courses, timings aur admission student ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/language.b64.txt",
+      "videos": [
+        "language"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "computer-institute",
+      "name": "Computer Institute",
+      "icon": "computerinstitute",
+      "tag": "Computer institute website — courses, timings aur admission student ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/computer-institute.b64.txt",
+      "videos": [
+        "computer-institute"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "interior",
+      "name": "Interior Design",
+      "icon": "interior",
+      "tag": "Interior design website — ghar aur office ke designs, portfolio aur consultation booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/interior.b64.txt",
+      "videos": [
+        "interior"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "construction",
+      "name": "Construction Company",
+      "icon": "construction",
+      "tag": "Construction company website — projects, services aur quote ki darkhwast customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/construction.b64.txt",
+      "videos": [
+        "construction"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "steel",
+      "name": "Steel Fabrication",
+      "icon": "steel",
+      "tag": "Steel fabrication website — gates, grills aur steel kaam ke designs customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/steel.b64.txt",
+      "videos": [
+        "steel"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "marble",
+      "name": "Marble Shop",
+      "icon": "marble",
+      "tag": "Marble shop website — marble aur granite ke designs aur selection customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/marble.b64.txt",
+      "videos": [
+        "marble"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "law",
+      "name": "Law Firm",
+      "icon": "law",
+      "tag": "Law firm website — legal services, wakeel ka taaruf aur consultation booking client ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/law.b64.txt",
+      "videos": [
+        "law"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "flowers",
+      "name": "Flower Shop",
+      "icon": "flowers",
+      "tag": "Flower shop website — guldaste, bouquets aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/flowers.b64.txt",
+      "videos": [
+        "flowers"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "gifts",
+      "name": "Gift Shop",
+      "icon": "gifts",
+      "tag": "Gift shop website — tohfay, gift hampers aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/gifts.b64.txt",
+      "videos": [
+        "gifts"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "sweets",
+      "name": "Sweet Shop",
+      "icon": "sweets",
+      "tag": "Sweet shop website — mithaas, mithai boxes aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/sweets.b64.txt",
+      "videos": [
+        "sweets"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "dryfruit",
+      "name": "Dry Fruit Shop",
+      "icon": "dryfruit",
+      "tag": "Dry fruit shop website — badam, kaju, khajoor aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/dryfruit.b64.txt",
+      "videos": [
+        "dryfruit"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    },
+    {
+      "id": "honey",
+      "name": "Honey Shop",
+      "icon": "honey",
+      "tag": "Honey shop website — khalis shehad aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",
+      "video": "videos/honey.b64.txt",
+      "videos": [
+        "honey"
+      ],
+      "demos": [
+        "royal",
+        "techno",
+        "sk"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "restaurant",
+      "title": "Restaurant Website Video",
+      "category": "restaurant",
+      "type": "category",
+      "src": "videos/restaurant.b64.txt"
+    },
+    {
+      "id": "clothing",
+      "title": "Clothing Brand Website Video",
+      "category": "clothing",
+      "type": "category",
+      "src": "videos/clothing.b64.txt"
+    },
+    {
+      "id": "factory",
+      "title": "Factory Website Video",
+      "category": "factory",
+      "type": "category",
+      "src": "videos/factory.b64.txt"
+    },
+    {
+      "id": "electronics",
+      "title": "Electronics Website Video",
+      "category": "electronics",
+      "type": "category",
+      "src": "videos/electronics.b64.txt"
+    },
+    {
+      "id": "online-seller",
+      "title": "Online Seller Website Video",
+      "category": "online-seller",
+      "type": "category",
+      "src": "videos/online-seller.b64.txt"
+    },
+    {
+      "id": "salon",
+      "title": "Salon Website Video",
+      "category": "salon",
+      "type": "category",
+      "src": "videos/salon.b64.txt"
+    },
+    {
+      "id": "clinic",
+      "title": "Clinic Website Video",
+      "category": "clinic",
+      "type": "category",
+      "src": "videos/clinic.b64.txt"
+    },
+    {
+      "id": "school",
+      "title": "School / Academy Website Video",
+      "category": "school",
+      "type": "category",
+      "src": "videos/school.b64.txt"
+    },
+    {
+      "id": "furniture",
+      "title": "Furniture Website Video",
+      "category": "furniture",
+      "type": "category",
+      "src": "videos/furniture.b64.txt"
+    },
+    {
+      "id": "decoration",
+      "title": "Decoration / Event Website Video",
+      "category": "decoration",
+      "type": "category",
+      "src": "videos/decoration.b64.txt"
+    },
+    {
+      "id": "gym",
+      "title": "Gym Website Video",
+      "category": "gym",
+      "type": "category",
+      "src": "videos/gym.b64.txt"
+    },
+    {
+      "id": "workshop",
+      "title": "Car Workshop Website Video",
+      "category": "workshop",
+      "type": "category",
+      "src": "videos/workshop.b64.txt"
+    },
+    {
+      "id": "bakery",
+      "title": "Bakery Website Video",
+      "category": "bakery",
+      "type": "category",
+      "src": "videos/bakery.b64.txt"
+    },
+    {
+      "id": "jewellery",
+      "title": "Jewellery Website Video",
+      "category": "jewellery",
+      "type": "category",
+      "src": "videos/jewellery.b64.txt"
+    },
+    {
+      "id": "travel",
+      "title": "Travel Website Video",
+      "category": "travel",
+      "type": "category",
+      "src": "videos/travel.b64.txt"
+    },
+    {
+      "id": "pharmacy",
+      "title": "Pharmacy Website Video",
+      "category": "pharmacy",
+      "type": "category",
+      "src": "videos/pharmacy.b64.txt"
+    },
+    {
+      "id": "grocery",
+      "title": "Grocery / Kiryana Website Video",
+      "category": "grocery",
+      "type": "category",
+      "src": "videos/grocery.b64.txt"
+    },
+    {
+      "id": "mobile-shop",
+      "title": "Mobile Shop Website Video",
+      "category": "mobile-shop",
+      "type": "category",
+      "src": "videos/mobile-shop.b64.txt"
+    },
+    {
+      "id": "property",
+      "title": "Property Dealer Website Video",
+      "category": "property",
+      "type": "category",
+      "src": "videos/property.b64.txt"
+    },
+    {
+      "id": "wedding-hall",
+      "title": "Wedding Hall Website Video",
+      "category": "wedding-hall",
+      "type": "category",
+      "src": "videos/wedding-hall.b64.txt"
+    },
+    {
+      "id": "shoes",
+      "title": "Shoe Brand Website Video",
+      "category": "shoes",
+      "type": "category",
+      "src": "videos/shoes.b64.txt"
+    },
+    {
+      "id": "cosmetics",
+      "title": "Cosmetics Website Video",
+      "category": "cosmetics",
+      "type": "category",
+      "src": "videos/cosmetics.b64.txt"
+    },
+    {
+      "id": "watch",
+      "title": "Watch Shop Website Video",
+      "category": "watch",
+      "type": "category",
+      "src": "videos/watch.b64.txt"
+    },
+    {
+      "id": "printing",
+      "title": "Printing Press Website Video",
+      "category": "printing",
+      "type": "category",
+      "src": "videos/printing.b64.txt"
+    },
+    {
+      "id": "courier",
+      "title": "Courier Website Video",
+      "category": "courier",
+      "type": "category",
+      "src": "videos/courier.b64.txt"
+    },
+    {
+      "id": "hotel",
+      "title": "Hotel / Guest House Website Video",
+      "category": "hotel",
+      "type": "category",
+      "src": "videos/hotel.b64.txt"
+    },
+    {
+      "id": "driving-school",
+      "title": "Driving School Website Video",
+      "category": "driving-school",
+      "type": "category",
+      "src": "videos/driving-school.b64.txt"
+    },
+    {
+      "id": "pet-shop",
+      "title": "Pet Shop Website Video",
+      "category": "pet-shop",
+      "type": "category",
+      "src": "videos/pet-shop.b64.txt"
+    },
+    {
+      "id": "solar",
+      "title": "Solar Company Website Video",
+      "category": "solar",
+      "type": "category",
+      "src": "videos/solar.b64.txt"
+    },
+    {
+      "id": "tractor",
+      "title": "Tractor / Agriculture Website Video",
+      "category": "tractor",
+      "type": "category",
+      "src": "videos/tractor.b64.txt"
+    },
+    {
+      "id": "optical",
+      "title": "Optical / Eyewear Website Video",
+      "category": "optical",
+      "type": "category",
+      "src": "videos/optical.b64.txt"
+    },
+    {
+      "id": "toys",
+      "title": "Toy Shop Website Video",
+      "category": "toys",
+      "type": "category",
+      "src": "videos/toys.b64.txt"
+    },
+    {
+      "id": "sports",
+      "title": "Sports Shop Website Video",
+      "category": "sports",
+      "type": "category",
+      "src": "videos/sports.b64.txt"
+    },
+    {
+      "id": "books",
+      "title": "Book Store Website Video",
+      "category": "books",
+      "type": "category",
+      "src": "videos/books.b64.txt"
+    },
+    {
+      "id": "tailor",
+      "title": "Tailor / Boutique Website Video",
+      "category": "tailor",
+      "type": "category",
+      "src": "videos/tailor.b64.txt"
+    },
+    {
+      "id": "paint",
+      "title": "Paint Shop Website Video",
+      "category": "paint",
+      "type": "category",
+      "src": "videos/paint.b64.txt"
+    },
+    {
+      "id": "hardware",
+      "title": "Hardware / Sanitary Website Video",
+      "category": "hardware",
+      "type": "category",
+      "src": "videos/hardware.b64.txt"
+    },
+    {
+      "id": "carpet",
+      "title": "Carpet Shop Website Video",
+      "category": "carpet",
+      "type": "category",
+      "src": "videos/carpet.b64.txt"
+    },
+    {
+      "id": "perfume",
+      "title": "Perfume Shop Website Video",
+      "category": "perfume",
+      "type": "category",
+      "src": "videos/perfume.b64.txt"
+    },
+    {
+      "id": "computer",
+      "title": "Computer Shop Website Video",
+      "category": "computer",
+      "type": "category",
+      "src": "videos/computer.b64.txt"
+    },
+    {
+      "id": "dairy",
+      "title": "Dairy / Milk Shop Website Video",
+      "category": "dairy",
+      "type": "category",
+      "src": "videos/dairy.b64.txt"
+    },
+    {
+      "id": "meat",
+      "title": "Meat Shop Website Video",
+      "category": "meat",
+      "type": "category",
+      "src": "videos/meat.b64.txt"
+    },
+    {
+      "id": "fruit",
+      "title": "Fruit / Vegetable Website Video",
+      "category": "fruit",
+      "type": "category",
+      "src": "videos/fruit.b64.txt"
+    },
+    {
+      "id": "icecream",
+      "title": "Ice Cream Shop Website Video",
+      "category": "icecream",
+      "type": "category",
+      "src": "videos/icecream.b64.txt"
+    },
+    {
+      "id": "cafe",
+      "title": "Chai / Coffee Cafe Website Video",
+      "category": "cafe",
+      "type": "category",
+      "src": "videos/cafe.b64.txt"
+    },
+    {
+      "id": "home-repair",
+      "title": "Home Repair Website Video",
+      "category": "home-repair",
+      "type": "category",
+      "src": "videos/home-repair.b64.txt"
+    },
+    {
+      "id": "rent-car",
+      "title": "Rent a Car Website Video",
+      "category": "rent-car",
+      "type": "category",
+      "src": "videos/rent-car.b64.txt"
+    },
+    {
+      "id": "movers",
+      "title": "Packers & Movers Website Video",
+      "category": "movers",
+      "type": "category",
+      "src": "videos/movers.b64.txt"
+    },
+    {
+      "id": "cleaning",
+      "title": "Cleaning Service Website Video",
+      "category": "cleaning",
+      "type": "category",
+      "src": "videos/cleaning.b64.txt"
+    },
+    {
+      "id": "security",
+      "title": "Security Company Website Video",
+      "category": "security",
+      "type": "category",
+      "src": "videos/security.b64.txt"
+    },
+    {
+      "id": "photography",
+      "title": "Photography Studio Website Video",
+      "category": "photography",
+      "type": "category",
+      "src": "videos/photography.b64.txt"
+    },
+    {
+      "id": "catering",
+      "title": "Catering Service Website Video",
+      "category": "catering",
+      "type": "category",
+      "src": "videos/catering.b64.txt"
+    },
+    {
+      "id": "tent",
+      "title": "Tent Service Website Video",
+      "category": "tent",
+      "type": "category",
+      "src": "videos/tent.b64.txt"
+    },
+    {
+      "id": "language",
+      "title": "Language Institute Website Video",
+      "category": "language",
+      "type": "category",
+      "src": "videos/language.b64.txt"
+    },
+    {
+      "id": "computer-institute",
+      "title": "Computer Institute Website Video",
+      "category": "computer-institute",
+      "type": "category",
+      "src": "videos/computer-institute.b64.txt"
+    },
+    {
+      "id": "interior",
+      "title": "Interior Design Website Video",
+      "category": "interior",
+      "type": "category",
+      "src": "videos/interior.b64.txt"
+    },
+    {
+      "id": "construction",
+      "title": "Construction Company Website Video",
+      "category": "construction",
+      "type": "category",
+      "src": "videos/construction.b64.txt"
+    },
+    {
+      "id": "steel",
+      "title": "Steel Fabrication Website Video",
+      "category": "steel",
+      "type": "category",
+      "src": "videos/steel.b64.txt"
+    },
+    {
+      "id": "marble",
+      "title": "Marble Shop Website Video",
+      "category": "marble",
+      "type": "category",
+      "src": "videos/marble.b64.txt"
+    },
+    {
+      "id": "law",
+      "title": "Law Firm Website Video",
+      "category": "law",
+      "type": "category",
+      "src": "videos/law.b64.txt"
+    },
+    {
+      "id": "flowers",
+      "title": "Flower Shop Website Video",
+      "category": "flowers",
+      "type": "category",
+      "src": "videos/flowers.b64.txt"
+    },
+    {
+      "id": "gifts",
+      "title": "Gift Shop Website Video",
+      "category": "gifts",
+      "type": "category",
+      "src": "videos/gifts.b64.txt"
+    },
+    {
+      "id": "sweets",
+      "title": "Sweet Shop Website Video",
+      "category": "sweets",
+      "type": "category",
+      "src": "videos/sweets.b64.txt"
+    },
+    {
+      "id": "dryfruit",
+      "title": "Dry Fruit Shop Website Video",
+      "category": "dryfruit",
+      "type": "category",
+      "src": "videos/dryfruit.b64.txt"
+    },
+    {
+      "id": "honey",
+      "title": "Honey Shop Website Video",
+      "category": "honey",
+      "type": "category",
+      "src": "videos/honey.b64.txt"
+    },
+    {
+      "id": "general",
+      "title": "Why Your Business Needs a Website",
+      "category": "general",
+      "type": "general",
+      "src": "videos/general.b64.txt"
+    },
+    {
+      "id": "documentary",
+      "title": "Website Kyun Zaroori Hai — Documentary",
+      "category": "general",
+      "type": "documentary",
+      "src": "videos/documentary.b64.txt"
+    }
+  ],
+  "generalDemos": [
+    "royal",
+    "techno",
+    "sk"
+  ],
+  "settings": {
+    "siteName": "Musa Store",
+    "tagline": "WEBSITES THAT SELL",
+    "logo": "images/musa-logo-cut.png",
+    "hero": {
+      "pill": "FREE DEMO FIRST — PAY ONLY WHEN YOU LOVE IT",
+      "heading": "Your Business Deserves a Professional Website",
+      "subheading": "Websites with online ordering, admin panel and WhatsApp orders — plus social media services, premium accounts, courses and SMM. Everything your business needs to grow online, in one place."
+    },
+    "stats": [
+      {
+        "value": "65",
+        "label": "BUSINESS CATEGORIES"
+      },
+      {
+        "value": "14",
+        "label": "PROJECTS & DEMOS"
+      },
+      {
+        "value": "100%",
+        "label": "MOBILE FRIENDLY"
+      },
+      {
+        "value": "FREE",
+        "label": "FIRST DEMO"
+      }
+    ],
+    "contact": {
+      "whatsapp": [
+        {
+          "number": "923114033546",
+          "display": "0311 4033546",
+          "label": "Main number — fast reply",
+          "link": "https://wa.me/923114033546"
+        },
+        {
+          "number": "923438220191",
+          "display": "0343 8220191",
+          "label": "Second number",
+          "link": "https://wa.me/923438220191"
+        }
+      ]
+    },
+    "socialAccounts": [],
+    "services": [
+      {
+        "icon": "web",
+        "name": "Business Websites",
+        "description": "Professional website for your business — your logo, your products, online ordering and WhatsApp orders.",
+        "features": [
+          "65 business categories",
+          "Online ordering + cart",
+          "Admin panel included",
+          "FREE demo first"
+        ],
+        "button": "Get My Website",
+        "whatsappMessage": "Assalam o Alaikum, mujhe apne business ke liye website banwani hai. FREE demo se shuru karte hain."
+      },
+      {
+        "icon": "social",
+        "name": "Social Media Services",
+        "description": "Short videos, posts and page management that bring real customers to your business.",
+        "features": [
+          "TikTok, YouTube, Facebook, Instagram",
+          "Animated ad videos",
+          "Page setup and management",
+          "Regular posting"
+        ],
+        "button": "Start on WhatsApp",
+        "whatsappMessage": "Assalam o Alaikum, mujhe apne business ke liye social media service chahiye. Detail bata dein."
+      },
+      {
+        "icon": "crown",
+        "name": "Premium Accounts",
+        "description": "Premium subscriptions and accounts at affordable prices with quick WhatsApp delivery.",
+        "features": [
+          "Streaming and tools accounts",
+          "Student-friendly prices",
+          "Quick delivery",
+          "Support after delivery"
+        ],
+        "button": "Ask Prices",
+        "whatsappMessage": "Assalam o Alaikum, mujhe premium accounts ki latest list aur prices chahiye."
+      },
+      {
+        "icon": "course",
+        "name": "Online Courses",
+        "description": "Skill courses to learn and earn — web development, freelancing and more.",
+        "features": [
+          "Web development courses",
+          "Freelancing guidance",
+          "Low prices for students",
+          "Learn at your own pace"
+        ],
+        "button": "Course List",
+        "whatsappMessage": "Assalam o Alaikum, mujhe courses ki list aur prices chahiye."
+      },
+      {
+        "icon": "growth",
+        "name": "SMM — Social Growth",
+        "description": "Followers, views and engagement services to grow your pages faster.",
+        "features": [
+          "Followers and likes",
+          "Views and watch time",
+          "All major platforms",
+          "Fast start"
+        ],
+        "button": "Grow My Page",
+        "whatsappMessage": "Assalam o Alaikum, mujhe apne page ke liye SMM service chahiye. Detail bata dein."
+      },
+      {
+        "icon": "order",
+        "name": "Online Ordering System",
+        "description": "Complete ordering system for restaurants and shops — menu, cart, checkout and order status.",
+        "features": [
+          "Menu with categories",
+          "Cart and checkout",
+          "Live location order",
+          "Order status for customer"
+        ],
+        "button": "Order System",
+        "whatsappMessage": "Assalam o Alaikum, mujhe apni shop ke liye online ordering system chahiye."
+      }
+    ],
+    "store": [
+      {
+        "icon": "crown",
+        "name": "Premium Accounts",
+        "description": "Streaming, tools and software premium accounts — message us for today's list, prices and availability.",
+        "features": [
+          "Video streaming premium",
+          "Design and AI tools",
+          "Software subscriptions",
+          "Quick WhatsApp delivery"
+        ],
+        "button": "Order on WhatsApp",
+        "whatsappMessage": "Assalam o Alaikum, mujhe premium accounts ki latest list aur prices chahiye."
+      },
+      {
+        "icon": "course",
+        "name": "Online Courses",
+        "description": "Paid courses at low prices for students and freelancers who want to learn real skills.",
+        "features": [
+          "Web development",
+          "Freelancing and earning skills",
+          "Design and video editing",
+          "Student-friendly prices"
+        ],
+        "button": "Course List",
+        "whatsappMessage": "Assalam o Alaikum, mujhe courses ki list aur prices chahiye."
+      },
+      {
+        "icon": "growth",
+        "name": "SMM Services",
+        "description": "Grow your social pages with followers, likes, views and watch-time services.",
+        "features": [
+          "TikTok, YouTube, Facebook, Instagram",
+          "Followers, likes and views",
+          "Watch time services",
+          "Fast start after order"
+        ],
+        "button": "Order on WhatsApp",
+        "whatsappMessage": "Assalam o Alaikum, mujhe SMM service chahiye. Prices bata dein."
+      },
+      {
+        "icon": "social",
+        "name": "Social Accounts",
+        "description": "Ready social media accounts and pages — ask about current availability on WhatsApp.",
+        "features": [
+          "Ready pages and accounts",
+          "Ask current availability",
+          "Honest dealing",
+          "Support after delivery"
+        ],
+        "button": "Ask Availability",
+        "whatsappMessage": "Assalam o Alaikum, mujhe social accounts ki availability bata dein."
+      }
+    ],
+    "webdev": [
+      {
+        "icon": "web",
+        "name": "What We Build",
+        "description": "Complete websites for every type of business — shops, restaurants, factories, clinics, schools and 65 categories.",
+        "features": [
+          "Business and shop websites",
+          "Restaurant ordering websites",
+          "Factory and company websites",
+          "School, clinic and service websites"
+        ],
+        "button": "Get My Website",
+        "whatsappMessage": "Assalam o Alaikum, mujhe apne business ke liye website banwani hai. FREE demo se shuru karte hain."
+      },
+      {
+        "icon": "order",
+        "name": "Ordering & WhatsApp",
+        "description": "Customers order directly from your website and the order reaches your WhatsApp with name, number and address.",
+        "features": [
+          "Menu, cart and checkout",
+          "Live location with order",
+          "Order on your WhatsApp",
+          "Customer order status"
+        ],
+        "button": "See Demo First",
+        "whatsappMessage": "Assalam o Alaikum, mujhe ordering wali website ka FREE demo chahiye."
+      },
+      {
+        "icon": "admin",
+        "name": "Admin Panel",
+        "description": "Your own separate admin panel to control everything — no technical knowledge needed.",
+        "features": [
+          "Add and edit products",
+          "Change prices anytime",
+          "See and manage orders",
+          "Full control in your hands"
+        ],
+        "button": "Ask Detail",
+        "whatsappMessage": "Assalam o Alaikum, website ke admin panel ki detail bata dein."
+      },
+      {
+        "icon": "mobile",
+        "name": "Mobile First Design",
+        "description": "Most customers come from mobile — your website will look perfect and load fast on every phone.",
+        "features": [
+          "Full-screen mobile design",
+          "Fast loading",
+          "Smooth scrolling",
+          "Works on all phones"
+        ],
+        "button": "Get My Website",
+        "whatsappMessage": "Assalam o Alaikum, mujhe mobile friendly website banwani hai. FREE demo se shuru karte hain."
+      }
+    ],
+    "courses": [
+      {
+        "name": "Online Courses",
+        "description": "Skill courses to learn and earn — web development, freelancing and more.",
+        "features": [
+          "Web development courses",
+          "Freelancing guidance",
+          "Low prices for students",
+          "Learn at your own pace"
+        ],
+        "source": "services"
+      },
+      {
+        "name": "Online Courses",
+        "description": "Paid courses at low prices for students and freelancers who want to learn real skills.",
+        "features": [
+          "Web development",
+          "Freelancing and earning skills",
+          "Design and video editing",
+          "Student-friendly prices"
+        ],
+        "source": "store"
+      }
+    ],
+    "sellingPoints": [
+      {
+        "icon": "shield",
+        "title": "Demo Before Payment",
+        "description": "You see your complete website demo first. Pay only when you love it — no risk, no tension."
+      },
+      {
+        "icon": "bolt",
+        "title": "Fast and Professional",
+        "description": "Premium design, fast loading and smooth mobile experience — your business will look big and trusted."
+      },
+      {
+        "icon": "heart",
+        "title": "Made For Your Business",
+        "description": "Your logo, your products, your prices, your WhatsApp number — everything is yours, nothing dummy."
+      },
+      {
+        "icon": "clock",
+        "title": "Support After Delivery",
+        "description": "We stay with you after delivery. Any change or question, just message us on WhatsApp."
+      },
+      {
+        "icon": "star",
+        "title": "65 Categories Ready",
+        "description": "Restaurant to factory, salon to school — videos and demos are ready for 65 business categories."
+      },
+      {
+        "icon": "growth",
+        "title": "Complete Online Growth",
+        "description": "Website, social media, premium accounts, courses and SMM — everything from one trusted place."
+      }
+    ],
+    "process": [
+      {
+        "title": "Choose Your Category",
+        "description": "Tap your business category above, watch its animated video and test the live demos yourself."
+      },
+      {
+        "title": "Message on WhatsApp",
+        "description": "One tap opens a ready-made message on our WhatsApp. Just press Send — no typing needed."
+      },
+      {
+        "title": "FREE Demo First",
+        "description": "We build your website demo with your logo and products. You check everything before paying anything."
+      },
+      {
+        "title": "Love It? Deal Final",
+        "description": "Pasand aaye tab deal final. We complete your website, hand over the admin panel and support you after delivery."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Is the first demo really FREE?",
+        "answer": "Yes, completely FREE. We build your website demo with your logo and products first. You check it fully, and pay only when you love it and want to go final."
+      },
+      {
+        "question": "How do I start?",
+        "answer": "Choose your business category on this page, watch the video and demos, then tap Get My Website. A ready-made message opens on our WhatsApp — just press Send."
+      },
+      {
+        "question": "Will orders come on my WhatsApp?",
+        "answer": "Yes. When a customer orders from your website, the complete order with name, number, address and live location comes directly to your WhatsApp."
+      },
+      {
+        "question": "Can I change products and prices myself?",
+        "answer": "Yes, you get your own admin panel. You can add products, change prices and manage orders yourself — no technical knowledge needed, we guide you."
+      },
+      {
+        "question": "My business category is not in the list. Can you still make my website?",
+        "answer": "Yes, absolutely. The 65 categories are ready examples — we build websites for every type of business. Message us on WhatsApp and tell us about your business."
+      },
+      {
+        "question": "What else does Musa Store offer?",
+        "answer": "Along with websites, we offer social media services, premium accounts, online courses and SMM growth services. See the Store section above and ask prices on WhatsApp."
+      }
+    ],
+    "resellerLogin": "https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/",
+    "footerLine": "Websites · Social Media · Premium Accounts · Courses · SMM"
+  }
+}
