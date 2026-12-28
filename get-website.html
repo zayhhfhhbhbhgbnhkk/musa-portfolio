@@ -196,7 +196,12 @@ const ICONS={
  grocery:'<path d="M4 5h2l2 12h10l2-8H7"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>',
  mobile:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18h2M10 6h4"/>',
  property:'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"/>',
- hall:'<path d="M4 21V10M20 21V10M2 10h20M12 3l9 7H3l9-7ZM8 21v-7M16 21v-7"/>'
+ hall:'<path d="M4 21V10M20 21V10M2 10h20M12 3l9 7H3l9-7ZM8 21v-7M16 21v-7"/>',
+ shoes:'<path d="M3 16c4 0 7-1 9-4l2 2c2 1.5 4 2 7 2v3H3v-3ZM3 19h18M12 9l2-3 3 2"/>',
+ cosmetics:'<path d="M10 3h4v7h-4zM9 10h6v4H9zM8 14h8v7H8zM10 3c1-1 3-1 4 0"/>',
+ watch:'<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 2M9.5 6 9 3h6l-.5 3M9.5 18 9 21h6l-.5-3"/>',
+ printing:'<path d="M7 8V3h10v5M5 8h14a2 2 0 0 1 2 2v6h-4M3 16v-6a2 2 0 0 1 2-2M7 13h10v8H7zM17 11h.01"/>',
+ courier:'<path d="M3 8l9-4 9 4v8l-9 4-9-4V8ZM3 8l9 4 9-4M12 12v8M7.5 6l9 4"/>'
 };
 const CATEGORIES=[
  {id:"restaurant",name:"Restaurant",icon:"restaurant",videos:["restaurant"],demos:["royal","pizzaviza","foodys","dash","charsi","pizzahub"]},
@@ -218,7 +223,12 @@ const CATEGORIES=[
  {id:"grocery",name:"Grocery / Kiryana",icon:"grocery",videos:["grocery"],demos:GENERAL_DEMOS},
  {id:"mobile-shop",name:"Mobile Shop",icon:"mobile",videos:["mobile-shop"],demos:GENERAL_DEMOS},
  {id:"property",name:"Property Dealer",icon:"property",videos:["property"],demos:GENERAL_DEMOS},
- {id:"wedding-hall",name:"Wedding Hall",icon:"hall",videos:["wedding-hall"],demos:["sk","royal","techno"]}
+ {id:"wedding-hall",name:"Wedding Hall",icon:"hall",videos:["wedding-hall"],demos:["sk","royal","techno"]},
+ {id:"shoes",name:"Shoe Brand",icon:"shoes",tag:"Shoe brand website — naye designs, har size aur order ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["shoes"],demos:GENERAL_DEMOS},
+ {id:"cosmetics",name:"Cosmetics",icon:"cosmetics",tag:"Cosmetics website — products, shades aur offers customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["cosmetics"],demos:GENERAL_DEMOS},
+ {id:"watch",name:"Watch Shop",icon:"watch",tag:"Watch shop website — naye models aur collection online, bharose ke saath. Pehle animated video dekhein, phir live demos test karein.",videos:["watch"],demos:GENERAL_DEMOS},
+ {id:"printing",name:"Printing Press",icon:"printing",tag:"Printing press website — services, samples aur quote ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["printing"],demos:GENERAL_DEMOS},
+ {id:"courier",name:"Courier",icon:"courier",tag:"Courier website — booking, rates aur parcel tracking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["courier"],demos:GENERAL_DEMOS}
 ];
 let chosen=null;
 const catsEl=document.getElementById('cats');
@@ -253,7 +263,7 @@ function selectCat(c,btn){
  if(btn)btn.classList.add('on');
  document.getElementById('dicon').innerHTML='<svg viewBox="0 0 24 24">'+ICONS[c.icon]+'</svg>';
  document.getElementById('dname').textContent=c.name+' Website';
- document.getElementById('dtag').textContent=c.name+' business ke liye professional website — pehle animated video dekhein, phir live demos test karein, phir ek tap mein Get My Website.';
+ document.getElementById('dtag').textContent=c.tag||(c.name+' business ke liye professional website — pehle animated video dekhein, phir live demos test karein, phir ek tap mein Get My Website.');
  document.getElementById('stickyTitle').textContent='Get My '+c.name+' Website';
  document.getElementById('dtitle').textContent=c.name+' — Watch & See Demos';
  document.getElementById('dsub').textContent='Pehle '+c.name+' ki animated video dekhein, phir neeche website demos khol kar test karein.';
