@@ -206,7 +206,12 @@ const ICONS={
  driving:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10h6M14.5 10h6M12 14.5V21"/>',
  pet:'<circle cx="7" cy="8" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="8" r="2"/><path d="M12 11c3.5 0 6 2.6 6 5.2 0 2-1.6 3.3-3.6 3.3-1 0-1.5-.4-2.4-.4s-1.4.4-2.4.4C7.6 19.5 6 18.2 6 16.2 6 13.6 8.5 11 12 11Z"/>',
  solar:'<circle cx="17" cy="6" r="3"/><path d="M17 1v1.5M22 6h-1.5M20.5 2.5l-1 1M3 21l3-9h13l-2 9H3ZM6 12l-1 9M10.5 12L10 21M15 12l.5 9M4.5 16.5h14"/>',
- tractor:'<path d="M4 17V8h6l2 5h4l2 4M10 8V4h5v6M4 13h8"/><circle cx="7" cy="18" r="3.2"/><circle cx="18" cy="18.5" r="2.3"/><path d="M10.2 18h5.5"/>'
+ tractor:'<path d="M4 17V8h6l2 5h4l2 4M10 8V4h5v6M4 13h8"/><circle cx="7" cy="18" r="3.2"/><circle cx="18" cy="18.5" r="2.3"/><path d="M10.2 18h5.5"/>',
+ optical:'<circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 13a2.2 2.2 0 0 1 3 0M3.5 13 2 8M20.5 13 22 8M5 10.8c1.2-.6 2.8-.6 4 0M15 10.8c1.2-.6 2.8-.6 4 0"/>',
+ toys:'<rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="8" y="4" width="8" height="8" rx="1.5"/><path d="M12 6.5v3M10.5 8h3M7 15.5v3M5.5 17h3M17 15.5v3M15.5 17h3"/>',
+ sports:'<circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7ZM12 7V3.2M9 9.2 5.2 7.8M15 9.2l3.8-1.4M10.1 12.8 7.8 16M13.9 12.8l2.3 3.2"/>',
+ books:'<path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2ZM12 6v14M7 8c1.2-.1 2.3.1 3.2.6M13.8 8.6c.9-.5 2-.7 3.2-.6"/>',
+ tailor:'<path d="M5 20c6-1 13-8 14-14l1.5-1.5L19 3c-6 1-13 8-14 14l-1 4 1-1ZM5 20l2.5-.5M17.5 5.5l1 1"/><circle cx="6.5" cy="17.5" r="1.4"/>'
 };
 const CATEGORIES=[
  {id:"restaurant",name:"Restaurant",icon:"restaurant",videos:["restaurant"],demos:["royal","pizzaviza","foodys","dash","charsi","pizzahub"]},
@@ -238,7 +243,12 @@ const CATEGORIES=[
  {id:"driving-school",name:"Driving School",icon:"driving",tag:"Driving school website — courses, timings aur admission ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["driving-school"],demos:GENERAL_DEMOS},
  {id:"pet-shop",name:"Pet Shop",icon:"pet",tag:"Pet shop website — pets, food aur accessories customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["pet-shop"],demos:GENERAL_DEMOS},
  {id:"solar",name:"Solar Company",icon:"solar",tag:"Solar company website — packages, savings aur free survey ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["solar"],demos:GENERAL_DEMOS},
- {id:"tractor",name:"Tractor / Agriculture",icon:"tractor",tag:"Tractor aur agriculture website — models, implements aur service kisan ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["tractor"],demos:GENERAL_DEMOS}
+ {id:"tractor",name:"Tractor / Agriculture",icon:"tractor",tag:"Tractor aur agriculture website — models, implements aur service kisan ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["tractor"],demos:GENERAL_DEMOS},
+ {id:"optical",name:"Optical / Eyewear",icon:"optical",tag:"Optical website — frames, lenses aur eye test booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["optical"],demos:GENERAL_DEMOS},
+ {id:"toys",name:"Toy Shop",icon:"toys",tag:"Toy shop website — khilonay, age groups aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["toys"],demos:GENERAL_DEMOS},
+ {id:"sports",name:"Sports Shop",icon:"sports",tag:"Sports shop website — kits, shoes aur equipment khilari ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["sports"],demos:GENERAL_DEMOS},
+ {id:"books",name:"Book Store",icon:"books",tag:"Book store website — kitabein, categories aur order parhne walon ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["books"],demos:GENERAL_DEMOS},
+ {id:"tailor",name:"Tailor / Boutique",icon:"tailor",tag:"Tailor aur boutique website — designs, stitching booking aur order ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["tailor"],demos:GENERAL_DEMOS}
 ];
 let chosen=null;
 const catsEl=document.getElementById('cats');
