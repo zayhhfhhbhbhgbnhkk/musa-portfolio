@@ -257,12 +257,12 @@
       "logo": "images/musa-webdev-logo.png",
       "image": "images/musa-webdev-logo.png",
       "screenshots": [],
-      "description": "Web development services website — websites for every business.",
+      "description": "Musa WebDev — Build, Manage, Grow. Professional business and e-commerce websites: your online business partner, shop smart and grow smart.",
       "features": [
-        "Web development services",
-        "Business website demos",
-        "WhatsApp contact",
-        "Professional portfolio"
+        "Business and e-commerce websites",
+        "Full admin control, easy to manage",
+        "Secure, reliable and mobile-first",
+        "Track sales and growth in real time"
       ]
     },
     {
@@ -278,12 +278,12 @@
         "images/musastore-2.jpg",
         "images/musastore-3.jpg"
       ],
-      "description": "Premium accounts, courses and SMM services store.",
+      "description": "Musa Social Store — Learn, Earn, Grow. Premium courses, top services, premium accounts and social accounts in one store.",
       "features": [
-        "Premium accounts store",
-        "Courses and SMM",
-        "WhatsApp ordering",
-        "Quick delivery"
+        "Premium accounts and social accounts",
+        "Courses and premium course plans",
+        "SMM: promotion, video services, tools",
+        "Easypaisa, JazzCash, Bank Transfer"
       ]
     }
   ],
@@ -1750,7 +1750,7 @@
     "hero": {
       "pill": "FREE DEMO FIRST — PAY ONLY WHEN YOU LOVE IT",
       "heading": "Your Business Deserves a Professional Website",
-      "subheading": "Websites with online ordering, admin panel and WhatsApp orders — plus social media services, premium accounts, courses and SMM. Everything your business needs to grow online, in one place."
+      "subheading": "Websites and online stores with ordering, admin panel and WhatsApp orders — plus social media services, premium accounts, social accounts, courses and SMM. Build, Manage, Grow your business; Learn, Earn, Grow with Musa Store."
     },
     "stats": [
       {
@@ -1845,10 +1845,10 @@
         "name": "SMM — Social Growth",
         "description": "Followers, views and engagement services to grow your pages faster.",
         "features": [
-          "Followers and likes",
-          "Views and watch time",
-          "All major platforms",
-          "Fast start"
+          "New Account services",
+          "Account Promotion",
+          "Video Services and Tools",
+          "Followers, likes, views and watch time"
         ],
         "button": "Grow My Page",
         "whatsappMessage": "Assalam o Alaikum, mujhe apne page ke liye SMM service chahiye. Detail bata dein."
@@ -1865,6 +1865,45 @@
         ],
         "button": "Order System",
         "whatsappMessage": "Assalam o Alaikum, mujhe apni shop ke liye online ordering system chahiye."
+      },
+      {
+        "icon": "order",
+        "name": "Online Store & E-Commerce",
+        "description": "A complete online store with products, cart, checkout, wallet and orders. Your customers can buy from anywhere, and every order reaches your WhatsApp and admin panel instantly.",
+        "features": [
+          "Products, cart and checkout",
+          "Sell to customers anywhere",
+          "Orders on WhatsApp + admin panel",
+          "Shop Smart, Grow Smart"
+        ],
+        "button": "Create My E-Commerce",
+        "whatsappMessage": "Assalam o Alaikum, mujhe apne business ke liye online store / e-commerce website banwani hai. FREE demo se shuru karte hain."
+      },
+      {
+        "icon": "social",
+        "name": "Social Accounts",
+        "description": "Ready social media accounts and pages for sale — platform, followers and country detail is shared before you buy. Ask about current availability on WhatsApp.",
+        "features": [
+          "Ready pages and accounts",
+          "Followers and country detail first",
+          "Screenshots before buying",
+          "Support after delivery"
+        ],
+        "button": "Ask Availability",
+        "whatsappMessage": "Assalam o Alaikum, mujhe social accounts ki availability bata dein. Platform, followers aur price bhi bata dein."
+      },
+      {
+        "icon": "crown",
+        "name": "Premium Course Plans",
+        "description": "Upgrade to Premium and unlock course access with our premium plans — watch courses up to your plan's video limit, for the plan duration.",
+        "features": [
+          "Course access up to plan video limit",
+          "Plans by duration",
+          "Ask current plans and prices",
+          "Support on WhatsApp"
+        ],
+        "button": "View Plans",
+        "whatsappMessage": "Assalam o Alaikum, mujhe premium course plans ki detail aur prices chahiye."
       }
     ],
     "store": [
@@ -1875,7 +1914,7 @@
         "features": [
           "Video streaming premium",
           "Design and AI tools",
-          "Software subscriptions",
+          "Validity / expiry detail first",
           "Quick WhatsApp delivery"
         ],
         "button": "Order on WhatsApp",
@@ -1899,10 +1938,10 @@
         "name": "SMM Services",
         "description": "Grow your social pages with followers, likes, views and watch-time services.",
         "features": [
-          "TikTok, YouTube, Facebook, Instagram",
-          "Followers, likes and views",
-          "Watch time services",
-          "Fast start after order"
+          "New Account services",
+          "Account Promotion",
+          "Video Services",
+          "Tools, followers, likes and views"
         ],
         "button": "Order on WhatsApp",
         "whatsappMessage": "Assalam o Alaikum, mujhe SMM service chahiye. Prices bata dein."
@@ -1913,12 +1952,51 @@
         "description": "Ready social media accounts and pages — ask about current availability on WhatsApp.",
         "features": [
           "Ready pages and accounts",
-          "Ask current availability",
-          "Honest dealing",
+          "Platform, followers and country detail",
+          "Screenshots before buying",
           "Support after delivery"
         ],
         "button": "Ask Availability",
         "whatsappMessage": "Assalam o Alaikum, mujhe social accounts ki availability bata dein."
+      },
+      {
+        "icon": "crown",
+        "name": "Premium Course Plans",
+        "description": "Upgrade to Premium — unlock course access with exclusive premium plans and watch any course up to your plan's video limit.",
+        "features": [
+          "Course access up to video limit",
+          "Plans by duration",
+          "Ask current plans and prices",
+          "WhatsApp support"
+        ],
+        "button": "View Plans",
+        "whatsappMessage": "Assalam o Alaikum, mujhe premium course plans ki detail aur prices chahiye."
+      },
+      {
+        "icon": "check",
+        "name": "Wallet & Easy Payments",
+        "description": "Add funds and pay easily with Easypaisa, JazzCash or Bank Transfer. Send payment proof on WhatsApp — admin verifies and approves your fund.",
+        "features": [
+          "Easypaisa, JazzCash, Bank Transfer",
+          "Payment proof on WhatsApp",
+          "Verified, then approved",
+          "Orders, courses and accounts from balance"
+        ],
+        "button": "Add Fund",
+        "whatsappMessage": "Assalam o Alaikum, mujhe fund add karna hai. Payment detail bata dein."
+      },
+      {
+        "icon": "gift",
+        "name": "Referral Reward",
+        "description": "Invite your friends to Musa Store. When they join and add funds, contact admin on WhatsApp with their username to claim your referral reward.",
+        "features": [
+          "Invite your friends",
+          "They join and add funds",
+          "Claim reward on WhatsApp",
+          "Honest dealing"
+        ],
+        "button": "Claim on WhatsApp",
+        "whatsappMessage": "Assalam o Alaikum, mujhe apna referral reward claim karna hai."
       }
     ],
     "webdev": [
@@ -1954,9 +2032,9 @@
         "description": "Your own separate admin panel to control everything — no technical knowledge needed.",
         "features": [
           "Add and edit products",
-          "Change prices anytime",
+          "Change prices, banners and settings",
           "See and manage orders",
-          "Full control in your hands"
+          "No developer needed — full control"
         ],
         "button": "Ask Detail",
         "whatsappMessage": "Assalam o Alaikum, website ke admin panel ki detail bata dein."
@@ -1973,30 +2051,112 @@
         ],
         "button": "Get My Website",
         "whatsappMessage": "Assalam o Alaikum, mujhe mobile friendly website banwani hai. FREE demo se shuru karte hain."
+      },
+      {
+        "icon": "order",
+        "name": "Online Store & E-Commerce",
+        "description": "A complete online store with products, cart, checkout, wallet and orders. Customers can buy from anywhere in the world, and you receive every order instantly on WhatsApp and in your admin panel.",
+        "features": [
+          "Sell your products worldwide",
+          "Cart, checkout and wallet",
+          "Instant WhatsApp + admin orders",
+          "Shop Smart, Grow Smart"
+        ],
+        "button": "Create My E-Commerce",
+        "whatsappMessage": "Assalam o Alaikum, mujhe online store / e-commerce website banwani hai."
+      },
+      {
+        "icon": "shield",
+        "name": "Secure & Reliable",
+        "description": "Your business, our priority — secure login, safe database rules and reliable hosting. Your data and your customers' data stay safe, day and night.",
+        "features": [
+          "Secure login",
+          "Safe database rules",
+          "Reliable hosting",
+          "Fast, day and night"
+        ],
+        "button": "Create My Website",
+        "whatsappMessage": "Assalam o Alaikum, mujhe secure aur reliable website banwani hai."
+      },
+      {
+        "icon": "growth",
+        "name": "Track Sales & Growth",
+        "description": "Get real-time reports — see sales, orders and growth, what is selling, how much you earned, and which products your customers love.",
+        "features": [
+          "Real-time sales reports",
+          "Orders and earnings view",
+          "Best-selling products",
+          "Grow faster with data"
+        ],
+        "button": "Create My Website",
+        "whatsappMessage": "Assalam o Alaikum, mujhe sales tracking wali website ki detail bata dein."
+      },
+      {
+        "icon": "check",
+        "name": "Easy to Manage",
+        "description": "No technical skills required. Adding a product, changing a price or uploading a photo takes less than a minute — if you can use WhatsApp, you can manage your store.",
+        "features": [
+          "No technical knowledge needed",
+          "Product and price changes in minutes",
+          "Photo upload made easy",
+          "We guide you step by step"
+        ],
+        "button": "Create My Website",
+        "whatsappMessage": "Assalam o Alaikum, mujhe easy-to-manage website banwani hai."
+      },
+      {
+        "icon": "chat",
+        "name": "Dedicated Support",
+        "description": "Always here for you — if anything stops working, or you want a new feature, message us on WhatsApp and we will fix it. Your success is our mission.",
+        "features": [
+          "WhatsApp support",
+          "Fixes and new features",
+          "Support after delivery",
+          "Your success, our mission"
+        ],
+        "button": "Chat on WhatsApp",
+        "whatsappMessage": "Assalam o Alaikum, mujhe website support ki detail bata dein."
       }
     ],
     "courses": [
       {
-        "name": "Online Courses",
-        "description": "Skill courses to learn and earn — web development, freelancing and more.",
+        "icon": "web",
+        "name": "Website Building",
+        "description": "Learn how professional business websites are planned, designed and launched, step by step — in simple language, built for beginners.",
         "features": [
           "Web development courses",
-          "Freelancing guidance",
+          "Learn at your own pace",
           "Low prices for students",
-          "Learn at your own pace"
+          "Practical, step-by-step learning"
         ],
-        "source": "services"
+        "button": "Course List",
+        "whatsappMessage": "Assalam o Alaikum, mujhe Website Building course ki detail aur price chahiye."
       },
       {
-        "name": "Online Courses",
-        "description": "Paid courses at low prices for students and freelancers who want to learn real skills.",
+        "icon": "growth",
+        "name": "Social Media Marketing",
+        "description": "Grow pages, create content that sells and turn followers into real customers.",
         "features": [
-          "Web development",
-          "Freelancing and earning skills",
+          "Page growth skills",
+          "Content that sells",
           "Design and video editing",
-          "Student-friendly prices"
+          "Learn at your own pace"
         ],
-        "source": "store"
+        "button": "Course List",
+        "whatsappMessage": "Assalam o Alaikum, mujhe Social Media Marketing course ki detail aur price chahiye."
+      },
+      {
+        "icon": "course",
+        "name": "Freelancing Starter",
+        "description": "Start offering digital services, find your first clients and deliver work professionally.",
+        "features": [
+          "Freelancing guidance",
+          "Earning skills",
+          "Student-friendly prices",
+          "Learn at your own pace"
+        ],
+        "button": "Course List",
+        "whatsappMessage": "Assalam o Alaikum, mujhe Freelancing Starter course ki detail aur price chahiye."
       }
     ],
     "sellingPoints": [
@@ -2029,6 +2189,26 @@
         "icon": "growth",
         "title": "Complete Online Growth",
         "description": "Website, social media, premium accounts, courses and SMM — everything from one trusted place."
+      },
+      {
+        "icon": "shield",
+        "title": "Secure & Reliable",
+        "description": "Secure login, safe database rules and reliable hosting — your data and your customers' data stay safe, and your site stays online and fast, day and night."
+      },
+      {
+        "icon": "chart",
+        "title": "Track Sales & Growth",
+        "description": "See your sales, orders and growth in real time. Your admin dashboard shows what is selling, how much you earned, and which products customers love."
+      },
+      {
+        "icon": "check",
+        "title": "Easy Payments",
+        "description": "Pay with Easypaisa, JazzCash or Bank Transfer. Send the payment proof on WhatsApp — we verify it and confirm your order or fund."
+      },
+      {
+        "icon": "gift",
+        "title": "Referral Reward",
+        "description": "Invite your friends to Musa Store. When they join and add funds, message us on WhatsApp with their username to claim your referral reward."
       }
     ],
     "process": [
@@ -2073,9 +2253,27 @@
       {
         "question": "What else does Musa Store offer?",
         "answer": "Along with websites, we offer social media services, premium accounts, online courses and SMM growth services. See the Store section above and ask prices on WhatsApp."
+      },
+      {
+        "question": "How can I pay?",
+        "answer": "Easypaisa, JazzCash or Bank Transfer. After payment, send the proof on our WhatsApp — we verify it and confirm your order, course, account or fund."
+      },
+      {
+        "question": "What is a Premium Course Plan?",
+        "answer": "A premium plan unlocks course access for its duration — you can watch courses up to your plan's video limit. Message us on WhatsApp for current plans and prices."
+      },
+      {
+        "question": "How do I buy a social or premium account?",
+        "answer": "Message us on WhatsApp and ask current availability. We share the platform, followers/country or validity detail and screenshots first, then deliver after payment with support."
+      },
+      {
+        "question": "Can I sell products online with my website?",
+        "answer": "Yes — an online store / e-commerce website with products, cart, checkout and orders. Every order reaches your WhatsApp and admin panel, and you can track sales and growth in real time."
       }
     ],
     "resellerLogin": "https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/",
-    "footerLine": "Websites · Social Media · Premium Accounts · Courses · SMM"
+    "footerLine": "Websites · E-Commerce · Social Media · Premium Accounts · Social Accounts · Courses · SMM",
+    "servicesText": "Build, Manage, Grow — one team for your website, online store, ordering system and social media growth. Learn, Earn, Grow with courses, premium accounts and SMM.",
+    "coursesText": "Learn, Earn, Grow — practical, step-by-step learning in simple language, built for beginners. Premium plans unlock course access up to your plan video limit."
   }
 }
