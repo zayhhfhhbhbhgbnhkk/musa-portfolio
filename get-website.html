@@ -221,8 +221,12 @@ const ICONS={
  meat:'<path d="M15.5 4.5a5.5 5.5 0 0 1 4 8.8L9 19.5a3 3 0 1 1-4.2-4.2l1.7-1.7A5.5 5.5 0 0 1 15.5 4.5ZM13 8.5a2.5 2.5 0 0 1 3 3"/>',
  fruit:'<path d="M12 8c-1-2 .5-4.5 3-5-.2 2.5-1.5 4.2-3 5ZM12 8c-1.2-1-3-1.2-4.5 0C5 10 5.5 15 8 19c1 1.6 2.2 2 4 1.2 1.8.8 3 .4 4-1.2 2.5-4 3-9 .5-11C15 6.8 13.2 7 12 8Z"/>',
  icecream:'<path d="M7 10h10l-5 11-5-11ZM7 10a5 5 0 0 1 10 0M9.5 13.5l5 0M10.8 17h2.4M12 5.5V3"/>',
- cafe:'<path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-5ZM17 11h1.5a2.8 2.8 0 0 1 0 5.6H17M7 3.5c0 1.5 1.5 1.5 1.5 3M11.5 3.5c0 1.5 1.5 1.5 1.5 3M3 21.5h16"/>'
-
+ cafe:'<path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-5ZM17 11h1.5a2.8 2.8 0 0 1 0 5.6H17M7 3.5c0 1.5 1.5 1.5 1.5 3M11.5 3.5c0 1.5 1.5 1.5 1.5 3M3 21.5h16"/>',
+ homerepair:'<path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.6 2.6 1 2.4 2.4 1a4 4 0 0 1-5.1 4.3L7 21.5a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 1 2-3.5Z"/>',
+ rentcar:'<path d="M4 16l1.5-6A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 16M4 16h16M4 16v3M20 16v3M7 19a1.8 1.8 0 1 0 0-.01M17 19a1.8 1.8 0 1 0 0-.01M14.5 11.5h3"/>',
+ movers:'<path d="M3 8l9-4 9 4v8l-9 4-9-4V8ZM3 8l9 4 9-4M12 12v8M7.5 6l9 4"/>',
+ cleaning:'<path d="M10 3h4M12 3v3M9 6h6l1 4v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9l1-4ZM8.5 14h7M18.5 4l.7 1.8L21 6.5l-1.8.7L18.5 9l-.7-1.8L16 6.5l1.8-.7L18.5 4Z"/>',
+ security:'<path d="M12 3l7 2.5V11c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V5.5L12 3ZM9 11.5l2 2 4-4.5"/>'
 };
 const CATEGORIES=[
  {id:"restaurant",name:"Restaurant",icon:"restaurant",videos:["restaurant"],demos:["royal","pizzaviza","foodys","dash","charsi","pizzahub"]},
@@ -269,7 +273,12 @@ const CATEGORIES=[
  {id:"meat",name:"Meat Shop",icon:"meat",tag:"Meat shop website — taaza gosht aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["meat"],demos:GENERAL_DEMOS},
  {id:"fruit",name:"Fruit / Vegetable",icon:"fruit",tag:"Fruit aur vegetable website — taaza phal sabzi aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["fruit"],demos:GENERAL_DEMOS},
  {id:"icecream",name:"Ice Cream Shop",icon:"icecream",tag:"Ice cream shop website — flavours, cones aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["icecream"],demos:GENERAL_DEMOS},
- {id:"cafe",name:"Chai / Coffee Cafe",icon:"cafe",tag:"Chai aur coffee cafe website — menu aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["cafe"],demos:GENERAL_DEMOS}
+ {id:"cafe",name:"Chai / Coffee Cafe",icon:"cafe",tag:"Chai aur coffee cafe website — menu aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["cafe"],demos:GENERAL_DEMOS},
+ {id:"home-repair",name:"Home Repair",icon:"homerepair",tag:"Home repair website — plumber, electrician aur AC service ki booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["home-repair"],demos:GENERAL_DEMOS},
+ {id:"rent-car",name:"Rent a Car",icon:"rentcar",tag:"Rent a car website — gaariyan, booking aur safar ki sahulat customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["rent-car"],demos:GENERAL_DEMOS},
+ {id:"movers",name:"Packers & Movers",icon:"movers",tag:"Packers aur movers website — ghar shifting, packing aur booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["movers"],demos:GENERAL_DEMOS},
+ {id:"cleaning",name:"Cleaning Service",icon:"cleaning",tag:"Cleaning service website — ghar aur office ki safai ki booking customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["cleaning"],demos:GENERAL_DEMOS},
+ {id:"security",name:"Security Company",icon:"security",tag:"Security company website — guards, CCTV aur hifazat ki service customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["security"],demos:GENERAL_DEMOS}
 ];
 let chosen=null;
 const catsEl=document.getElementById('cats');
