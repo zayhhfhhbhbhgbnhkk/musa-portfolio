@@ -211,7 +211,13 @@ const ICONS={
  toys:'<rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="8" y="4" width="8" height="8" rx="1.5"/><path d="M12 6.5v3M10.5 8h3M7 15.5v3M5.5 17h3M17 15.5v3M15.5 17h3"/>',
  sports:'<circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7ZM12 7V3.2M9 9.2 5.2 7.8M15 9.2l3.8-1.4M10.1 12.8 7.8 16M13.9 12.8l2.3 3.2"/>',
  books:'<path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2ZM12 6v14M7 8c1.2-.1 2.3.1 3.2.6M13.8 8.6c.9-.5 2-.7 3.2-.6"/>',
- tailor:'<path d="M5 20c6-1 13-8 14-14l1.5-1.5L19 3c-6 1-13 8-14 14l-1 4 1-1ZM5 20l2.5-.5M17.5 5.5l1 1"/><circle cx="6.5" cy="17.5" r="1.4"/>'
+ tailor:'<path d="M5 20c6-1 13-8 14-14l1.5-1.5L19 3c-6 1-13 8-14 14l-1 4 1-1ZM5 20l2.5-.5M17.5 5.5l1 1"/><circle cx="6.5" cy="17.5" r="1.4"/>',
+ paint:'<rect x="3" y="4" width="13" height="6" rx="1.5"/><path d="M16 7h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-7v3M10 17h4v4h-4zM6 10v2M10 10v3"/>',
+ hardware:'<path d="M4 21v-6a5 5 0 0 1 5-5h3M12 10V6M8 6h8M12 6V4M9 4h6M4 21h7M7.5 15v6M17 14l4 4M14.5 16.5l3-3a2.8 2.8 0 0 1 3.9.4l-2.4 2.4-2-.7-.7 2-2.4 2.4a2.8 2.8 0 0 1 .6-4.5Z"/>',
+ carpet:'<ellipse cx="7" cy="7" rx="3.5" ry="3"/><path d="M7 4h11a3 3 0 0 1 3 3v3H10.5M3.5 7v10a3 3 0 0 0 3 3h14M7 10v10M11 14h6M11 17.5h6"/>',
+ perfume:'<rect x="8" y="10" width="8" height="11" rx="2"/><path d="M10.5 10V7h3v3M10 7V4h4v3M12 14.5c1.2 1.4 1.8 2.3 1.8 3.2a1.8 1.8 0 1 1-3.6 0c0-.9.6-1.8 1.8-3.2ZM18.5 4.5h.01M20 7h.01M17 2.8h.01"/>',
+ computer:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3M8 21h8M12 19v2M7 8l2.5 2L7 12M12.5 12H17"/>'
+
 };
 const CATEGORIES=[
  {id:"restaurant",name:"Restaurant",icon:"restaurant",videos:["restaurant"],demos:["royal","pizzaviza","foodys","dash","charsi","pizzahub"]},
@@ -248,7 +254,12 @@ const CATEGORIES=[
  {id:"toys",name:"Toy Shop",icon:"toys",tag:"Toy shop website — khilonay, age groups aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["toys"],demos:GENERAL_DEMOS},
  {id:"sports",name:"Sports Shop",icon:"sports",tag:"Sports shop website — kits, shoes aur equipment khilari ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["sports"],demos:GENERAL_DEMOS},
  {id:"books",name:"Book Store",icon:"books",tag:"Book store website — kitabein, categories aur order parhne walon ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["books"],demos:GENERAL_DEMOS},
- {id:"tailor",name:"Tailor / Boutique",icon:"tailor",tag:"Tailor aur boutique website — designs, stitching booking aur order ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["tailor"],demos:GENERAL_DEMOS}
+ {id:"tailor",name:"Tailor / Boutique",icon:"tailor",tag:"Tailor aur boutique website — designs, stitching booking aur order ek tap mein. Pehle animated video dekhein, phir live demos test karein.",videos:["tailor"],demos:GENERAL_DEMOS},
+ {id:"paint",name:"Paint Shop",icon:"paint",tag:"Paint shop website — rang, shades aur ghar ka hisaab customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["paint"],demos:GENERAL_DEMOS},
+ {id:"hardware",name:"Hardware / Sanitary",icon:"hardware",tag:"Hardware aur sanitary website — fittings, tools aur order builder ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["hardware"],demos:GENERAL_DEMOS},
+ {id:"carpet",name:"Carpet Shop",icon:"carpet",tag:"Carpet shop website — designs, sizes aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["carpet"],demos:GENERAL_DEMOS},
+ {id:"perfume",name:"Perfume Shop",icon:"perfume",tag:"Perfume shop website — khushboo, collection aur order customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["perfume"],demos:GENERAL_DEMOS},
+ {id:"computer",name:"Computer Shop",icon:"computer",tag:"Computer shop website — laptops, parts aur service customer ke mobile par. Pehle animated video dekhein, phir live demos test karein.",videos:["computer"],demos:GENERAL_DEMOS}
 ];
 let chosen=null;
 const catsEl=document.getElementById('cats');
