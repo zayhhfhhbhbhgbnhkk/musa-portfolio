@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get My Website — Musa Store</title>
+<meta name="description" content="Choose your business category, watch the animated video, see live website demos, and get your own professional website. First demo FREE.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:#fff}
+body{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:#fff;color:#0f1c3f;overflow-x:clip;width:100%}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e6ebf7;box-shadow:0 4px 24px rgba(15,40,110,.06)}
+header .lg{width:52px;height:52px;border-radius:14px;object-fit:contain;background:#fff;border:1px solid #e6ebf7;padding:4px;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.brand b{font-size:20px;letter-spacing:-.02em}.brand span{display:block;font-size:10px;color:#64748f;letter-spacing:.22em;font-weight:700}
+.wa{margin-left:auto;background:#16a34a;color:#fff;font-weight:800;padding:11px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(22,163,74,.3)}
+.hero{padding:40px 18px 26px;text-align:center;background:radial-gradient(720px 360px at 50% -80px,#dbeafe,transparent),radial-gradient(520px 280px at 92% 10%,#fef3c7,transparent),#fff}
+.hero .biglogo{width:128px;height:128px;margin:0 auto 14px;border-radius:30px;object-fit:contain;background:#fff;border:1px solid #e6ebf7;padding:8px;box-shadow:0 18px 40px rgba(0,60,200,.14);animation:float 4s ease-in-out infinite}
+.hero h1{font-size:clamp(30px,7vw,54px);line-height:1.08;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#0033cc,#0090ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#52627f;max-width:640px;margin:14px auto 0;font-size:16px;line-height:1.65}
+.hero .free{display:inline-block;margin-top:16px;background:#fff7e6;border:1.5px solid #f5d78e;color:#8a5a00;font-weight:900;padding:10px 18px;border-radius:999px}
+section{padding:34px 16px;max-width:1180px;margin:auto}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.step b{flex:0 0 auto;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#0033cc,#0090ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 8px 18px rgba(0,60,200,.28)}
+h2{font-size:clamp(23px,5vw,34px);letter-spacing:-.02em}
+.sub{color:#64748f;margin:6px 0 20px 52px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat{background:#fff;border:1.5px solid #e6ebf7;border-radius:20px;padding:20px 12px 16px;text-align:center;transition:.25s;box-shadow:0 6px 18px rgba(15,40,110,.05)}
+.cat:hover{transform:translateY(-3px);border-color:#9dbcf5}
+.cat.on{border-color:#0033cc;background:#eef4ff;box-shadow:0 10px 24px rgba(0,60,200,.18)}
+.cat svg{width:42px;height:42px;stroke:#0033cc;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 10px;display:block}
+.cat b{font-size:15px;display:block;line-height:1.3}
+.cat span{font-size:11px;font-weight:800;letter-spacing:.06em;color:#16a34a;display:block;margin-top:6px}
+.cat.soon span{color:#b07d10}
+#detail{display:none}
+.videos{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.vcard{flex:0 0 min(300px,82vw);scroll-snap-align:start}
+.vbox{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#0b2a7a,#0090ff 70%,#ffb020);aspect-ratio:9/16;box-shadow:0 16px 36px rgba(0,50,160,.25)}
+.vbox video{width:100%;height:100%;object-fit:cover;display:none;background:#000}
+.vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;background:transparent;border:0;width:100%}
+.vplay .ring{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.vplay svg{width:34px;height:34px;fill:#fff;margin-left:5px}
+.vplay b{font-size:17px;padding:0 18px;text-align:center;line-height:1.35}
+.vplay span{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.9}
+.vcard p{font-weight:800;margin-top:10px;text-align:center}
+.soonbox{border:2px dashed #c9d8f8;border-radius:24px;padding:34px 20px;text-align:center;color:#52627f;background:#f7faff;line-height:1.65}
+.soonbox b{color:#0033cc;font-size:18px;display:block;margin-bottom:6px}
+.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.demo{background:#fff;border:1px solid #e6ebf7;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(15,40,110,.07)}
+.demo .cover{position:relative}.demo .cover img{width:100%;height:170px;object-fit:cover}
+.demo .tag{position:absolute;top:12px;left:12px;background:#ffb020;color:#3d2a00;font-size:11px;font-weight:900;letter-spacing:.12em;padding:6px 11px;border-radius:999px}
+.demo .body{padding:16px}.demo h3{font-size:18px;margin-bottom:5px}
+.demo p{color:#52627f;font-size:14px;line-height:1.55;min-height:44px}
+.demo a{display:block;text-align:center;background:linear-gradient(135deg,#0033cc,#0090ff);color:#fff;font-weight:900;padding:14px;border-radius:14px;margin-top:12px}
+.cta-wrap{text-align:center;background:linear-gradient(135deg,#eef4ff,#fff7e6);border:1px solid #d7e0f2;border-radius:28px;padding:36px 20px}
+.cta-wrap p{color:#52627f;line-height:1.65;max-width:560px;margin:8px auto 20px}
+.bigcta{display:inline-block;background:#16a34a;color:#fff;font-weight:900;font-size:19px;padding:18px 36px;border-radius:999px;border:0;box-shadow:0 14px 32px rgba(22,163,74,.4);animation:pulse 1.8s ease-in-out infinite}
+footer{text-align:center;color:#7d8fb3;padding:30px 16px 46px;font-size:13px;line-height:1.8;border-top:1px solid #eef2fa}
+#sheet{position:fixed;inset:0;z-index:100;background:rgba(10,22,55,.55);display:none;align-items:flex-end;justify-content:center}
+#sheet .panel{background:#fff;width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:26px 20px 34px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#sheet h3{font-size:21px;margin-bottom:6px}#sheet p{color:#52627f;line-height:1.6;margin-bottom:18px}
+.num{display:flex;align-items:center;gap:14px;border:1.5px solid #d7e0f2;border-radius:18px;padding:16px;margin-bottom:12px;font-weight:900;font-size:18px}
+.num small{display:block;font-size:12px;color:#64748f;font-weight:700;margin-top:2px}
+.num .dot{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center}
+.num svg{width:24px;height:24px;fill:#fff}
+.num:hover{border-color:#16a34a;background:#f2fbf5}
+.close{width:100%;background:#eef4ff;border:0;border-radius:14px;padding:14px;font-weight:900;color:#0f1c3f;margin-top:4px}
+@media(max-width:520px){.brand span{display:none}.wa{padding:10px 12px;font-size:13px}.sub{margin-left:0}.grid{grid-template-columns:repeat(3,1fr);gap:9px}.cat{padding:16px 6px 13px}.cat b{font-size:13px}.cat svg{width:34px;height:34px}}
+</style></head><body>
+
+<header><img class="lg" src="images/musa-logo.jpg" alt="Musa Store"><div class="brand"><b>Musa Store</b><span>WEBSITES THAT SELL</span></div>
+<a class="wa" href="#" onclick="openSheet(event)">WhatsApp</a></header>
+
+<div class="hero"><img class="biglogo" src="images/musa-logo.jpg" alt="Musa Store logo">
+<h1>Get Your Own <em>Professional Website</em></h1>
+<p>Choose your business category below. Watch your category video, see live website demos, then tap Get My Website. Simple steps, no tension.</p>
+<span class="free">FREE DEMO PEHLE — pasand aaye tab deal final</span></div>
+
+<section id="step1">
+<div class="step"><b>1</b><h2>Choose Your Business Category</h2></div>
+<p class="sub">Apne business ki category chunein — usi category ki animated video aur website demos aap ke saamne aa jayenge.</p>
+<div class="grid" id="cats"></div>
+</section>
+
+<section id="detail">
+<div class="step"><b>2</b><h2 id="dtitle">Watch &amp; See Demos</h2></div>
+<p class="sub" id="dsub"></p>
+<div id="vwrap"></div>
+<h2 style="margin:26px 0 6px;font-size:clamp(20px,4.5vw,28px)">Website Demos</h2>
+<p class="sub" style="margin-left:0">Ye demo websites khol kar khud test karein — aap ki website bhi isi professional style mein banegi, aap ke logo aur products ke saath.</p>
+<div class="demos" id="demos"></div>
+</section>
+
+<section>
+<div class="step"><b>3</b><h2>Get My Website</h2></div>
+<p class="sub">Video aur demo dekh liye? Ab ek tap mein ready-made message hamare WhatsApp par bhej dein. Pehla demo bilkul FREE hai.</p>
+<div class="cta-wrap">
+<h2 id="ctatitle">Ready to Start?</h2>
+<p id="ctatext">Tap the button, choose our WhatsApp number, and your ready-made message will open. Just press Send.</p>
+<button class="bigcta" onclick="openSheet(event)">Get My Website</button>
+</div>
+</section>
+
+<footer>Musa Store — Professional Websites for Every Business<br>WhatsApp 0311 4033546 · FREE demo pehle, pasand aaye tab deal final</footer>
+
+<div id="sheet" onclick="if(event.target===this)closeSheet()">
+<div class="panel">
+<h3>Send on WhatsApp</h3>
+<p id="sheettext">Choose a number — your ready-made message will open in WhatsApp. Just press Send.</p>
+<div id="nums"></div>
+<button class="close" onclick="closeSheet()">Close</button>
+</div></div>
+
+<script>
+/* ============================================================
+   DATA — Muse: nayi video/category add karne ke liye sirf
+   yahan ek entry add karo aur videos/<name>.b64.txt upload karo.
+   videos: file names in videos/ folder (bina .b64.txt ke)
+   demos: keys from DEMOS below
+   soon:true = video abhi ban rahi hai
+   ============================================================ */
+const WA_NUMBERS=[
+ {n:"923114033546",show:"0311 4033546",label:"Main number — fast reply"},
+ {n:"923438220191",show:"0343 8220191",label:"Second number"}
+];
+const DEMOS={
+ royal:{n:"Royal Chicks Sargodha",img:"images/royal-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/royal-chicks-demo/",d:"Restaurant website — 2 branches, full menu, cart and WhatsApp ordering."},
+ pizzaviza:{n:"Pizza Viza Hut",img:"images/pizzaviza-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/pizza-viza-hut-demo/",d:"Pizza website — full menu, deals, cart, live location checkout."},
+ foodys:{n:"Foody's Sargodha",img:"images/foodys-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/foodys-demo/",d:"Fast-food ordering website — menu, deals, cart, WhatsApp order."},
+ dash:{n:"Dash Diner",img:"images/dash-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/dash-diner-demo/",d:"Diner website — real menu, deals and smooth mobile ordering."},
+ charsi:{n:"Charsi Shinwari Tikka & BBQ",img:"images/charsi-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/charsi-shinwari-demo/",d:"BBQ restaurant website — menu, cart, order status and admin."},
+ pizzahub:{n:"Pizza Hub",img:"images/pizzahub-1.jpg",u:"https://pizza-hub-3d.vercel.app/",d:"Pizza ordering website with separate admin panel."},
+ techno:{n:"Techno Pipe Industry",img:"images/techno-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/techno-pipes-demo/",d:"Factory website — product catalogue, detail pages, quote form."},
+ sk:{n:"SK Light and Event",img:"images/sk-1.jpg",u:"https://zayhhfhhbhbhgbnhkk.github.io/sk-light-event-demo/",d:"Event website — packages, gallery and WhatsApp booking."}
+};
+const GENERAL_DEMOS=["royal","techno","sk"];
+const ICONS={
+ restaurant:'<path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 6 0 2 1 3 3 3v9M17 3v18"/>',
+ clothing:'<path d="M9 4 4 8l3 3 2-1v10h6V10l2 1 3-3-5-4a3 3 0 0 1-6 0Z"/>',
+ factory:'<path d="M3 21V10l6 4v-4l6 4V6h6v15H3ZM7 17h2M12 17h2M17 17h2"/>',
+ electronics:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ seller:'<path d="M4 7h16l-1.5 12h-13L4 7ZM4 7l-1-3M9 10V6a3 3 0 0 1 6 0v4"/>',
+ salon:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/>',
+ clinic:'<path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="9"/>',
+ school:'<path d="M3 9l9-5 9 5-9 5-9-5ZM7 11v5c0 1.5 10 1.5 10 0v-5M21 9v6"/>',
+ furniture:'<path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3ZM6 18v2M18 18v2"/>',
+ decoration:'<path d="M12 3a5 5 0 0 1 5 5c0 4-5 7-5 7s-5-3-5-7a5 5 0 0 1 5-5ZM12 15c0 3-2 3-2 6"/>',
+ gym:'<path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10"/>',
+ workshop:'<path d="M14 7a4 4 0 0 1 5.6-3.6L16 7l1 3 3.6-3.6A4 4 0 0 1 17 12L8 21a2.1 2.1 0 0 1-3-3l9-9Z"/>',
+ bakery:'<path d="M4 13a8 6 0 0 1 16 0v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3ZM8 10c1 1 1 2 0 3M12 9c1 1 1 2 0 3M16 10c1 1 1 2 0 3"/>',
+ jewellery:'<circle cx="12" cy="15" r="6"/><path d="M9 4h6l-3 5-3-5ZM9 4l3 5M15 4l-3 5"/>',
+ travel:'<path d="M3 11l18-7-6 16-3-6-9-3ZM12 14l9-10"/>',
+ pharmacy:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5h6v3M12 11v6M9 14h6"/>',
+ grocery:'<path d="M4 5h2l2 12h10l2-8H7"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>',
+ mobile:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18h2M10 6h4"/>',
+ property:'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"/>',
+ hall:'<path d="M4 21V10M20 21V10M2 10h20M12 3l9 7H3l9-7ZM8 21v-7M16 21v-7"/>'
+};
+const CATEGORIES=[
+ {id:"restaurant",name:"Restaurant",icon:"restaurant",videos:["restaurant"],demos:["royal","pizzaviza","foodys","dash","charsi","pizzahub"]},
+ {id:"clothing",name:"Clothing Brand",icon:"clothing",videos:["clothing"],demos:GENERAL_DEMOS},
+ {id:"factory",name:"Factory",icon:"factory",videos:["factory"],demos:["techno","royal","sk"]},
+ {id:"electronics",name:"Electronics",icon:"electronics",videos:["electronics"],demos:GENERAL_DEMOS},
+ {id:"online-seller",name:"Online Seller",icon:"seller",videos:["online-seller"],demos:GENERAL_DEMOS},
+ {id:"salon",name:"Salon",icon:"salon",videos:["salon"],demos:GENERAL_DEMOS},
+ {id:"clinic",name:"Clinic",icon:"clinic",videos:["clinic"],demos:GENERAL_DEMOS},
+ {id:"school",name:"School / Academy",icon:"school",videos:["school"],demos:GENERAL_DEMOS},
+ {id:"furniture",name:"Furniture",icon:"furniture",videos:["furniture"],demos:GENERAL_DEMOS},
+ {id:"decoration",name:"Decoration / Event",icon:"decoration",videos:["decoration"],demos:["sk","royal","techno"]},
+ {id:"gym",name:"Gym",icon:"gym",videos:["gym"],demos:GENERAL_DEMOS},
+ {id:"workshop",name:"Car Workshop",icon:"workshop",videos:["workshop"],demos:GENERAL_DEMOS},
+ {id:"bakery",name:"Bakery",icon:"bakery",videos:["bakery"],demos:["foodys","royal","sk"]},
+ {id:"jewellery",name:"Jewellery",icon:"jewellery",videos:["jewellery"],demos:GENERAL_DEMOS},
+ {id:"travel",name:"Travel",icon:"travel",videos:["travel"],demos:GENERAL_DEMOS},
+ {id:"pharmacy",name:"Pharmacy",icon:"pharmacy",videos:[],demos:GENERAL_DEMOS,soon:true},
+ {id:"grocery",name:"Grocery / Kiryana",icon:"grocery",videos:[],demos:GENERAL_DEMOS,soon:true},
+ {id:"mobile-shop",name:"Mobile Shop",icon:"mobile",videos:[],demos:GENERAL_DEMOS,soon:true},
+ {id:"property",name:"Property Dealer",icon:"property",videos:[],demos:GENERAL_DEMOS,soon:true},
+ {id:"wedding-hall",name:"Wedding Hall",icon:"hall",videos:[],demos:["sk","royal","techno"],soon:true}
+];
+let chosen=null;
+const catsEl=document.getElementById('cats');
+CATEGORIES.forEach(c=>{
+ const b=document.createElement('button');
+ b.className='cat'+(c.soon&&!c.videos.length?' soon':'');
+ b.innerHTML='<svg viewBox="0 0 24 24">'+ICONS[c.icon]+'</svg><b>'+c.name+'</b><span>'+(c.videos.length&&!c.soon?'VIDEO READY':'JALD AA RAHA HAI')+'</span>';
+ b.onclick=()=>selectCat(c,b);
+ catsEl.appendChild(b);
+});
+function videoCard(file,title,tag){
+ return '<div class="vcard"><div class="vbox"><video controls playsinline preload="none"></video>'+
+ '<button class="vplay" onclick="playVideo(this,\''+file+'\')"><span class="ring"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><b>'+title+'</b><span>'+tag+'</span></button></div><p>'+title+'</p></div>';
+}
+async function playVideo(btn,file){
+ const box=btn.parentElement,vid=box.querySelector('video');
+ btn.querySelector('b').textContent='Loading video...';
+ try{
+  const r=await fetch('videos/'+file+'.b64.txt');
+  if(!r.ok)throw new Error(r.status);
+  const b64=(await r.text()).replace(/\s+/g,'');
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  vid.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+  vid.style.display='block';btn.style.display='none';
+  await vid.play();
+ }catch(e){btn.querySelector('b').textContent='Video load nahi hui — dobara tap karein';}
+}
+function selectCat(c,btn){
+ chosen=c;
+ document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));
+ btn.classList.add('on');
+ const det=document.getElementById('detail');det.style.display='block';
+ document.getElementById('dtitle').textContent=c.name+' — Watch & See Demos';
+ document.getElementById('dsub').textContent='Pehle '+c.name+' ki animated video dekhein, phir neeche website demos khol kar test karein.';
+ let vh='<div class="videos">';
+ if(c.videos.length&&!c.soon)vh+=videoCard(c.videos[0],c.name+' Website Video','TAP TO PLAY');
+ else vh+='<div class="vcard"><div class="soonbox" style="aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:center"><b>'+c.name+' video jald aa rahi hai</b>Is category ki animated video ban rahi hai. Tab tak neeche wali general video aur demos dekhein — aap ki website abhi bhi ban sakti hai.</div><p>'+c.name+' Video</p></div>';
+ vh+=videoCard('general','Why Your Business Needs a Website','TAP TO PLAY');
+ vh+=videoCard('documentary','Website Kyun Zaroori Hai — Documentary','TAP TO PLAY');
+ vh+='</div>';
+ document.getElementById('vwrap').innerHTML=vh;
+ document.getElementById('demos').innerHTML=c.demos.map(k=>{const d=DEMOS[k];
+  return '<div class="demo"><div class="cover"><img src="'+d.img+'" alt="'+d.n+'" loading="lazy"><span class="tag">DEMO</span></div><div class="body"><h3>'+d.n+'</h3><p>'+d.d+'</p><a href="'+d.u+'" target="_blank" rel="noopener">Open Live Demo</a></div></div>';
+ }).join('');
+ document.getElementById('ctatitle').textContent='Get My '+c.name+' Website';
+ document.getElementById('ctatext').textContent='Tap the button, choose our WhatsApp number, and your ready-made '+c.name+' message will open. Just press Send. First demo is FREE.';
+ det.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function waLink(num){
+ const cat=chosen?chosen.name:'business';
+ const msg='Assalam o Alaikum, mujhe apne '+cat+' business ke liye website banwani hai. Maine aap ki video aur demo dekh liye hain. FREE demo se shuru karte hain.';
+ return 'https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+}
+function openSheet(e){
+ if(e)e.preventDefault();
+ const cat=chosen?chosen.name:'business';
+ document.getElementById('sheettext').textContent='Choose a number — your ready-made '+cat+' message will open in WhatsApp. Just press Send.';
+ document.getElementById('nums').innerHTML=WA_NUMBERS.map(w=>
+  '<a class="num" href="'+waLink(w.n)+'" target="_blank" rel="noopener"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></span><span>'+w.show+'<small>'+w.label+'</small></span></a>'
+ ).join('');
+ document.getElementById('sheet').style.display='flex';
+}
+function closeSheet(){document.getElementById('sheet').style.display='none';}
+</script></body></html>
