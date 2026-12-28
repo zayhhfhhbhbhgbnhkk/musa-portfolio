@@ -116,20 +116,16 @@ document.addEventListener('click',function(e){
 function openVideosFeed(){
   if(window.MusaFeed){MusaFeed.open(feedVideos(),0)}
 }
-function resellerUrl(){
-  return (settings.reseller&&settings.reseller.url)||'https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/';
-}
+/* Reseller panel native hai isi website ke andar (assets/reseller.js):
+   koi iframe nahi, koi alag URL nahi, upar Back button dashboard par
+   wapas le jata hai. */
 function openReseller(){
+  if(window.MusaReseller){MusaReseller.open();return}
   var v=$('#resellerView'); if(!v)return;
-  var f=$('#resellerFrame'),load=$('#resellerLoading');
-  if(f&&f.getAttribute('src')!==resellerUrl()){
-    if(load)load.style.display='grid';
-    f.onload=function(){if(load)load.style.display='none'};
-    f.src=resellerUrl();
-  }
   v.classList.add('is-open'); document.body.classList.add('ms-lock');
 }
 function closeReseller(){
+  if(window.MusaReseller){MusaReseller.close();return}
   var v=$('#resellerView'); if(v)v.classList.remove('is-open');
   document.body.classList.remove('ms-lock');
 }
