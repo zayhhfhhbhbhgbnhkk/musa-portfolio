@@ -23,12 +23,34 @@ document.addEventListener('click',function(e){
   var nav=e.target.closest('[data-nav]');
   if(nav){
     var k=nav.getAttribute('data-nav'); setDrawer(false);
-    if(k==='resellers-login'){window.location.href='https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/';return}
+    if(k==='resellers-login'){e.preventDefault();openReseller();return}
+    if(k==='videos'){e.preventDefault();openVideosFeed();return}
     if(k==='create-category'){e.preventDefault();openCategories();return}
     var map={services:'#services','selling-point':'#selling-point',courses:'#courses',contact:'#contact',social:'#social',dashboard:'#dashboard',portfolio:'#portfolio'};
     if(map[k]){e.preventDefault();var t=$(map[k]);if(t)t.scrollIntoView({behavior:'smooth'})}
   }
 });
+
+
+/* ---------- videos feed + reseller internal view ---------- */
+function openVideosFeed(){
+  if(window.MusaFeed){MusaFeed.open(feedVideos(),0)}
+}
+var RESELLER_URL='https://zayhhfhhbhbhgbnhkk.github.io/musa-store-reseller/';
+function openReseller(){
+  var v=$('#resellerView'); if(!v)return;
+  var f=$('#resellerFrame'),load=$('#resellerLoading');
+  if(f&&!f.getAttribute('src')){
+    if(load)load.style.display='grid';
+    f.onload=function(){if(load)load.style.display='none'};
+    f.src=RESELLER_URL;
+  }
+  v.classList.add('is-open'); document.body.classList.add('ms-lock');
+}
+function closeReseller(){
+  var v=$('#resellerView'); if(v)v.classList.remove('is-open');
+  document.body.classList.remove('ms-lock');
+}
 
 /* ---------- reveal ---------- */
 function reveal(){
@@ -132,6 +154,8 @@ document.addEventListener('click',function(e){
   var op=e.target.closest('[data-open-project]');
   if(op){openProject(op.getAttribute('data-open-project'));return}
   if(e.target.closest('#pvClose')){closeProject();return}
+  if(e.target.closest('[data-open-videos]')){openVideosFeed();return}
+  if(e.target.closest('#resellerBack')){closeReseller();return}
   if(e.target.closest('#btnCreateWebsite')){openCategories();return}
   if(e.target.closest('#catClose')){closeCategories();return}
   var cat=e.target.closest('[data-category]');
@@ -150,7 +174,7 @@ document.addEventListener('input',function(e){
   if(e.target.id==='catSearch')renderCategories(e.target.value);
 });
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){setDrawer(false);closeProject();closeCategories()}
+  if(e.key==='Escape'){setDrawer(false);closeProject();closeCategories();closeReseller()}
 });
 
 /* ---------- data load: seed + backend merge ---------- */
