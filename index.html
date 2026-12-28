@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Musa Store — Professional Websites, Social Media, Premium Accounts &amp; Courses</title>
 <meta name="description" content="Musa Store makes professional business websites with online ordering, admin panel and WhatsApp orders. Free demo first.">
-<link rel="icon" href="images/musa-logo-cut.png">
+<link rel="icon" data-logo href="images/musa-logo-cut.png">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/feed.css">
 <style>
@@ -108,14 +108,14 @@
 <header class="ms-topbar">
   <div class="ms-topbar-inner">
     <a class="ms-brand" href="#dashboard" data-nav="dashboard" aria-label="Musa Store home">
-      <img class="ms-brand-logo" src="images/musa-logo-cut.png" alt="Musa Store logo">
+      <img class="ms-brand-logo" data-logo src="images/musa-logo-cut.png" alt="Musa Store logo">
       <span class="ms-brand-text">
-        <b>Musa <em>Store</em></b>
-        <span>Professional Websites</span>
+        <b data-site-name>Musa <em>Store</em></b>
+        <span data-tagline>Professional Websites</span>
       </span>
     </a>
     <div class="ms-topbar-actions">
-      <a class="ms-btn ms-btn--wa ms-topbar-cta" href="https://wa.me/923114033546" target="_blank" rel="noopener">
+      <a class="ms-btn ms-btn--wa ms-topbar-cta" data-wa="1" data-wa-msg="general" href="https://wa.me/923114033546" target="_blank" rel="noopener">
         <svg class="ms-icon"><use href="#ms-i-chat"/></svg> WhatsApp Us
       </a>
       <button class="ms-burger" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
@@ -129,10 +129,10 @@
 <div class="ms-drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
 <aside class="ms-drawer" id="drawer" aria-label="Main menu" aria-hidden="true">
   <div class="ms-drawer-head">
-    <img class="ms-drawer-logo" src="images/musa-logo-cut.png" alt="Musa Store logo">
+    <img class="ms-drawer-logo" data-logo src="images/musa-logo-cut.png" alt="Musa Store logo">
     <div class="ms-drawer-head-text">
-      <b>Musa Store</b>
-      <span>Websites, Social Media &amp; Courses</span>
+      <b data-site-name>Musa Store</b>
+      <span data-tagline-alt>Websites, Social Media &amp; Courses</span>
     </div>
     <button class="ms-drawer-close" id="drawerClose" type="button" aria-label="Close menu">
       <svg class="ms-icon"><use href="#ms-i-close"/></svg>
@@ -183,10 +183,10 @@
   </nav>
 
   <div class="ms-drawer-foot">
-    <a class="ms-btn ms-btn--wa ms-btn--block" href="https://wa.me/923114033546" target="_blank" rel="noopener">
+    <a class="ms-btn ms-btn--wa ms-btn--block" data-wa="1" data-wa-msg="general" href="https://wa.me/923114033546" target="_blank" rel="noopener">
       <svg class="ms-icon"><use href="#ms-i-chat"/></svg> Chat on WhatsApp
     </a>
-    <p>0311 4033546 &nbsp;|&nbsp; 0343 8220191</p>
+    <p data-numbers-line>0311 4033546 &nbsp;|&nbsp; 0343 8220191</p>
   </div>
 </aside>
 
@@ -199,13 +199,13 @@
     <div class="ms-hero-blob ms-hero-blob--b" aria-hidden="true"></div>
     <div class="ms-hero-inner">
       <div class="ms-logo-stage ms-reveal">
-        <img class="ms-hero-logo" src="images/musa-logo-cut.png" alt="Musa Store logo">
+        <img class="ms-hero-logo" data-logo src="images/musa-logo-cut.png" alt="Musa Store logo">
       </div>
       <div class="ms-logo-shadow" aria-hidden="true"></div>
 
-      <span class="ms-hero-eyebrow ms-reveal ms-reveal--d1"><span class="ms-dot"></span> Free Demo First</span>
-      <h1 class="ms-hero-title ms-reveal ms-reveal--d1">Your Business Deserves a <span class="ms-grad">Professional Website</span></h1>
-      <p class="ms-hero-sub ms-reveal ms-reveal--d2">We build modern business websites with <b>online ordering</b>, a simple <b>admin panel</b> and orders straight to your <b>WhatsApp</b>. See your free demo first, then decide.</p>
+      <span class="ms-hero-eyebrow ms-reveal ms-reveal--d1"><span class="ms-dot"></span> <span data-hero-eyebrow>Free Demo First</span></span>
+      <h1 class="ms-hero-title ms-reveal ms-reveal--d1" data-hero-heading>Your Business Deserves a <span class="ms-grad">Professional Website</span></h1>
+      <p class="ms-hero-sub ms-reveal ms-reveal--d2" data-hero-subheading>We build modern business websites with <b>online ordering</b>, a simple <b>admin panel</b> and orders straight to your <b>WhatsApp</b>. See your free demo first, then decide.</p>
 
       <div class="ms-hero-cta ms-reveal ms-reveal--d3">
         <a class="ms-btn ms-btn--primary" href="#create" data-nav="create-category">
@@ -249,7 +249,7 @@
         </div>
         <div class="ms-stat-card ms-stat-card--free ms-reveal ms-reveal--d3">
           <div class="ms-stat-ico"><svg class="ms-icon"><use href="#ms-i-gift"/></svg></div>
-          <div class="ms-stat-num">FREE</div>
+          <div class="ms-stat-num" data-free-demo-label>FREE</div>
           <div class="ms-stat-label">Free Demo</div>
           <p class="ms-stat-note">See it first, pay later</p>
         </div>
@@ -271,9 +271,9 @@
         </button>
         <button class="ms-quick-card ms-reveal ms-reveal--d1" id="btnResellerDash" type="button" data-nav="resellers-login">
           <span class="ms-quick-ico"><svg class="ms-icon"><use href="#ms-i-login"/></svg></span>
-          <h3>Resellers</h3>
-          <p>Reseller partner panel, right here inside Musa Store. Open it, work, and come back with the back button.</p>
-          <span class="ms-quick-cta"><svg class="ms-icon"><use href="#ms-i-arrow"/></svg> Open Reseller Panel</span>
+          <h3 data-reseller-title>Resellers</h3>
+          <p data-reseller-text>Reseller partner panel, right here inside Musa Store. Open it, work, and come back with the back button.</p>
+          <span class="ms-quick-cta"><svg class="ms-icon"><use href="#ms-i-arrow"/></svg> <span data-reseller-button>Open Reseller Panel</span></span>
         </button>
       </div>
     </div>
@@ -306,7 +306,7 @@
           <svg class="ms-icon"><use href="#ms-i-video"/></svg> Watch Videos
         </button>
       </div>
-      <p class="ms-action-note">Free demo first. You only pay when you love it.</p>
+      <p class="ms-action-note" data-free-demo-text>Free demo first. You only pay when you love it.</p>
     </div>
 
     <!-- Videos stay hidden until #btnVideos is tapped -->
@@ -330,7 +330,7 @@
       <div class="ms-section-head ms-reveal">
         <span class="ms-section-eyebrow">Services</span>
         <h2 class="ms-section-title">Everything Your Business Needs <span class="ms-grad">Online</span></h2>
-        <p class="ms-section-sub">One team for your website, ordering system and social media growth.</p>
+        <p class="ms-section-sub" id="servicesSub">One team for your website, ordering system and social media growth.</p>
       </div>
       <div class="ms-cards-grid" id="servicesGrid">
         <article class="ms-feature-card ms-reveal">
@@ -414,7 +414,7 @@
       <div class="ms-section-head ms-reveal">
         <span class="ms-section-eyebrow">Courses</span>
         <h2 class="ms-section-title">Learn Skills That <span class="ms-grad">Earn Online</span></h2>
-        <p class="ms-section-sub">Practical, step-by-step learning in simple language, built for beginners.</p>
+        <p class="ms-section-sub" id="coursesSub">Practical, step-by-step learning in simple language, built for beginners.</p>
       </div>
       <div class="ms-cards-grid ms-cards-grid--3" id="coursesGrid">
         <article class="ms-feature-card ms-reveal">
@@ -462,16 +462,16 @@
         <div class="ms-contact-card ms-reveal">
           <div class="ms-contact-ico"><svg class="ms-icon"><use href="#ms-i-chat"/></svg></div>
           <span class="ms-contact-label">WhatsApp / Call</span>
-          <a class="ms-contact-number" href="tel:+923114033546">0311 4033546</a>
-          <a class="ms-btn ms-btn--wa" href="https://wa.me/923114033546" target="_blank" rel="noopener">
+          <a class="ms-contact-number" data-number="1" data-tel="1" href="tel:+923114033546">0311 4033546</a>
+          <a class="ms-btn ms-btn--wa" data-wa="1" data-wa-msg="general" href="https://wa.me/923114033546" target="_blank" rel="noopener">
             <svg class="ms-icon"><use href="#ms-i-chat"/></svg> Chat on WhatsApp
           </a>
         </div>
         <div class="ms-contact-card ms-reveal ms-reveal--d1">
           <div class="ms-contact-ico"><svg class="ms-icon"><use href="#ms-i-phone"/></svg></div>
           <span class="ms-contact-label">WhatsApp / Call</span>
-          <a class="ms-contact-number" href="tel:+923438220191">0343 8220191</a>
-          <a class="ms-btn ms-btn--wa" href="https://wa.me/923438220191" target="_blank" rel="noopener">
+          <a class="ms-contact-number" data-number="2" data-tel="2" href="tel:+923438220191">0343 8220191</a>
+          <a class="ms-btn ms-btn--wa" data-wa="2" data-wa-msg="general" href="https://wa.me/923438220191" target="_blank" rel="noopener">
             <svg class="ms-icon"><use href="#ms-i-chat"/></svg> Chat on WhatsApp
           </a>
         </div>
@@ -482,9 +482,9 @@
   <!-- Footer -->
   <footer class="ms-footer">
     <div class="ms-footer-inner">
-      <img class="ms-footer-logo" src="images/musa-logo-cut.png" alt="Musa Store logo">
-      <b>Musa Store</b>
-      <p>Professional websites, online ordering, social media services and courses.<br>Free demo first, always.</p>
+      <img class="ms-footer-logo" data-logo src="images/musa-logo-cut.png" alt="Musa Store logo">
+      <b data-site-name>Musa Store</b>
+      <p data-footer-line>Professional websites, online ordering, social media services and courses.<br>Free demo first, always.</p>
       <nav class="ms-footer-links">
         <a href="#services" data-nav="services">Services</a>
         <a href="#selling-point" data-nav="selling-point">Selling Point</a>
@@ -492,7 +492,8 @@
         <a href="#create" data-nav="create-category">Create My Website</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </nav>
-      <p>0311 4033546 &nbsp;|&nbsp; 0343 8220191</p>
+      <p data-numbers-line>0311 4033546 &nbsp;|&nbsp; 0343 8220191</p>
+      <p data-contact-extra hidden></p>
     </div>
   </footer>
 </main>
@@ -527,7 +528,7 @@
     <button class="ms-back-btn" id="resellerBack" type="button" aria-label="Back to dashboard">
       <svg class="ms-icon"><use href="#ms-i-arrow"/></svg> Back
     </button>
-    <h2>Resellers<small>Musa Store partner panel</small></h2>
+    <h2><span data-reseller-title>Resellers</span><small data-reseller-subtitle>Musa Store partner panel</small></h2>
   </div>
   <div class="ms-reseller-frame-wrap">
     <div class="ms-reseller-loading" id="resellerLoading">Loading reseller panel...</div>

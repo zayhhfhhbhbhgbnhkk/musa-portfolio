@@ -7,7 +7,7 @@
 <title>Musa Store — Admin Panel</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  :root{--blue:#0b6fd6;--blue2:#e8f3fd;--blue3:#cfe7fb;--ink:#10233a;--mut:#5b7186;--line:#dbe9f5;--ok:#0a7d42;--warn:#9a5b00;--bad:#c0392b;--r:14px}
+  :root{--blue:#0b6fd6;--blue2:#e8f3fd;--blue3:#cfe7fb;--ink:#10233a;--mut:#5b7186;--line:#dbe9f5;--ok:#0a7d42;--warn:#9a5b00;--bad:#c0392b;--r:14px;--drawer:272px}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f2f8fe,#fff 260px);color:var(--ink);min-height:100vh}
   button{font:inherit;cursor:pointer}
   input,select,textarea{font:inherit;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}
@@ -18,6 +18,7 @@
   .btn.primary{background:var(--blue);color:#fff}
   .btn.danger{background:#fdeceb;color:var(--bad)}
   .btn.small{padding:8px 11px;font-size:13px}
+  .btn.icon{padding:8px}
   .btn:disabled{opacity:.55;cursor:wait}
   /* PIN gate */
   #gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -29,51 +30,96 @@
   .gatecard input{text-align:center;font-size:18px;letter-spacing:3px}
   .gatecard .btn{width:100%;justify-content:center;margin-top:14px;padding:13px}
   #gateErr{color:var(--bad);font-size:13.5px;font-weight:600;min-height:20px;margin-top:10px}
-  /* App */
-  #app{display:none;max-width:980px;margin:0 auto;padding:0 14px 90px}
-  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -14px;padding:13px 14px;display:flex;align-items:center;gap:10px}
-  header .logo{width:40px;height:40px;border-radius:12px;background:var(--blue2);display:flex;align-items:center;justify-content:center;flex:none}
+  /* App shell */
+  #app{display:none}
+  #main{max-width:980px;margin:0 auto;padding:0 14px 90px}
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -14px;padding:11px 14px;display:flex;align-items:center;gap:11px}
+  header .logo{width:40px;height:40px;border-radius:12px;background:var(--blue2);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
   header .logo svg{width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  header .logo img{width:100%;height:100%;object-fit:contain}
   header h1{font-size:17px;line-height:1.15}
   header small{color:var(--mut);font-size:12px}
   header .sp{flex:1}
+  /* Burger button with X morph */
+  #burger{width:44px;height:44px;flex:none;border:1.5px solid var(--line);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  #burger span{display:block;width:20px;height:2.4px;border-radius:2px;background:var(--blue);transition:transform .3s ease,opacity .2s ease}
+  body.drawer-open #burger span:nth-child(1){transform:translateY(7.4px) rotate(45deg)}
+  body.drawer-open #burger span:nth-child(2){opacity:0;transform:scaleX(.2)}
+  body.drawer-open #burger span:nth-child(3){transform:translateY(-7.4px) rotate(-45deg)}
+  /* Drawer + overlay */
+  #overlay{position:fixed;inset:0;background:rgba(16,35,58,.45);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:40}
+  body.drawer-open #overlay{opacity:1;pointer-events:auto}
+  #drawer{position:fixed;top:0;left:0;bottom:0;width:var(--drawer);max-width:86vw;background:#fff;z-index:41;transform:translateX(-105%);transition:transform .32s cubic-bezier(.32,.72,.24,1);box-shadow:8px 0 34px rgba(11,111,214,.16);display:flex;flex-direction:column;overflow-y:auto}
+  body.drawer-open #drawer{transform:translateX(0)}
+  .drawer-head{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:linear-gradient(180deg,var(--blue2),#fff)}
+  .drawer-head .logo{width:44px;height:44px;border-radius:13px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+  .drawer-head .logo svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .drawer-head .logo img{width:100%;height:100%;object-fit:contain}
+  .drawer-head b{font-size:16px;display:block;line-height:1.2}
+  .drawer-head small{color:var(--mut);font-size:12px}
+  #drawerNav{padding:10px}
+  #drawerNav button{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:14.5px;text-align:left;padding:12px 13px;border-radius:11px;margin:2px 0;transition:background .15s,color .15s}
+  #drawerNav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--mut)}
+  #drawerNav button:hover{background:var(--blue2)}
+  #drawerNav button.on{background:var(--blue);color:#fff}
+  #drawerNav button.on svg{color:#fff}
+  #drawerNav .count{margin-left:auto;font-size:11.5px;font-weight:800;background:var(--blue2);color:var(--blue);border-radius:999px;padding:2px 8px}
+  #drawerNav button.on .count{background:rgba(255,255,255,.25);color:#fff}
+  .drawer-foot{margin-top:auto;padding:14px;border-top:1px solid var(--line)}
+  .drawer-foot .btn{width:100%;justify-content:center}
+  @media(min-width:1024px){
+    #burger{display:none}
+    #overlay{display:none}
+    #drawer{transform:none;box-shadow:none;border-right:1px solid var(--line)}
+    #main{margin-left:var(--drawer);max-width:1060px}
+  }
   #banner{margin:14px 0 4px;border-radius:var(--r);padding:13px 15px;font-size:14px;line-height:1.5;border:1px solid var(--line);background:var(--blue2)}
   #banner.ok{background:#e9f7ef;border-color:#bfe6cf;color:#0b5130}
   #banner.warn{background:#fff6e5;border-color:#f3ddae;color:#6b4500}
-  nav{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav button{flex:none;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-weight:700;border-radius:999px;padding:10px 15px}
-  nav button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  nav button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-  section.tab{display:none;padding-top:8px}
+  section.tab{display:none;padding-top:6px;animation:fadein .22s ease}
   section.tab.on{display:block}
+  @keyframes fadein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .sectitle{font-size:20px;margin:14px 2px 2px}
+  .secsub{color:var(--mut);font-size:13.5px;margin:0 2px 6px;line-height:1.5}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:17px;margin:12px 0;box-shadow:0 4px 16px rgba(11,111,214,.05)}
   .card h2{font-size:16.5px;margin-bottom:4px}
   .card .sub{color:var(--mut);font-size:13.5px;line-height:1.5}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:11px;margin:12px 0}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
-  .stat b{display:block;font-size:27px;color:var(--blue)}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:15px 14px}
+  .stat svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .stat b{display:block;font-size:26px;color:var(--blue);margin-top:5px}
   .stat span{font-size:12.5px;color:var(--mut);font-weight:600}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:560px){.row2{grid-template-columns:1fr}}
-  .item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:10px 0}
+  .item{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:11px;margin:10px 0}
   .item img{width:64px;height:48px;object-fit:cover;border-radius:9px;background:var(--blue2);flex:none}
   .item .thumb{width:64px;height:48px;border-radius:9px;background:var(--blue2);display:flex;align-items:center;justify-content:center;flex:none}
   .item .thumb svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .item .grow{flex:1;min-width:0}
   .item b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .item small{color:var(--mut);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .acts{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+  @media(max-width:560px){.item{flex-wrap:wrap}.item .acts{width:100%;justify-content:flex-start}}
   .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:999px;background:var(--blue2);color:var(--blue);vertical-align:2px;margin-left:6px}
   .tag.live{background:#e9f7ef;color:var(--ok)}
-  .empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14px}
-  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;max-width:92vw;text-align:center;transition:transform .25s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:var(--r);margin:10px 0}
+  .search{margin:12px 0 2px}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;max-width:92vw;text-align:center;transition:transform .25s;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   #toast.show{transform:translateX(-50%)}
   .bar{height:9px;background:var(--blue2);border-radius:99px;overflow:hidden;display:none;margin-top:10px}
   .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
   .hint{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.5}
   .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
   video.preview{width:100%;max-height:240px;border-radius:12px;background:#000;margin-top:10px;display:none}
-  img.preview{max-width:220px;width:100%;border-radius:12px;margin-top:10px;display:none;border:1px solid var(--line)}
+  img.preview{max-width:220px;width:100%;border-radius:12px;margin-top:10px;display:none;border:1px solid var(--line);background:var(--blue2)}
+  .switch{display:flex;align-items:center;gap:12px;margin:14px 0 4px;cursor:pointer}
+  .switch input{display:none}
+  .switch .track{width:52px;height:30px;border-radius:99px;background:var(--blue3);position:relative;transition:background .2s;flex:none}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .2s}
+  .switch input:checked + .track{background:var(--blue)}
+  .switch input:checked + .track::after{left:25px}
+  .switch b{font-size:14.5px}
+  .switch small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -92,153 +138,298 @@
 
 <!-- ============ APP ============ -->
 <div id="app">
+  <div id="overlay" onclick="toggleDrawer(false)"></div>
+  <aside id="drawer" aria-label="Admin sections">
+    <div class="drawer-head">
+      <div class="logo" id="drawerLogo"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+      <div><b id="drawerSiteName">Musa Store</b><small>Admin Panel</small></div>
+    </div>
+    <nav id="drawerNav"></nav>
+    <div class="drawer-foot">
+      <button class="btn" onclick="lockPanel()"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lock Panel</button>
+    </div>
+  </aside>
+
+  <div id="main">
   <header>
-    <div class="logo"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
-    <div><h1>Musa Store Admin</h1><small>Projects, videos, settings and contacts</small></div>
+    <button id="burger" aria-label="Open menu" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+    <div class="logo" id="headLogo"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+    <div><h1 id="headTitle">Dashboard</h1><small id="headSub">Musa Store Admin</small></div>
     <div class="sp"></div>
     <button class="btn small" onclick="lockPanel()"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lock</button>
   </header>
 
   <div id="banner">Connecting to the database...</div>
 
-  <nav id="tabs">
-    <button data-tab="dash" class="on" onclick="showTab('dash')"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Dashboard</button>
-    <button data-tab="projects" onclick="showTab('projects')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>Projects</button>
-    <button data-tab="videos" onclick="showTab('videos')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>Videos</button>
-    <button data-tab="comments" onclick="showTab('comments')"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Comments</button>
-    <button data-tab="settings" onclick="showTab('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>Settings</button>
-  </nav>
-
-  <!-- Dashboard -->
+  <!-- ===== Dashboard ===== -->
   <section class="tab on" id="tab-dash">
     <div class="grid" id="stats"></div>
     <div class="card">
       <h2>Database status</h2>
       <p class="sub" id="dbDetail">Checking...</p>
       <div class="actions">
-        <button class="btn" onclick="refreshAll()"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5"/></svg>Refresh</button>
+        <button class="btn" onclick="refreshAll(true)"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5"/></svg>Refresh</button>
         <button class="btn" id="syncBtn" onclick="syncLocal()"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Push local data to Firestore</button>
       </div>
-      <p class="hint">Use "Push local data" once after the Firestore rules are published, if you added projects or videos while the panel was in local mode. It uploads this device's local projects, videos and settings to Firestore.</p>
+      <p class="hint">Use "Push local data" once after the Firestore rules are published, if you added content while the panel was in local mode. It uploads this device's local projects, videos, categories and settings to Firestore.</p>
+    </div>
+    <div class="card">
+      <h2>Load website data into panel</h2>
+      <p class="sub">Imports everything currently built into the website (data/seed.json) — all projects, videos, categories and settings — into the database, so you can edit or delete every item from this panel. Items with the same ID are overwritten with the website version.</p>
+      <div class="actions">
+        <button class="btn primary" id="importBtn" onclick="importSeed()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Load website data into panel</button>
+      </div>
+      <div class="bar" id="importBar"><i id="importFill"></i></div>
+      <p class="hint" id="importHint"></p>
     </div>
   </section>
 
-  <!-- Projects -->
+  <!-- ===== Website ===== -->
+  <section class="tab" id="tab-website">
+    <h2 class="sectitle">Website</h2>
+    <p class="secsub">Site name, logo and the big hero text on the home page.</p>
+    <div class="card">
+      <label>Site name</label><input id="wSiteName" placeholder="Musa Store">
+      <label>Tagline</label><input id="wTagline" placeholder="WEBSITES THAT SELL">
+      <label>Logo image URL</label>
+      <input id="wLogo" placeholder="images/musa-logo-cut.png or https://..." oninput="previewLogo()">
+      <img class="preview" id="wLogoPreview" alt="Logo preview">
+      <label>Hero small line (eyebrow)</label><input id="wEyebrow" placeholder="FREE DEMO FIRST — PAY ONLY WHEN YOU LOVE IT">
+      <label>Hero heading</label><textarea id="wHeading" rows="2"></textarea>
+      <label>Hero subheading</label><textarea id="wSubheading" rows="3"></textarea>
+      <label>Free demo text</label><input id="wFreeDemo" placeholder="FREE DEMO FIRST">
+      <label>Footer line</label><input id="wFooter" placeholder="Websites · Social Media · Premium Accounts · Courses · SMM">
+      <div class="actions"><button class="btn primary" onclick="saveWebsite()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Website</button></div>
+    </div>
+  </section>
+
+  <!-- ===== Contact & WhatsApp ===== -->
+  <section class="tab" id="tab-contact">
+    <h2 class="sectitle">Contact &amp; WhatsApp</h2>
+    <p class="secsub">Numbers and ready-made WhatsApp messages used across the website.</p>
+    <div class="card">
+      <h2>Contact details</h2>
+      <div class="row2">
+        <div><label>WhatsApp number 1 (main)</label><input id="cWa1" placeholder="0311 4033546"></div>
+        <div><label>WhatsApp number 2</label><input id="cWa2" placeholder="0343 8220191"></div>
+        <div><label>Phone</label><input id="cPhone"></div>
+        <div><label>Email</label><input id="cEmail" type="email"></div>
+      </div>
+      <label>Address</label><input id="cAddress">
+    </div>
+    <div class="card">
+      <h2>Ready WhatsApp messages</h2>
+      <p class="sub">These messages open in WhatsApp when a visitor taps a contact button. In the project message write {name} where the project name should appear. In the category message write {category}.</p>
+      <label>General message</label><textarea id="cMsgGeneral" rows="2"></textarea>
+      <label>Free demo message</label><textarea id="cMsgFreeDemo" rows="2"></textarea>
+      <label>Project message — use {name}</label><textarea id="cMsgProject" rows="2"></textarea>
+      <label>Category message — use {category}</label><textarea id="cMsgCategory" rows="2"></textarea>
+      <div class="actions"><button class="btn primary" onclick="saveContact()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Contact &amp; Messages</button></div>
+    </div>
+  </section>
+
+  <!-- ===== Projects ===== -->
   <section class="tab" id="tab-projects">
+    <h2 class="sectitle">Projects</h2>
+    <p class="secsub">Demo and live projects shown in the portfolio. Use the up / down arrows to change the order.</p>
     <div class="card">
       <h2 id="projFormTitle">Add project</h2>
-      <p class="sub">This project will appear in the portfolio on the public website.</p>
       <input type="hidden" id="pId">
-      <label>Project title</label>
-      <input id="pTitle" placeholder="Example: Royal Chicks Sargodha">
+      <label>Project title</label><input id="pTitle" placeholder="Example: Royal Chicks Sargodha">
       <div class="row2">
-        <div><label>Status</label>
-          <select id="pStatus"><option value="demo">Demo</option><option value="live">Live</option></select></div>
-        <div><label>Category</label>
-          <input id="pCategory" placeholder="Example: restaurant"></div>
+        <div><label>Status</label><select id="pStatus"><option value="demo">Demo</option><option value="live">Live</option></select></div>
+        <div><label>Category</label><input id="pCategory" list="catList" placeholder="Example: restaurant"></div>
       </div>
       <label>Screenshot image URL</label>
-      <input id="pImage" placeholder="https://... or images/name.jpg" oninput="previewImg()">
+      <input id="pImage" placeholder="images/name-1.jpg or https://..." oninput="previewImg()">
       <img class="preview" id="pPreview" alt="Screenshot preview">
-      <label>Website link</label>
-      <input id="pLink" placeholder="https://...">
-      <label>Description</label>
-      <textarea id="pDesc" rows="3" placeholder="Short description of this project"></textarea>
-      <label>Features (one per line)</label>
-      <textarea id="pFeatures" rows="4" placeholder="Online ordering&#10;Admin panel&#10;WhatsApp orders"></textarea>
-      <label>Order number (small number shows first)</label>
-      <input id="pOrder" type="number" value="999">
+      <label>Logo image URL</label><input id="pLogo" placeholder="images/name-logo.jpg">
+      <label>All screenshots (one per line)</label>
+      <textarea id="pShots" rows="4" placeholder="images/name-1.jpg&#10;images/name-2.jpg&#10;images/name-3.jpg"></textarea>
+      <label>Website link</label><input id="pLink" placeholder="https://...">
+      <label>Description</label><textarea id="pDesc" rows="3"></textarea>
+      <label>Features (one per line)</label><textarea id="pFeatures" rows="4"></textarea>
+      <label>Order number (small number shows first)</label><input id="pOrder" type="number" value="999">
       <div class="actions">
         <button class="btn primary" onclick="saveProject()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Project</button>
         <button class="btn" onclick="clearProjectForm()">Clear</button>
       </div>
     </div>
+    <input class="search" id="pSearch" placeholder="Search projects..." oninput="renderProjects()">
     <div id="projectList"></div>
   </section>
 
-  <!-- Videos -->
+  <!-- ===== Videos ===== -->
   <section class="tab" id="tab-videos">
+    <h2 class="sectitle">Videos</h2>
+    <p class="secsub">Upload from your gallery or paste a video URL. Use the up / down arrows to change the order.</p>
     <div class="card">
       <h2 id="vidFormTitle">Add video</h2>
-      <p class="sub">Upload a video from your gallery, or paste a video URL. Both ways work.</p>
       <input type="hidden" id="vId">
-      <label>Video title</label>
-      <input id="vTitle" placeholder="Example: Restaurant website demo">
-      <label>Category</label>
-      <input id="vCategory" placeholder="Example: restaurant">
+      <label>Video title</label><input id="vTitle" placeholder="Example: Restaurant Website Video">
+      <label>Category</label><input id="vCategory" list="catList" placeholder="Example: restaurant">
       <label>Option 1 — Upload from gallery</label>
       <input id="vFile" type="file" accept="video/*" onchange="previewVideo()">
       <video class="preview" id="vPreview" controls playsinline></video>
       <div class="bar" id="upBar"><i id="upFill"></i></div>
       <p class="hint" id="upHint"></p>
-      <label>Option 2 — Video URL</label>
-      <input id="vUrl" placeholder="https://.../video.mp4">
-      <label>Thumbnail image URL (optional)</label>
-      <input id="vThumb" placeholder="https://...">
-      <label>Order number (small number shows first)</label>
-      <input id="vOrder" type="number" value="999">
+      <label>Option 2 — Video URL</label><input id="vUrl" placeholder="https://.../video.mp4">
+      <label>Thumbnail image URL (optional)</label><input id="vThumb" placeholder="https://...">
+      <label>Description</label><textarea id="vDesc" rows="2"></textarea>
+      <label>Order number (small number shows first)</label><input id="vOrder" type="number" value="999">
       <div class="actions">
         <button class="btn primary" id="vidSaveBtn" onclick="saveVideo()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Video</button>
         <button class="btn" onclick="clearVideoForm()">Clear</button>
       </div>
     </div>
+    <input class="search" id="vSearch" placeholder="Search videos..." oninput="renderVideos()">
     <div id="videoList"></div>
   </section>
 
-  <!-- Comments -->
-  <section class="tab" id="tab-comments">
-    <div class="card">
-      <h2>Visitor comments</h2>
-      <p class="sub">Comments visitors leave on videos. Delete any comment that should not stay.</p>
+  <!-- ===== Categories ===== -->
+  <section class="tab" id="tab-categories">
+    <h2 class="sectitle">Categories</h2>
+    <p class="secsub">Business categories shown on the website, each with its video and demo projects.</p>
+    <div class="card" id="catUnavailable" style="display:none">
+      <h2>Categories are not connected yet</h2>
+      <p class="sub">The database layer for categories (getCategories / saveCategory) is not loaded in assets/backend.js yet, so categories cannot be edited from here right now. Everything else in this panel keeps working. Once the backend update is published, this section will start working automatically — just refresh.</p>
     </div>
+    <div id="catEditor">
+      <div class="card">
+        <h2 id="catFormTitle">Add category</h2>
+        <input type="hidden" id="catEditing">
+        <div class="row2">
+          <div><label>Category name</label><input id="catName" placeholder="Example: Restaurant"></div>
+          <div><label>Category ID (small letters, no spaces)</label><input id="catId" placeholder="Example: restaurant"></div>
+        </div>
+        <div class="row2">
+          <div><label>Icon name</label><input id="catIcon" placeholder="Example: restaurant"></div>
+          <div><label>Tag (optional)</label><input id="catTag" placeholder="Example: POPULAR"></div>
+        </div>
+        <label>Video ID or video URL</label><input id="catVideo" placeholder="Example: restaurant or https://.../video.mp4">
+        <label>Demo project IDs (comma separated)</label>
+        <input id="catDemos" placeholder="Example: royal, pizzaviza, foodys">
+        <p class="hint">Project IDs are shown under each project in the Projects section. Leave empty if this category has no demos yet.</p>
+        <label>Order number (small number shows first)</label><input id="catOrder" type="number" value="999">
+        <div class="actions">
+          <button class="btn primary" onclick="saveCategory()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Category</button>
+          <button class="btn" onclick="clearCategoryForm()">Clear</button>
+        </div>
+      </div>
+      <input class="search" id="catSearch" placeholder="Search categories..." oninput="renderCategories()">
+      <div id="categoryList"></div>
+    </div>
+  </section>
+
+  <!-- ===== Services / Courses / Selling Points (generic editors) ===== -->
+  <section class="tab" id="tab-services">
+    <h2 class="sectitle">Services</h2>
+    <p class="secsub">Service cards on the website. Each card has its own WhatsApp button message.</p>
+    <div id="editor-services"></div>
+  </section>
+  <section class="tab" id="tab-courses">
+    <h2 class="sectitle">Courses</h2>
+    <p class="secsub">Course cards on the website.</p>
+    <div id="editor-courses"></div>
+  </section>
+  <section class="tab" id="tab-points">
+    <h2 class="sectitle">Selling Points</h2>
+    <p class="secsub">The "why choose us" points on the website.</p>
+    <div id="editor-sellingPoints"></div>
+  </section>
+
+  <!-- ===== Social Media ===== -->
+  <section class="tab" id="tab-social">
+    <h2 class="sectitle">Social Media</h2>
+    <p class="secsub">Paste the full link of each account. Leave empty to hide it on the website.</p>
+    <div class="card">
+      <h2>Account links</h2>
+      <label>Facebook</label><input id="soFacebook" placeholder="https://www.facebook.com/...">
+      <label>Instagram</label><input id="soInstagram" placeholder="https://www.instagram.com/...">
+      <label>YouTube</label><input id="soYoutube" placeholder="https://www.youtube.com/@...">
+      <label>TikTok</label><input id="soTiktok" placeholder="https://www.tiktok.com/@...">
+      <label>Threads</label><input id="soThreads" placeholder="https://www.threads.net/@...">
+      <label>X (Twitter)</label><input id="soX" placeholder="https://x.com/...">
+      <div class="actions"><button class="btn primary" onclick="saveSocial()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Social Links</button></div>
+    </div>
+    <div class="card">
+      <h2>Social account cards</h2>
+      <p class="sub">Extra account cards with a name and handle, shown in the social section.</p>
+      <input type="hidden" id="saId">
+      <div class="row2">
+        <div><label>Platform</label><input id="saPlatform" placeholder="Example: TikTok"></div>
+        <div><label>Account name</label><input id="saName" placeholder="Example: Musa Store"></div>
+        <div><label>Handle</label><input id="saHandle" placeholder="Example: @musastore"></div>
+        <div><label>Link</label><input id="saUrl" placeholder="https://..."></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="saveSocialAccount()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Account Card</button>
+        <button class="btn" onclick="clearSocialAccountForm()">Clear</button>
+      </div>
+    </div>
+    <div id="socialAccountList"></div>
+  </section>
+
+  <!-- ===== Reseller ===== -->
+  <section class="tab" id="tab-reseller">
+    <h2 class="sectitle">Reseller</h2>
+    <p class="secsub">The reseller banner / button on the website.</p>
+    <div class="card">
+      <label>Reseller link (URL)</label><input id="rUrl" placeholder="https://...">
+      <label>Title</label><input id="rTitle" placeholder="Example: Become a Reseller">
+      <label>Text</label><textarea id="rText" rows="3"></textarea>
+      <label>Button text</label><input id="rButton" placeholder="Example: Reseller Login">
+      <div class="actions"><button class="btn primary" onclick="saveReseller()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Reseller</button></div>
+    </div>
+  </section>
+
+  <!-- ===== Comments ===== -->
+  <section class="tab" id="tab-comments">
+    <h2 class="sectitle">Comments</h2>
+    <p class="secsub">Comments visitors leave on videos. Delete any comment that should not stay.</p>
     <div id="commentList"></div>
   </section>
 
-  <!-- Settings -->
-  <section class="tab" id="tab-settings">
+  <!-- ===== Numbers & Settings ===== -->
+  <section class="tab" id="tab-numbers">
+    <h2 class="sectitle">Numbers &amp; Settings</h2>
+    <p class="secsub">The numbers dashboard on the website, plus services and courses intro text.</p>
+    <div class="card">
+      <h2>Project numbers</h2>
+      <label class="switch">
+        <input type="checkbox" id="nAuto" onchange="toggleAuto()">
+        <span class="track"></span>
+        <span><b>Automatic counting</b><small>ON: total / demo / live numbers count themselves from your Projects. OFF: use the manual numbers below.</small></span>
+      </label>
+      <div class="row2">
+        <div><label>Total projects (manual, empty = automatic)</label><input id="nTotal" type="number" min="0"></div>
+        <div><label>Demo projects (manual, empty = automatic)</label><input id="nDemo" type="number" min="0"></div>
+        <div><label>Live projects (manual, empty = automatic)</label><input id="nLive" type="number" min="0"></div>
+        <div><label>Free demo label</label><input id="nFreeLabel" placeholder="FREE"></div>
+      </div>
+      <p class="hint" id="nAutoHint"></p>
+    </div>
     <div class="card">
       <h2>Dashboard numbers</h2>
-      <p class="sub">These numbers show on the public website dashboard.</p>
       <div class="row2">
-        <div><label>Websites delivered</label><input id="sWebsites" type="number"></div>
-        <div><label>Business categories</label><input id="sCategories" type="number"></div>
-        <div><label>Happy clients</label><input id="sClients" type="number"></div>
-        <div><label>Videos</label><input id="sVideos" type="number"></div>
-        <div><label>Support (text)</label><input id="sSupport" placeholder="24/7"></div>
+        <div><label>Websites delivered</label><input id="nWebsites" type="number"></div>
+        <div><label>Business categories</label><input id="nCategories" type="number"></div>
+        <div><label>Happy clients</label><input id="nClients" type="number"></div>
+        <div><label>Videos</label><input id="nVideos" type="number"></div>
+        <div><label>Support (text)</label><input id="nSupport" placeholder="24/7"></div>
       </div>
     </div>
     <div class="card">
-      <h2>Services and courses text</h2>
-      <label>Services text</label>
-      <textarea id="sServices" rows="4" placeholder="Write about your services..."></textarea>
-      <label>Courses text</label>
-      <textarea id="sCourses" rows="4" placeholder="Write about your courses..."></textarea>
-    </div>
-    <div class="card">
-      <h2>Social accounts</h2>
-      <p class="sub">Paste the full link of each account. Leave empty to hide it.</p>
-      <label>TikTok</label><input id="sTiktok" placeholder="https://www.tiktok.com/@...">
-      <label>YouTube</label><input id="sYoutube" placeholder="https://www.youtube.com/@...">
-      <label>Facebook</label><input id="sFacebook" placeholder="https://www.facebook.com/...">
-      <label>Instagram</label><input id="sInstagram" placeholder="https://www.instagram.com/...">
-      <label>Threads</label><input id="sThreads" placeholder="https://www.threads.net/@...">
-    </div>
-    <div class="card">
-      <h2>Contact numbers</h2>
-      <div class="row2">
-        <div><label>WhatsApp number 1</label><input id="sWa1" placeholder="03XX XXXXXXX"></div>
-        <div><label>WhatsApp number 2</label><input id="sWa2" placeholder="03XX XXXXXXX"></div>
-        <div><label>Phone</label><input id="sPhone"></div>
-        <div><label>Email</label><input id="sEmail" type="email"></div>
-      </div>
-      <label>Address</label><input id="sAddress">
-      <div class="actions">
-        <button class="btn primary" onclick="saveSettings()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save All Settings</button>
-      </div>
+      <h2>Services and courses intro text</h2>
+      <label>Services text</label><textarea id="nServicesText" rows="4"></textarea>
+      <label>Courses text</label><textarea id="nCoursesText" rows="4"></textarea>
+      <div class="actions"><button class="btn primary" onclick="saveNumbers()"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Save Numbers &amp; Settings</button></div>
     </div>
   </section>
-</div>
+  </div><!-- /main -->
+</div><!-- /app -->
 
+<datalist id="catList"></datalist>
 <div id="toast"></div>
 
 <script src="assets/backend.js"></script>
@@ -254,17 +445,30 @@ var PIN_HASH = '2312a043f196ee241c10e654959991ed7b7de7e4125e37d9cd3fe15ef5b772cc
 var AUTH_EMAIL = 'admin@musastorereseller.local';
 var AUTH_PRE = 'MSR-Admin-', AUTH_POST = '-ZaibReseller2026!';
 
-var projects = [], videos = [], settings = null;
+var projects = [], videos = [], categories = null, settings = null, counts = {};
 function $(id) { return document.getElementById(id); }
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
+function lines(v) { return String(v || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
+function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'item'; }
+function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function hasCats() {
+  return typeof MusaDB.getCategories === 'function' &&
+         typeof MusaDB.saveCategory === 'function' &&
+         typeof MusaDB.deleteCategory === 'function';
+}
 var toastTimer = null;
 function toast(msg) {
   var t = $('toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3400);
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3600);
+}
+function modeToast(label, res) {
+  toast(label + (res && res.mode === 'firestore'
+    ? ' saved to Firestore (live on the website).'
+    : ' saved on this device only (local mode). Publish the rules, then push local data.'));
 }
 function sha256Hex(text) {
   return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
@@ -274,6 +478,151 @@ function sha256Hex(text) {
   });
 }
 
+/* ---------- settings shape ---------- */
+function ensureSettings(s) {
+  s = (s && typeof s === 'object') ? s : {};
+  s.siteName = s.siteName || ''; s.tagline = s.tagline || ''; s.logo = s.logo || '';
+  s.hero = s.hero || {};
+  s.hero.eyebrow = s.hero.eyebrow || s.hero.pill || '';
+  s.hero.heading = s.hero.heading || '';
+  s.hero.subheading = s.hero.subheading || '';
+  s.hero.freeDemoText = s.hero.freeDemoText || '';
+  var d = s.dashboard || {};
+  s.dashboard = {
+    auto: d.auto !== false,
+    totalOverride: (d.totalOverride == null ? null : d.totalOverride),
+    demoOverride: (d.demoOverride == null ? null : d.demoOverride),
+    liveOverride: (d.liveOverride == null ? null : d.liveOverride),
+    freeDemoLabel: d.freeDemoLabel || 'FREE',
+    websites: d.websites, categories: d.categories, clients: d.clients,
+    videos: d.videos, support: d.support || '24/7'
+  };
+  s.contacts = s.contacts || {};
+  s.readyMessages = s.readyMessages || {};
+  s.social = s.social || {};
+  if (!Array.isArray(s.socialAccounts)) s.socialAccounts = [];
+  ['services', 'courses', 'sellingPoints'].forEach(function (k) {
+    if (!Array.isArray(s[k])) s[k] = [];
+  });
+  s.reseller = s.reseller || {};
+  s.footerLine = s.footerLine || '';
+  s.servicesText = s.servicesText || '';
+  s.coursesText = s.coursesText || '';
+  return s;
+}
+/* Load the full current settings, mutate only our fields,
+   save the whole object back — other keys are never deleted. */
+function saveSettingsMutate(mutator, label) {
+  return MusaDB.getSettings().catch(function () { return settings; }).then(function (raw) {
+    /* If the backend dropped a list key entirely (older backend),
+       keep the panel's copy instead of wiping it on save. */
+    var missing = {};
+    ['services', 'courses', 'sellingPoints', 'socialAccounts'].forEach(function (k) {
+      if (!raw || !Array.isArray(raw[k])) missing[k] = true;
+    });
+    var cur = ensureSettings(raw);
+    if (settings) {
+      Object.keys(missing).forEach(function (k) {
+        if (settings[k] && settings[k].length) cur[k] = settings[k];
+      });
+    }
+    mutator(cur);
+    return MusaDB.saveSettings(cur).then(function (res) {
+      settings = cur;
+      modeToast(label, res);
+      renderListEditors(); renderSocialAccounts(); renderDrawerCounts(); applyBranding();
+      return res;
+    });
+  }).catch(function (e) {
+    toast('Save failed: ' + ((e && (e.code || e.message)) || e));
+  });
+}
+
+/* ---------- drawer / navigation ---------- */
+var ICONS = {
+  dash: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>',
+  contact: '<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+  projects: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',
+  videos: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+  categories: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  services: '<path d="M14.5 6.5a4 4 0 0 0-5.6 5L3 17.4V21h3.6l5.9-5.9a4 4 0 0 0 5-5.6l-2.8 2.8-2.4-.6-.6-2.4z"/>',
+  courses: '<path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/>',
+  points: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/>',
+  social: '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/>',
+  reseller: '<path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M15.5 4.1a3.5 3.5 0 0 1 0 6.8"/>',
+  comments: '<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/>',
+  numbers: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/>',
+  up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+  down: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  heart: '<path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/>',
+  save: '<path d="M6 3h12v18l-6-4-6 4z"/>'
+};
+function icon(name) { return '<svg viewBox="0 0 24 24">' + (ICONS[name] || '') + '</svg>'; }
+var SECTIONS = [
+  ['dash', 'Dashboard'], ['website', 'Website'], ['contact', 'Contact & WhatsApp'],
+  ['projects', 'Projects'], ['videos', 'Videos'], ['categories', 'Categories'],
+  ['services', 'Services'], ['courses', 'Courses'], ['points', 'Selling Points'],
+  ['social', 'Social Media'], ['reseller', 'Reseller'], ['comments', 'Comments'],
+  ['numbers', 'Numbers / Settings']
+];
+var currentTab = 'dash';
+function buildDrawer() {
+  $('drawerNav').innerHTML = SECTIONS.map(function (s) {
+    return '<button data-tab="' + s[0] + '" onclick="showTab(\'' + s[0] + '\')">' +
+      icon(s[0]) + esc(s[1]) + '<span class="count" id="count-' + s[0] + '" style="display:none"></span></button>';
+  }).join('');
+}
+function renderDrawerCounts() {
+  var map = {
+    projects: projects.length, videos: videos.length,
+    categories: categories ? categories.length : null,
+    services: settings ? settings.services.length : null,
+    courses: settings ? settings.courses.length : null,
+    points: settings ? settings.sellingPoints.length : null,
+    comments: counts.comments
+  };
+  Object.keys(map).forEach(function (k) {
+    var el = $('count-' + k); if (!el) return;
+    if (map[k] == null) { el.style.display = 'none'; }
+    else { el.style.display = ''; el.textContent = map[k]; }
+  });
+}
+function toggleDrawer(force) {
+  var open = typeof force === 'boolean' ? force : !document.body.classList.contains('drawer-open');
+  document.body.classList.toggle('drawer-open', open);
+  $('burger').setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+function showTab(name) {
+  currentTab = name;
+  document.querySelectorAll('#drawerNav button').forEach(function (b) {
+    b.classList.toggle('on', b.getAttribute('data-tab') === name);
+  });
+  document.querySelectorAll('section.tab').forEach(function (sec) {
+    sec.classList.toggle('on', sec.id === 'tab-' + name);
+  });
+  var label = SECTIONS.filter(function (s) { return s[0] === name; })[0];
+  $('headTitle').textContent = label ? label[1] : 'Admin';
+  toggleDrawer(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') toggleDrawer(false);
+});
+function applyBranding() {
+  if (!settings) return;
+  var name = settings.siteName || 'Musa Store';
+  $('drawerSiteName').textContent = name;
+  $('headSub').textContent = name + ' Admin';
+  if (settings.logo) {
+    var img = '<img src="' + esc(settings.logo) + '" alt="">';
+    $('drawerLogo').innerHTML = img;
+    $('headLogo').innerHTML = img;
+  }
+}
+
+/* ---------- PIN gate / session ---------- */
 function tryPin() {
   var pin = $('pinInput').value.trim();
   if (!pin) { $('gateErr').textContent = 'Enter the PIN first.'; return; }
@@ -296,6 +645,7 @@ $('pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') 
 function openPanel(pin) {
   $('gate').style.display = 'none';
   $('app').style.display = 'block';
+  buildDrawer(); showTab('dash'); buildListEditors();
   setBanner('warn', 'PIN accepted. Signing in to Firebase and loading data...');
   MusaDB.init().then(function () {
     if (pin) {
@@ -306,7 +656,7 @@ function openPanel(pin) {
         });
     }
     return null;
-  }).then(function () { return refreshAll(); });
+  }).then(function () { return refreshAll(true); });
 }
 function lockPanel() {
   try { sessionStorage.removeItem('musa_admin_ok'); } catch (e) {}
@@ -323,7 +673,7 @@ function showStatus() {
       'Changes you save here go to the database and show on the public website.');
   } else if (s.online) {
     setBanner('warn', '<b>Connected, but admin sign-in did not complete.</b> ' +
-      'Reading works; saving projects, videos or settings may be blocked by the database rules. ' +
+      'Reading works; saving may be blocked by the database rules. ' +
       'Lock the panel and unlock again with the PIN.');
   } else {
     setBanner('warn', '<b>Local mode.</b> Firestore is not reachable yet (' + esc(s.reason || 'unknown') + '). ' +
@@ -336,53 +686,124 @@ function showStatus() {
     (s.reason ? ' &middot; reason: ' + esc(s.reason) : '') +
     '<br>Firebase project: ' + esc(MusaDB.config.projectId) +
     '<br>Admin sign-in: ' + (s.user ? esc(s.user) : 'not signed in') +
-    '<br>Storage bucket: ' + esc(MusaDB.config.storageBucket);
+    '<br>Storage bucket: ' + esc(MusaDB.config.storageBucket) +
+    '<br>Categories backend: ' + (hasCats() ? 'connected' : 'not loaded yet (categories section is paused)');
 }
 
-function showTab(name) {
-  document.querySelectorAll('#tabs button').forEach(function (b) {
-    b.classList.toggle('on', b.getAttribute('data-tab') === name);
+/* ---------- load everything ---------- */
+function preserveFields(prev, loaded, fields) {
+  if (!prev || !prev.length) return loaded;
+  var byId = {};
+  prev.forEach(function (x) { byId[x.id] = x; });
+  loaded.forEach(function (x) {
+    var p = byId[x.id]; if (!p) return;
+    fields.forEach(function (f) {
+      if (x[f] === undefined && p[f] !== undefined) x[f] = p[f];
+    });
   });
-  document.querySelectorAll('section.tab').forEach(function (sec) {
-    sec.classList.toggle('on', sec.id === 'tab-' + name);
-  });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return loaded;
 }
-
-function refreshAll() {
+function refreshAll(refillForms) {
   return MusaDB.init(true).then(function () {
     showStatus();
     return Promise.all([
-      MusaDB.getProjects(), MusaDB.getVideos(), MusaDB.getSettings(),
-      MusaDB.adminCounts(), MusaDB.getAllComments()
+      MusaDB.getProjects().catch(function () { return []; }),
+      MusaDB.getVideos().catch(function () { return []; }),
+      MusaDB.getSettings().catch(function () { return settings; }),
+      (typeof MusaDB.adminCounts === 'function' ? MusaDB.adminCounts() : Promise.resolve({})).catch(function () { return {}; }),
+      MusaDB.getAllComments().catch(function () { return []; }),
+      hasCats() ? MusaDB.getCategories().catch(function () { return []; }) : Promise.resolve(null)
     ]);
   }).then(function (r) {
-    projects = r[0]; videos = r[1]; settings = r[2];
-    renderStats(r[3]); renderProjects(); renderVideos(); renderComments(r[4]); fillSettings();
+    projects = preserveFields(projects, r[0] || [], ['logo', 'screenshots']);
+    videos = preserveFields(videos, r[1] || [], ['description', 'type', 'src']);
+    var prevSettings = settings;
+    var raw = r[2] || {};
+    settings = ensureSettings(raw);
+    if (prevSettings) {
+      ['services', 'courses', 'sellingPoints', 'socialAccounts'].forEach(function (k) {
+        if (!Array.isArray(raw[k]) && prevSettings[k] && prevSettings[k].length) settings[k] = prevSettings[k];
+      });
+    }
+    counts = r[3] || {};
+    categories = r[5];
+    renderStats(); renderProjects(); renderVideos(); renderCategories();
+    renderComments(r[4]); renderListEditors(); renderSocialAccounts();
+    renderDrawerCounts(); applyBranding(); fillCatDatalist();
+    if (refillForms) fillSettingsForms();
     showStatus();
   }).catch(function (e) {
-    toast('Load failed: ' + (e && (e.code || e.message) || e));
+    toast('Load failed: ' + ((e && (e.code || e.message)) || e));
   });
 }
-function renderStats(c) {
-  var labels = [['projects', 'Projects'], ['videos', 'Videos'], ['guests', 'Visitors (guests)'],
-    ['likes', 'Likes'], ['comments', 'Comments'], ['saves', 'Saved videos']];
-  $('stats').innerHTML = labels.map(function (pair) {
-    var v = c[pair[0]];
-    return '<div class="stat"><b>' + (v == null ? '—' : v) + '</b><span>' + pair[1] +
-      (c.mode === 'local' ? ' (this device)' : '') + '</span></div>';
+function fillCatDatalist() {
+  var ids = {};
+  (categories || []).forEach(function (c) { ids[c.id] = 1; });
+  projects.forEach(function (p) { if (p.category) ids[p.category] = 1; });
+  videos.forEach(function (v) { if (v.category) ids[v.category] = 1; });
+  $('catList').innerHTML = Object.keys(ids).sort().map(function (id) {
+    return '<option value="' + esc(id) + '">';
+  }).join('');
+}
+function renderStats() {
+  var demo = projects.filter(function (p) { return p.status !== 'live'; }).length;
+  var live = projects.filter(function (p) { return p.status === 'live'; }).length;
+  var local = counts.mode === 'local' ? ' (this device)' : '';
+  var cards = [
+    ['projects', projects.length, 'Projects total'],
+    ['projects', demo, 'Demo projects'],
+    ['projects', live, 'Live projects'],
+    ['videos', videos.length, 'Videos'],
+    ['categories', counts.categories != null ? counts.categories : (categories ? categories.length : null), 'Categories'],
+    ['eye', counts.guests, 'Visitors (guests)' + local],
+    ['heart', counts.likes, 'Likes' + local],
+    ['comments', counts.comments, 'Comments' + local],
+    ['save', counts.saves, 'Saved videos' + local]
+  ];
+  $('stats').innerHTML = cards.map(function (c) {
+    return '<div class="stat">' + icon(c[0]) + '<b>' + (c[1] == null ? '—' : c[1]) +
+      '</b><span>' + esc(c[2]) + '</span></div>';
   }).join('');
 }
 function syncLocal() {
   var btn = $('syncBtn'); btn.disabled = true;
   MusaDB.syncLocalToFirestore().then(function (pushed) {
     toast('Pushed to Firestore: ' + (pushed.projects || 0) + ' projects, ' +
-      (pushed.videos || 0) + ' videos' + (pushed.settings ? ', settings' : '') + '.');
-    btn.disabled = false; return refreshAll();
+      (pushed.videos || 0) + ' videos' +
+      (pushed.categories != null ? ', ' + pushed.categories + ' categories' : '') +
+      (pushed.settings ? ', settings' : '') + '.');
+    btn.disabled = false; return refreshAll(false);
   }).catch(function (e) {
     btn.disabled = false;
-    toast('Push failed: ' + (e && (e.code || e.message) || e));
+    toast('Push failed: ' + ((e && (e.code || e.message)) || e));
   });
+}
+
+/* ---------- order up/down (projects, videos, categories) ---------- */
+function moveItem(list, id, dir, saveFn, label) {
+  var idx = -1;
+  list.forEach(function (x, i) { if (x.id === id) idx = i; });
+  var j = idx + dir;
+  if (idx < 0 || j < 0 || j >= list.length) return;
+  /* renumber cleanly, then swap positions */
+  var ordered = list.slice();
+  var tmp = ordered[idx]; ordered[idx] = ordered[j]; ordered[j] = tmp;
+  var jobs = [];
+  ordered.forEach(function (x, i) {
+    if (x.order !== i) { x.order = i; jobs.push(saveFn(x)); }
+  });
+  Promise.all(jobs).then(function (results) {
+    var mode = results.length && results[0] && results[0].mode;
+    toast(label + ' order updated' + (mode === 'firestore' ? ' in Firestore (live).' : ' on this device (local mode).'));
+    return refreshAll(false);
+  }).catch(function (e) { toast('Order update failed: ' + ((e && (e.code || e.message)) || e)); });
+}
+function orderButtons(kind, id) {
+  return '<button class="btn small icon" title="Move up" onclick="move' + kind + '(this.dataset.id,-1)" data-id="' + esc(id) + '">' + icon('up') + '</button>' +
+         '<button class="btn small icon" title="Move down" onclick="move' + kind + '(this.dataset.id,1)" data-id="' + esc(id) + '">' + icon('down') + '</button>';
+}
+function findById(list, id) {
+  return (list || []).filter(function (x) { return x.id === id; })[0] || null;
 }
 
 /* ---------- Projects ---------- */
@@ -391,62 +812,77 @@ function previewImg() {
   if (v) { img.src = v; img.style.display = 'block'; } else img.style.display = 'none';
 }
 function renderProjects() {
+  var q = ($('pSearch').value || '').toLowerCase();
+  var list = projects.filter(function (p) {
+    return !q || (p.title + ' ' + p.category + ' ' + p.id).toLowerCase().indexOf(q) >= 0;
+  });
   var box = $('projectList');
-  if (!projects.length) { box.innerHTML = '<div class="empty">No projects yet. Add the first project above.</div>'; return; }
-  box.innerHTML = projects.map(function (p, i) {
+  if (!list.length) { box.innerHTML = '<div class="empty">' + (projects.length ? 'No project matches your search.' : 'No projects yet. Add the first project above, or load the website data from the Dashboard.') + '</div>'; return; }
+  box.innerHTML = list.map(function (p) {
     return '<div class="item">' +
-      (p.image ? '<img src="' + esc(p.image) + '" alt="">'
-               : '<div class="thumb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></div>') +
-      '<div class="grow"><b>' + esc(p.title) +
-      '<span class="tag' + (p.status === 'live' ? ' live' : '') + '">' + esc(p.status.toUpperCase()) + '</span></b>' +
-      '<small>' + esc(p.category || 'no category') + (p.link ? ' &middot; ' + esc(p.link) : '') + '</small></div>' +
-      '<button class="btn small" onclick="editProject(' + i + ')">Edit</button>' +
-      '<button class="btn small danger" onclick="removeProject(' + i + ')">Delete</button></div>';
+      (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">'
+               : '<div class="thumb">' + icon('projects') + '</div>') +
+      '<div class="grow"><b>' + esc(p.title || p.name) +
+      '<span class="tag' + (p.status === 'live' ? ' live' : '') + '">' + esc((p.status || 'demo').toUpperCase()) + '</span></b>' +
+      '<small>ID: ' + esc(p.id) + ' &middot; ' + esc(p.category || 'no category') +
+      (p.link ? ' &middot; ' + esc(p.link) : '') + '</small></div>' +
+      '<div class="acts">' + orderButtons('Project', p.id) +
+      '<button class="btn small" onclick="editProject(this.dataset.id)" data-id="' + esc(p.id) + '">Edit</button>' +
+      '<button class="btn small danger" onclick="removeProject(this.dataset.id)" data-id="' + esc(p.id) + '">Delete</button></div></div>';
   }).join('');
 }
-function editProject(i) {
-  var p = projects[i]; if (!p) return;
-  $('pId').value = p.id; $('pTitle').value = p.title; $('pStatus').value = p.status;
+function editProject(id) {
+  var p = findById(projects, id); if (!p) return;
+  $('pId').value = p.id; $('pTitle').value = p.title || p.name || '';
+  $('pStatus').value = p.status === 'live' ? 'live' : 'demo';
   $('pCategory').value = p.category || ''; $('pImage').value = p.image || '';
+  $('pLogo').value = p.logo || '';
+  $('pShots').value = (p.screenshots || []).join('\n');
   $('pLink').value = p.link || ''; $('pDesc').value = p.description || '';
-  $('pFeatures').value = (p.features || []).join('\n'); $('pOrder').value = p.order;
+  $('pFeatures').value = (p.features || []).join('\n');
+  $('pOrder').value = p.order != null ? p.order : 999;
   $('projFormTitle').textContent = 'Edit project';
   previewImg(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function clearProjectForm() {
-  ['pId', 'pTitle', 'pCategory', 'pImage', 'pLink', 'pDesc', 'pFeatures'].forEach(function (id) { $(id).value = ''; });
+  ['pId', 'pTitle', 'pCategory', 'pImage', 'pLogo', 'pShots', 'pLink', 'pDesc', 'pFeatures']
+    .forEach(function (id) { $(id).value = ''; });
   $('pStatus').value = 'demo'; $('pOrder').value = 999;
   $('projFormTitle').textContent = 'Add project'; previewImg();
 }
 function saveProject() {
   var title = $('pTitle').value.trim();
   if (!title) { toast('Project title is required.'); return; }
-  var data = {
+  var existing = findById(projects, $('pId').value) || {};
+  var data = Object.assign({}, existing, {
     id: $('pId').value || undefined,
-    title: title,
+    title: title, name: title,
     status: $('pStatus').value,
     category: $('pCategory').value.trim(),
     image: $('pImage').value.trim(),
+    logo: $('pLogo').value.trim(),
+    screenshots: lines($('pShots').value),
     link: $('pLink').value.trim(),
     description: $('pDesc').value.trim(),
-    features: $('pFeatures').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
-    order: Number($('pOrder').value) || 999
-  };
-  var existing = projects.filter(function (p) { return p.id === data.id; })[0];
-  if (existing) data.createdAt = existing.createdAt;
+    features: lines($('pFeatures').value),
+    order: Number($('pOrder').value) || 0
+  });
+  if (!data.screenshots.length && data.image) data.screenshots = [data.image];
   MusaDB.saveProject(data).then(function (res) {
-    toast(res.mode === 'firestore' ? 'Project saved to Firestore.' :
-      'Project saved on this device only (local mode). Publish the rules, then push local data.');
-    clearProjectForm(); return refreshAll();
+    modeToast('Project', res);
+    clearProjectForm(); return refreshAll(false);
+  }).catch(function (e) { toast('Save failed: ' + ((e && (e.code || e.message)) || e)); });
+}
+function removeProject(id) {
+  var p = findById(projects, id); if (!p) return;
+  if (!confirm('Delete project "' + (p.title || p.name) + '"?')) return;
+  MusaDB.deleteProject(p.id).then(function (res) {
+    toast(res.mode === 'firestore' ? 'Project deleted from Firestore.' : 'Project deleted on this device (local mode).');
+    return refreshAll(false);
   });
 }
-function removeProject(i) {
-  var p = projects[i]; if (!p) return;
-  if (!confirm('Delete project "' + p.title + '"?')) return;
-  MusaDB.deleteProject(p.id).then(function (res) {
-    toast(res.mode === 'firestore' ? 'Project deleted.' : 'Project deleted on this device (local mode).');
-    return refreshAll();
-  });
+function moveProject(id, dir) {
+  moveItem(projects, id, dir, function (p) { return MusaDB.saveProject(p); }, 'Project');
 }
 
 /* ---------- Videos ---------- */
@@ -456,28 +892,37 @@ function previewVideo() {
   else { v.removeAttribute('src'); v.style.display = 'none'; }
 }
 function renderVideos() {
+  var q = ($('vSearch').value || '').toLowerCase();
+  var list = videos.filter(function (v) {
+    return !q || (v.title + ' ' + v.category + ' ' + v.id).toLowerCase().indexOf(q) >= 0;
+  });
   var box = $('videoList');
-  if (!videos.length) { box.innerHTML = '<div class="empty">No videos yet. Add the first video above.</div>'; return; }
-  box.innerHTML = videos.map(function (v, i) {
+  if (!list.length) { box.innerHTML = '<div class="empty">' + (videos.length ? 'No video matches your search.' : 'No videos yet. Add the first video above, or load the website data from the Dashboard.') + '</div>'; return; }
+  box.innerHTML = list.map(function (v) {
     return '<div class="item">' +
-      (v.thumb ? '<img src="' + esc(v.thumb) + '" alt="">'
-               : '<div class="thumb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></div>') +
+      (v.thumb ? '<img src="' + esc(v.thumb) + '" alt="" loading="lazy">'
+               : '<div class="thumb">' + icon('videos') + '</div>') +
       '<div class="grow"><b>' + esc(v.title || 'Untitled video') + '</b>' +
-      '<small>' + esc(v.category || 'no category') + (v.url ? ' &middot; ' + esc(v.url) : '') + '</small></div>' +
-      '<button class="btn small" onclick="editVideo(' + i + ')">Edit</button>' +
-      '<button class="btn small danger" onclick="removeVideo(' + i + ')">Delete</button></div>';
+      '<small>ID: ' + esc(v.id) + ' &middot; ' + esc(v.category || 'no category') +
+      ((v.url || v.src) ? ' &middot; ' + esc(v.url || v.src) : '') + '</small></div>' +
+      '<div class="acts">' + orderButtons('Video', v.id) +
+      '<button class="btn small" onclick="editVideo(this.dataset.id)" data-id="' + esc(v.id) + '">Edit</button>' +
+      '<button class="btn small danger" onclick="removeVideo(this.dataset.id)" data-id="' + esc(v.id) + '">Delete</button></div></div>';
   }).join('');
 }
-function editVideo(i) {
-  var v = videos[i]; if (!v) return;
-  $('vId').value = v.id; $('vTitle').value = v.title; $('vCategory').value = v.category || '';
-  $('vUrl').value = v.url || ''; $('vThumb').value = v.thumb || ''; $('vOrder').value = v.order;
+function editVideo(id) {
+  var v = findById(videos, id); if (!v) return;
+  $('vId').value = v.id; $('vTitle').value = v.title || '';
+  $('vCategory').value = v.category || '';
+  $('vUrl').value = v.url || v.src || ''; $('vThumb').value = v.thumb || '';
+  $('vDesc').value = v.description || '';
+  $('vOrder').value = v.order != null ? v.order : 999;
   $('vFile').value = ''; previewVideo();
   $('vidFormTitle').textContent = 'Edit video';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function clearVideoForm() {
-  ['vId', 'vTitle', 'vCategory', 'vUrl', 'vThumb'].forEach(function (id) { $(id).value = ''; });
+  ['vId', 'vTitle', 'vCategory', 'vUrl', 'vThumb', 'vDesc'].forEach(function (id) { $(id).value = ''; });
   $('vFile').value = ''; $('vOrder').value = 999;
   $('upBar').style.display = 'none'; $('upHint').textContent = '';
   $('vidFormTitle').textContent = 'Add video'; previewVideo();
@@ -491,21 +936,23 @@ function saveVideo() {
   var btn = $('vidSaveBtn'); btn.disabled = true;
 
   function finish(finalUrl) {
-    var data = {
+    var existing = findById(videos, $('vId').value) || {};
+    var data = Object.assign({}, existing, {
       id: $('vId').value || undefined,
       title: title,
       category: $('vCategory').value.trim(),
-      url: finalUrl,
+      url: finalUrl, src: finalUrl,
       thumb: $('vThumb').value.trim(),
-      order: Number($('vOrder').value) || 999
-    };
-    var existing = videos.filter(function (v) { return v.id === data.id; })[0];
-    if (existing) data.createdAt = existing.createdAt;
+      description: $('vDesc').value.trim(),
+      order: Number($('vOrder').value) || 0
+    });
     return MusaDB.saveVideo(data).then(function (res) {
       btn.disabled = false;
-      toast(res.mode === 'firestore' ? 'Video saved to Firestore.' :
-        'Video saved on this device only (local mode). Publish the rules, then push local data.');
-      clearVideoForm(); return refreshAll();
+      modeToast('Video', res);
+      clearVideoForm(); return refreshAll(false);
+    }).catch(function (e) {
+      btn.disabled = false;
+      toast('Save failed: ' + ((e && (e.code || e.message)) || e));
     });
   }
 
@@ -528,13 +975,96 @@ function saveVideo() {
     toast('Upload failed: ' + code + '. Use the video URL option.');
   });
 }
-function removeVideo(i) {
-  var v = videos[i]; if (!v) return;
+function removeVideo(id) {
+  var v = findById(videos, id); if (!v) return;
   if (!confirm('Delete video "' + (v.title || 'Untitled') + '"?')) return;
   MusaDB.deleteVideo(v.id).then(function (res) {
-    toast(res.mode === 'firestore' ? 'Video deleted.' : 'Video deleted on this device (local mode).');
-    return refreshAll();
+    toast(res.mode === 'firestore' ? 'Video deleted from Firestore.' : 'Video deleted on this device (local mode).');
+    return refreshAll(false);
   });
+}
+function moveVideo(id, dir) {
+  moveItem(videos, id, dir, function (v) { return MusaDB.saveVideo(v); }, 'Video');
+}
+
+/* ---------- Categories (guarded: backend may not have it yet) ---------- */
+function renderCategories() {
+  var available = hasCats() && categories !== null;
+  $('catUnavailable').style.display = available ? 'none' : 'block';
+  $('catEditor').style.display = available ? 'block' : 'none';
+  if (!available) return;
+  var q = ($('catSearch').value || '').toLowerCase();
+  var list = categories.filter(function (c) {
+    return !q || ((c.name || '') + ' ' + c.id).toLowerCase().indexOf(q) >= 0;
+  });
+  var box = $('categoryList');
+  if (!list.length) { box.innerHTML = '<div class="empty">' + (categories.length ? 'No category matches your search.' : 'No categories yet. Add the first category above, or load the website data from the Dashboard.') + '</div>'; return; }
+  box.innerHTML = list.map(function (c) {
+    var demos = Array.isArray(c.demos) ? c.demos.length : 0;
+    return '<div class="item"><div class="thumb">' + icon('categories') + '</div>' +
+      '<div class="grow"><b>' + esc(c.name || c.id) +
+      (c.tag ? '<span class="tag">' + esc(c.tag) + '</span>' : '') + '</b>' +
+      '<small>ID: ' + esc(c.id) + ' &middot; icon: ' + esc(c.icon || '-') +
+      ' &middot; ' + demos + ' demo' + (demos === 1 ? '' : 's') +
+      (c.video ? ' &middot; video: ' + esc(c.video) : '') + '</small></div>' +
+      '<div class="acts">' + orderButtons('Category', c.id) +
+      '<button class="btn small" onclick="editCategory(this.dataset.id)" data-id="' + esc(c.id) + '">Edit</button>' +
+      '<button class="btn small danger" onclick="removeCategory(this.dataset.id)" data-id="' + esc(c.id) + '">Delete</button></div></div>';
+  }).join('');
+}
+function editCategory(id) {
+  var c = findById(categories, id); if (!c) return;
+  $('catEditing').value = c.id;
+  $('catName').value = c.name || ''; $('catId').value = c.id;
+  $('catId').readOnly = true;
+  $('catIcon').value = c.icon || ''; $('catTag').value = c.tag || '';
+  $('catVideo').value = c.video || '';
+  $('catDemos').value = (c.demos || []).join(', ');
+  $('catOrder').value = c.order != null ? c.order : 999;
+  $('catFormTitle').textContent = 'Edit category';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function clearCategoryForm() {
+  ['catEditing', 'catName', 'catId', 'catIcon', 'catTag', 'catVideo', 'catDemos']
+    .forEach(function (id) { $(id).value = ''; });
+  $('catId').readOnly = false; $('catOrder').value = 999;
+  $('catFormTitle').textContent = 'Add category';
+}
+function saveCategory() {
+  if (!hasCats()) { toast('Categories backend is not loaded yet.'); return; }
+  var name = $('catName').value.trim();
+  if (!name) { toast('Category name is required.'); return; }
+  var id = slug($('catId').value.trim() || name);
+  var existing = findById(categories, $('catEditing').value || id) || {};
+  var video = $('catVideo').value.trim();
+  var data = Object.assign({}, existing, {
+    id: id, name: name,
+    icon: $('catIcon').value.trim() || id,
+    tag: $('catTag').value.trim(),
+    video: video,
+    demos: $('catDemos').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+    order: Number($('catOrder').value) || 0
+  });
+  if (!Array.isArray(data.videos) || !data.videos.length) {
+    data.videos = video && video.indexOf('/') < 0 ? [video] : (data.videos || []);
+  }
+  MusaDB.saveCategory(data).then(function (res) {
+    modeToast('Category', res);
+    clearCategoryForm(); return refreshAll(false);
+  }).catch(function (e) { toast('Save failed: ' + ((e && (e.code || e.message)) || e)); });
+}
+function removeCategory(id) {
+  if (!hasCats()) return;
+  var c = findById(categories, id); if (!c) return;
+  if (!confirm('Delete category "' + (c.name || c.id) + '"?')) return;
+  MusaDB.deleteCategory(c.id).then(function (res) {
+    toast(res.mode === 'firestore' ? 'Category deleted from Firestore.' : 'Category deleted on this device (local mode).');
+    return refreshAll(false);
+  });
+}
+function moveCategory(id, dir) {
+  if (!hasCats()) return;
+  moveItem(categories, id, dir, function (c) { return MusaDB.saveCategory(c); }, 'Category');
 }
 
 /* ---------- Comments ---------- */
@@ -549,59 +1079,438 @@ function renderComments(list) {
       ' <small style="display:inline">' + esc(when) + '</small></b>' +
       '<small style="white-space:normal">' + esc(c.text) + '</small>' +
       '<small>Video: ' + esc(c.videoId) + '</small></div>' +
-      '<button class="btn small danger" onclick="removeComment(' + i + ')">Delete</button></div>';
+      '<div class="acts"><button class="btn small danger" onclick="removeComment(' + i + ')">Delete</button></div></div>';
   }).join('');
 }
 function removeComment(i) {
   var c = commentCache[i]; if (!c) return;
   if (!confirm('Delete this comment?')) return;
-  MusaDB.deleteComment(c.id).then(function () { toast('Comment deleted.'); return refreshAll(); });
+  MusaDB.deleteComment(c.id).then(function (res) {
+    toast(res && res.mode === 'local' ? 'Comment deleted on this device (local mode).' : 'Comment deleted.');
+    return refreshAll(false);
+  });
 }
 
-/* ---------- Settings ---------- */
-function fillSettings() {
-  if (!settings) return;
-  var d = settings.dashboard || {}, so = settings.social || {}, ct = settings.contacts || {};
-  $('sWebsites').value = d.websites != null ? d.websites : '';
-  $('sCategories').value = d.categories != null ? d.categories : '';
-  $('sClients').value = d.clients != null ? d.clients : '';
-  $('sVideos').value = d.videos != null ? d.videos : '';
-  $('sSupport').value = d.support || '';
-  $('sServices').value = settings.servicesText || '';
-  $('sCourses').value = settings.coursesText || '';
-  $('sTiktok').value = so.tiktok || ''; $('sYoutube').value = so.youtube || '';
-  $('sFacebook').value = so.facebook || ''; $('sInstagram').value = so.instagram || '';
-  $('sThreads').value = so.threads || '';
-  $('sWa1').value = ct.whatsapp1 || ''; $('sWa2').value = ct.whatsapp2 || '';
-  $('sPhone').value = ct.phone || ''; $('sEmail').value = ct.email || '';
-  $('sAddress').value = ct.address || '';
+/* ---------- Generic list editors: services / courses / selling points ---------- */
+var LIST_EDITORS = {
+  services:      { label: 'Service',       features: true,  button: true },
+  courses:       { label: 'Course',        features: true,  button: true },
+  sellingPoints: { label: 'Selling point', features: false, button: false }
+};
+function buildListEditors() {
+  Object.keys(LIST_EDITORS).forEach(function (key) {
+    var cfg = LIST_EDITORS[key], p = 'le-' + key + '-';
+    $('editor-' + key).innerHTML =
+      '<div class="card"><h2 id="' + p + 'title">Add ' + cfg.label.toLowerCase() + '</h2>' +
+      '<input type="hidden" id="' + p + 'id">' +
+      '<div class="row2"><div><label>Name</label><input id="' + p + 'name"></div>' +
+      '<div><label>Icon name</label><input id="' + p + 'icon" placeholder="Example: web, social, crown, course, shield"></div></div>' +
+      '<label>Description</label><textarea id="' + p + 'desc" rows="3"></textarea>' +
+      (cfg.features ? '<label>Features (one per line)</label><textarea id="' + p + 'features" rows="4"></textarea>' : '') +
+      (cfg.button
+        ? '<div class="row2"><div><label>Button text</label><input id="' + p + 'button"></div>' +
+          '<div><label>Order number (small shows first)</label><input id="' + p + 'order" type="number" value="999"></div></div>' +
+          '<label>WhatsApp message for this button</label><textarea id="' + p + 'wa" rows="2"></textarea>'
+        : '<label>Order number (small shows first)</label><input id="' + p + 'order" type="number" value="999">') +
+      '<div class="actions">' +
+      '<button class="btn primary" onclick="saveListItem(\'' + key + '\')">' + icon('save') + 'Save ' + cfg.label + '</button>' +
+      '<button class="btn" onclick="clearListForm(\'' + key + '\')">Clear</button></div></div>' +
+      '<div id="' + p + 'list"></div>';
+  });
 }
-function saveSettings() {
-  var data = {
-    dashboard: {
-      websites: Number($('sWebsites').value) || 0,
-      categories: Number($('sCategories').value) || 0,
-      clients: Number($('sClients').value) || 0,
-      videos: Number($('sVideos').value) || 0,
-      support: $('sSupport').value.trim() || '24/7'
-    },
-    servicesText: $('sServices').value.trim(),
-    coursesText: $('sCourses').value.trim(),
-    social: {
-      tiktok: $('sTiktok').value.trim(), youtube: $('sYoutube').value.trim(),
-      facebook: $('sFacebook').value.trim(), instagram: $('sInstagram').value.trim(),
-      threads: $('sThreads').value.trim()
-    },
-    contacts: {
-      whatsapp1: $('sWa1').value.trim(), whatsapp2: $('sWa2').value.trim(),
-      phone: $('sPhone').value.trim(), email: $('sEmail').value.trim(),
-      address: $('sAddress').value.trim()
+function sortedList(key) {
+  return (settings ? settings[key] : []).slice().sort(function (a, b) {
+    return (a.order || 0) - (b.order || 0);
+  });
+}
+function renderListEditors() {
+  if (!settings) return;
+  Object.keys(LIST_EDITORS).forEach(function (key) {
+    var box = $('le-' + key + '-list');
+    if (!box) return;
+    var list = sortedList(key);
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">Nothing here yet. Add the first ' +
+        LIST_EDITORS[key].label.toLowerCase() + ' above, or load the website data from the Dashboard.</div>';
+      return;
     }
+    box.innerHTML = list.map(function (item) {
+      return '<div class="item"><div class="thumb">' + icon('points') + '</div>' +
+        '<div class="grow"><b>' + esc(item.name || item.title || 'Untitled') + '</b>' +
+        '<small>' + esc(item.description || '') + '</small></div>' +
+        '<div class="acts">' +
+        '<button class="btn small icon" title="Move up" onclick="moveListItem(\'' + key + '\',this.dataset.id,-1)" data-id="' + esc(item.id) + '">' + icon('up') + '</button>' +
+        '<button class="btn small icon" title="Move down" onclick="moveListItem(\'' + key + '\',this.dataset.id,1)" data-id="' + esc(item.id) + '">' + icon('down') + '</button>' +
+        '<button class="btn small" onclick="editListItem(\'' + key + '\',this.dataset.id)" data-id="' + esc(item.id) + '">Edit</button>' +
+        '<button class="btn small danger" onclick="removeListItem(\'' + key + '\',this.dataset.id)" data-id="' + esc(item.id) + '">Delete</button>' +
+        '</div></div>';
+    }).join('');
+  });
+}
+function editListItem(key, id) {
+  var cfg = LIST_EDITORS[key], p = 'le-' + key + '-';
+  var item = findById(settings[key], id); if (!item) return;
+  $(p + 'id').value = item.id;
+  $(p + 'name').value = item.name || item.title || '';
+  $(p + 'icon').value = item.icon || '';
+  $(p + 'desc').value = item.description || '';
+  if (cfg.features) $(p + 'features').value = (item.features || []).join('\n');
+  if (cfg.button) { $(p + 'button').value = item.button || ''; $(p + 'wa').value = item.whatsappMessage || ''; }
+  $(p + 'order').value = item.order != null ? item.order : 999;
+  $(p + 'title').textContent = 'Edit ' + cfg.label.toLowerCase();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function clearListForm(key) {
+  var cfg = LIST_EDITORS[key], p = 'le-' + key + '-';
+  ['id', 'name', 'icon', 'desc'].forEach(function (f) { $(p + f).value = ''; });
+  if (cfg.features) $(p + 'features').value = '';
+  if (cfg.button) { $(p + 'button').value = ''; $(p + 'wa').value = ''; }
+  $(p + 'order').value = 999;
+  $(p + 'title').textContent = 'Add ' + cfg.label.toLowerCase();
+}
+function saveListItem(key) {
+  var cfg = LIST_EDITORS[key], p = 'le-' + key + '-';
+  var name = $(p + 'name').value.trim();
+  if (!name) { toast(cfg.label + ' name is required.'); return; }
+  var id = $(p + 'id').value || uid(key.slice(0, 3) + '_');
+  var item = {
+    id: id,
+    icon: $(p + 'icon').value.trim(),
+    name: name,
+    description: $(p + 'desc').value.trim(),
+    order: Number($(p + 'order').value) || 0
   };
-  MusaDB.saveSettings(data).then(function (res) {
-    toast(res.mode === 'firestore' ? 'Settings saved to Firestore.' :
-      'Settings saved on this device only (local mode). Publish the rules, then push local data.');
-    return refreshAll();
+  if (cfg.features) item.features = lines($(p + 'features').value);
+  if (cfg.button) {
+    item.button = $(p + 'button').value.trim();
+    item.whatsappMessage = $(p + 'wa').value.trim();
+  }
+  saveSettingsMutate(function (cur) {
+    var existing = findById(cur[key], id);
+    if (existing) Object.assign(existing, item);
+    else cur[key].push(item);
+  }, cfg.label).then(function () { clearListForm(key); });
+}
+function removeListItem(key, id) {
+  var item = findById(settings[key], id); if (!item) return;
+  if (!confirm('Delete "' + (item.name || item.title) + '"?')) return;
+  saveSettingsMutate(function (cur) {
+    cur[key] = cur[key].filter(function (x) { return x.id !== id; });
+  }, LIST_EDITORS[key].label + ' deleted —');
+}
+function moveListItem(key, id, dir) {
+  var ordered = sortedList(key);
+  var idx = -1;
+  ordered.forEach(function (x, i) { if (x.id === id) idx = i; });
+  var j = idx + dir;
+  if (idx < 0 || j < 0 || j >= ordered.length) return;
+  var tmp = ordered[idx]; ordered[idx] = ordered[j]; ordered[j] = tmp;
+  ordered.forEach(function (x, i) { x.order = i; });
+  saveSettingsMutate(function (cur) { cur[key] = ordered; }, LIST_EDITORS[key].label + ' order');
+}
+
+/* ---------- Settings forms ---------- */
+function previewLogo() {
+  var v = $('wLogo').value.trim(), img = $('wLogoPreview');
+  if (v) { img.src = v; img.style.display = 'block'; } else img.style.display = 'none';
+}
+function fillSettingsForms() {
+  if (!settings) return;
+  var s = settings, h = s.hero, d = s.dashboard, ct = s.contacts,
+      rm = s.readyMessages, so = s.social, r = s.reseller;
+  $('wSiteName').value = s.siteName; $('wTagline').value = s.tagline;
+  $('wLogo').value = s.logo; previewLogo();
+  $('wEyebrow').value = h.eyebrow; $('wHeading').value = h.heading;
+  $('wSubheading').value = h.subheading; $('wFreeDemo').value = h.freeDemoText;
+  $('wFooter').value = s.footerLine;
+  $('cWa1').value = ct.whatsapp1 || ''; $('cWa2').value = ct.whatsapp2 || '';
+  $('cPhone').value = ct.phone || ''; $('cEmail').value = ct.email || '';
+  $('cAddress').value = ct.address || '';
+  $('cMsgGeneral').value = rm.general || ''; $('cMsgFreeDemo').value = rm.freeDemo || '';
+  $('cMsgProject').value = rm.project || ''; $('cMsgCategory').value = rm.category || '';
+  $('soFacebook').value = so.facebook || ''; $('soInstagram').value = so.instagram || '';
+  $('soYoutube').value = so.youtube || ''; $('soTiktok').value = so.tiktok || '';
+  $('soThreads').value = so.threads || ''; $('soX').value = so.x || '';
+  $('rUrl').value = r.url || ''; $('rTitle').value = r.title || '';
+  $('rText').value = r.text || ''; $('rButton').value = r.button || '';
+  $('nAuto').checked = d.auto !== false;
+  $('nTotal').value = d.totalOverride == null ? '' : d.totalOverride;
+  $('nDemo').value = d.demoOverride == null ? '' : d.demoOverride;
+  $('nLive').value = d.liveOverride == null ? '' : d.liveOverride;
+  $('nFreeLabel').value = d.freeDemoLabel || 'FREE';
+  $('nWebsites').value = d.websites != null ? d.websites : '';
+  $('nCategories').value = d.categories != null ? d.categories : '';
+  $('nClients').value = d.clients != null ? d.clients : '';
+  $('nVideos').value = d.videos != null ? d.videos : '';
+  $('nSupport').value = d.support || '';
+  $('nServicesText').value = s.servicesText;
+  $('nCoursesText').value = s.coursesText;
+  toggleAuto();
+}
+function saveWebsite() {
+  return saveSettingsMutate(function (cur) {
+    cur.siteName = $('wSiteName').value.trim();
+    cur.tagline = $('wTagline').value.trim();
+    cur.logo = $('wLogo').value.trim();
+    cur.hero.eyebrow = $('wEyebrow').value.trim();
+    cur.hero.heading = $('wHeading').value.trim();
+    cur.hero.subheading = $('wSubheading').value.trim();
+    cur.hero.freeDemoText = $('wFreeDemo').value.trim();
+    cur.footerLine = $('wFooter').value.trim();
+  }, 'Website settings');
+}
+function saveContact() {
+  return saveSettingsMutate(function (cur) {
+    cur.contacts.whatsapp1 = $('cWa1').value.trim();
+    cur.contacts.whatsapp2 = $('cWa2').value.trim();
+    cur.contacts.phone = $('cPhone').value.trim();
+    cur.contacts.email = $('cEmail').value.trim();
+    cur.contacts.address = $('cAddress').value.trim();
+    cur.readyMessages.general = $('cMsgGeneral').value.trim();
+    cur.readyMessages.freeDemo = $('cMsgFreeDemo').value.trim();
+    cur.readyMessages.project = $('cMsgProject').value.trim();
+    cur.readyMessages.category = $('cMsgCategory').value.trim();
+  }, 'Contact & messages');
+}
+function saveSocial() {
+  return saveSettingsMutate(function (cur) {
+    cur.social.facebook = $('soFacebook').value.trim();
+    cur.social.instagram = $('soInstagram').value.trim();
+    cur.social.youtube = $('soYoutube').value.trim();
+    cur.social.tiktok = $('soTiktok').value.trim();
+    cur.social.threads = $('soThreads').value.trim();
+    cur.social.x = $('soX').value.trim();
+  }, 'Social links');
+}
+function saveReseller() {
+  return saveSettingsMutate(function (cur) {
+    cur.reseller.url = $('rUrl').value.trim();
+    cur.reseller.title = $('rTitle').value.trim();
+    cur.reseller.text = $('rText').value.trim();
+    cur.reseller.button = $('rButton').value.trim();
+  }, 'Reseller settings');
+}
+function toggleAuto() {
+  var auto = $('nAuto').checked;
+  ['nTotal', 'nDemo', 'nLive'].forEach(function (id) { $(id).disabled = auto; });
+  var demo = projects.filter(function (p) { return p.status !== 'live'; }).length;
+  var live = projects.length - demo;
+  $('nAutoHint').textContent = auto
+    ? 'Automatic right now: ' + projects.length + ' total, ' + demo + ' demo, ' + live + ' live (counted from Projects).'
+    : 'Manual mode: the numbers above will show on the website. Leave a box empty to keep that one automatic.';
+}
+function overrideVal(id) {
+  var v = $(id).value.trim();
+  return v === '' ? null : Number(v);
+}
+function saveNumbers() {
+  return saveSettingsMutate(function (cur) {
+    cur.dashboard.auto = $('nAuto').checked;
+    cur.dashboard.totalOverride = overrideVal('nTotal');
+    cur.dashboard.demoOverride = overrideVal('nDemo');
+    cur.dashboard.liveOverride = overrideVal('nLive');
+    cur.dashboard.freeDemoLabel = $('nFreeLabel').value.trim() || 'FREE';
+    cur.dashboard.websites = Number($('nWebsites').value) || 0;
+    cur.dashboard.categories = Number($('nCategories').value) || 0;
+    cur.dashboard.clients = Number($('nClients').value) || 0;
+    cur.dashboard.videos = Number($('nVideos').value) || 0;
+    cur.dashboard.support = $('nSupport').value.trim() || '24/7';
+    cur.servicesText = $('nServicesText').value.trim();
+    cur.coursesText = $('nCoursesText').value.trim();
+  }, 'Numbers & settings');
+}
+
+/* ---------- Social account cards ---------- */
+function renderSocialAccounts() {
+  var box = $('socialAccountList');
+  if (!box || !settings) return;
+  var list = settings.socialAccounts || [];
+  if (!list.length) { box.innerHTML = '<div class="empty">No social account cards yet.</div>'; return; }
+  box.innerHTML = list.map(function (a) {
+    return '<div class="item"><div class="thumb">' + icon('social') + '</div>' +
+      '<div class="grow"><b>' + esc(a.name || a.platform || 'Account') + '</b>' +
+      '<small>' + esc(a.platform || '') + (a.handle ? ' &middot; ' + esc(a.handle) : '') +
+      (a.url ? ' &middot; ' + esc(a.url) : '') + '</small></div>' +
+      '<div class="acts">' +
+      '<button class="btn small" onclick="editSocialAccount(this.dataset.id)" data-id="' + esc(a.id) + '">Edit</button>' +
+      '<button class="btn small danger" onclick="removeSocialAccount(this.dataset.id)" data-id="' + esc(a.id) + '">Delete</button>' +
+      '</div></div>';
+  }).join('');
+}
+function editSocialAccount(id) {
+  var a = findById(settings.socialAccounts, id); if (!a) return;
+  $('saId').value = a.id; $('saPlatform').value = a.platform || '';
+  $('saName').value = a.name || ''; $('saHandle').value = a.handle || '';
+  $('saUrl').value = a.url || '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function clearSocialAccountForm() {
+  ['saId', 'saPlatform', 'saName', 'saHandle', 'saUrl'].forEach(function (id) { $(id).value = ''; });
+}
+function saveSocialAccount() {
+  var platform = $('saPlatform').value.trim(), name = $('saName').value.trim();
+  if (!platform && !name) { toast('Platform or account name is required.'); return; }
+  var id = $('saId').value || uid('sa_');
+  var item = {
+    id: id, platform: platform, name: name,
+    handle: $('saHandle').value.trim(), url: $('saUrl').value.trim()
+  };
+  saveSettingsMutate(function (cur) {
+    var existing = findById(cur.socialAccounts, id);
+    if (existing) Object.assign(existing, item);
+    else cur.socialAccounts.push(item);
+  }, 'Social account card').then(clearSocialAccountForm);
+}
+function removeSocialAccount(id) {
+  var a = findById(settings.socialAccounts, id); if (!a) return;
+  if (!confirm('Delete account card "' + (a.name || a.platform) + '"?')) return;
+  saveSettingsMutate(function (cur) {
+    cur.socialAccounts = cur.socialAccounts.filter(function (x) { return x.id !== id; });
+  }, 'Social account card deleted —');
+}
+
+/* ---------- Import website seed data ---------- */
+function seedSettingsInto(cur, seed) {
+  var s = seed.settings || {};
+  if (s.siteName) cur.siteName = s.siteName;
+  if (s.tagline) cur.tagline = s.tagline;
+  if (s.logo) cur.logo = s.logo;
+  if (s.hero) {
+    cur.hero.eyebrow = s.hero.eyebrow || s.hero.pill || cur.hero.eyebrow;
+    cur.hero.heading = s.hero.heading || cur.hero.heading;
+    cur.hero.subheading = s.hero.subheading || cur.hero.subheading;
+    if (s.hero.freeDemoText) cur.hero.freeDemoText = s.hero.freeDemoText;
+  }
+  if (s.contact && Array.isArray(s.contact.whatsapp)) {
+    if (s.contact.whatsapp[0]) cur.contacts.whatsapp1 = s.contact.whatsapp[0].display || s.contact.whatsapp[0].number || cur.contacts.whatsapp1;
+    if (s.contact.whatsapp[1]) cur.contacts.whatsapp2 = s.contact.whatsapp[1].display || s.contact.whatsapp[1].number || cur.contacts.whatsapp2;
+  }
+  if (s.contacts) Object.assign(cur.contacts, s.contacts);
+  if (s.readyMessages) Object.assign(cur.readyMessages, s.readyMessages);
+  if (s.social) Object.assign(cur.social, s.social);
+  if (Array.isArray(s.socialAccounts)) {
+    cur.socialAccounts = s.socialAccounts.map(function (a, i) {
+      return Object.assign({ id: 'sa_seed_' + i }, a);
+    });
+  }
+  function mapList(list, prefix, withButton) {
+    return (list || []).map(function (item, i) {
+      var out = {
+        id: item.id || prefix + slug(item.name || item.title || ('item-' + i)),
+        icon: item.icon || '',
+        name: item.name || item.title || '',
+        description: item.description || '',
+        order: typeof item.order === 'number' ? item.order : i
+      };
+      if (Array.isArray(item.features)) out.features = item.features;
+      if (withButton) {
+        out.button = item.button || '';
+        out.whatsappMessage = item.whatsappMessage || '';
+      }
+      return out;
+    });
+  }
+  if (Array.isArray(s.services) && s.services.length) cur.services = mapList(s.services, 'svc_', true);
+  if (Array.isArray(s.courses) && s.courses.length) cur.courses = mapList(s.courses, 'crs_', true);
+  if (Array.isArray(s.sellingPoints) && s.sellingPoints.length) cur.sellingPoints = mapList(s.sellingPoints, 'sp_', false);
+  if (s.resellerLogin) cur.reseller.url = s.resellerLogin;
+  if (s.reseller) Object.assign(cur.reseller, s.reseller);
+  if (s.footerLine) cur.footerLine = s.footerLine;
+  if (s.servicesText) cur.servicesText = s.servicesText;
+  if (s.coursesText) cur.coursesText = s.coursesText;
+  /* keep any extra website sections so nothing is lost */
+  ['stats', 'store', 'webdev', 'process', 'faq'].forEach(function (k) {
+    if (s[k] !== undefined) cur[k] = s[k];
+  });
+  if (Array.isArray(seed.generalDemos)) cur.generalDemos = seed.generalDemos;
+  return cur;
+}
+function importSeed() {
+  var btn = $('importBtn');
+  btn.disabled = true;
+  $('importHint').textContent = 'Reading data/seed.json...';
+  return fetch('data/seed.json').then(function (res) {
+    if (!res.ok) throw new Error('seed.json not found (HTTP ' + res.status + ')');
+    return res.json();
+  }).then(function (seed) {
+    var pCount = (seed.projects || []).length;
+    var vCount = (seed.videos || []).length;
+    var cCount = (seed.categories || []).length;
+    var ok = confirm(
+      'Load website data into the panel?\n\n' +
+      pCount + ' projects, ' + vCount + ' videos, ' + cCount + ' categories and all settings ' +
+      'will be imported into the database.\n\n' +
+      'Items with the same ID will be overwritten with the website version. ' +
+      (hasCats() ? '' : 'Note: categories cannot import yet because the categories backend is not loaded.\n\n') +
+      'Continue?');
+    if (!ok) { btn.disabled = false; $('importHint').textContent = 'Import cancelled.'; return null; }
+
+    var jobs = [];
+    (seed.projects || []).forEach(function (p, i) {
+      jobs.push(function () {
+        return MusaDB.saveProject({
+          id: p.id, title: p.name || p.title || '', name: p.name || p.title || '',
+          category: p.category || '', status: p.status === 'live' ? 'live' : 'demo',
+          link: p.link || '', logo: p.logo || '', image: p.image || '',
+          screenshots: p.screenshots || (p.image ? [p.image] : []),
+          description: p.description || '', features: p.features || [], order: i
+        });
+      });
+    });
+    (seed.videos || []).forEach(function (v, i) {
+      jobs.push(function () {
+        return MusaDB.saveVideo({
+          id: v.id, title: v.title || '', category: v.category || '',
+          type: v.type || '', src: v.src || v.url || '', url: v.url || v.src || '',
+          thumb: v.thumb || '', description: v.description || '', order: i
+        });
+      });
+    });
+    if (hasCats()) {
+      (seed.categories || []).forEach(function (c, i) {
+        jobs.push(function () {
+          return MusaDB.saveCategory({
+            id: c.id, name: c.name || c.id, icon: c.icon || c.id, tag: c.tag || '',
+            video: c.video || '', videos: c.videos || [], demos: c.demos || [], order: i
+          });
+        });
+      });
+    }
+    jobs.push(function () {
+      return MusaDB.getSettings().catch(function () { return settings; }).then(function (cur) {
+        cur = seedSettingsInto(ensureSettings(cur), seed);
+        return MusaDB.saveSettings(cur).then(function (res) { settings = cur; return res; });
+      });
+    });
+
+    var done = 0, modes = {};
+    $('importBar').style.display = 'block';
+    var chain = Promise.resolve();
+    jobs.forEach(function (job) {
+      chain = chain.then(job).then(function (res) {
+        done++;
+        if (res && res.mode) modes[res.mode] = (modes[res.mode] || 0) + 1;
+        $('importFill').style.width = Math.round(done / jobs.length * 100) + '%';
+        $('importHint').textContent = 'Importing... ' + done + ' of ' + jobs.length + ' items';
+      });
+    });
+    return chain.then(function () {
+      btn.disabled = false;
+      var where = modes.firestore && !modes.local ? 'Firestore (live)'
+        : modes.local && !modes.firestore ? 'this device only (local mode) — publish the rules, then push local data'
+        : 'Firestore and local mixed — check the status banner';
+      $('importHint').textContent = 'Import complete: ' + pCount + ' projects, ' + vCount +
+        ' videos, ' + (hasCats() ? cCount + ' categories' : 'categories skipped (backend not loaded yet)') +
+        ' and settings saved to ' + where + '. You can now edit or delete everything from this panel.';
+      toast('Website data loaded into panel: ' + pCount + ' projects, ' + vCount + ' videos' +
+        (hasCats() ? ', ' + cCount + ' categories' : '') + ' + settings (' +
+        (modes.local && !modes.firestore ? 'local mode' : 'Firestore') + ').');
+      return refreshAll(true);
+    });
+  }).catch(function (e) {
+    btn.disabled = false;
+    $('importHint').textContent = 'Import failed: ' + ((e && (e.code || e.message)) || e);
+    toast('Import failed: ' + ((e && (e.code || e.message)) || e));
   });
 }
 
